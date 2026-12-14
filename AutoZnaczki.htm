@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#EDF2FA">
+<meta name="description" content="AutoZnaczki — seven car-badge games and a catalog of 74 brands for preschoolers.">
+<title>AutoZnaczki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%232456E6'/%3E%3Ccircle cx='50' cy='50' r='27' fill='none' stroke='%23fff' stroke-width='8'/%3E%3Cpath d='M50 50V25M50 50L28 66M50 50L72 66' stroke='%23fff' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23FFB020'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF2FA; --surface:#FFFFFF; --surface-2:#F5F8FD; --warm:#FFF6E9;
+  --ink:#101828; --ink-2:#3A4761; --muted:#6E7C93;
+  --line:#E1E8F3; --line-2:#EDF2F9;
+  --blue:#2456E6; --blue-2:#5B8CFF; --blue-soft:#E9F0FF;
+  --red:#FF4D4F; --amber:#FFB020; --mint:#17C964; --magenta:#FF4FA3; --cyan:#22D3EE;
+  --violet:#7C4DFF; --teal:#2DD4BF;
+  --ok:#12B76A; --warn:#FFB020; --danger:#FF4D4F; --info:#2456E6;
+  --asphalt:#182034; --asphalt-2:#243049;
+  --scrim:rgba(16,24,40,.46);
+  --sh-s:0 1px 2px rgba(16,24,40,.06);
+  --sh-m:0 14px 30px -18px rgba(16,24,40,.4);
+  --sh-l:0 32px 70px -30px rgba(16,24,40,.5);
+  --r-l:22px; --r-x:28px;
+  --topbar:64px;
+  --g:#2456E6; --gs:rgba(36,86,230,.14); --gt:#fff; --grad:linear-gradient(150deg,#4E86FF,#2456E6);
+  --disp:'Rubik',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scrollbar-color:#BFCDE4 var(--bg);scrollbar-width:thin}
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-track{background:var(--bg);border-radius:99px}
+*::-webkit-scrollbar-thumb{background:#BFCDE4;border:3px solid var(--bg);border-radius:99px}
+*::-webkit-scrollbar-thumb:hover{background:var(--blue-2)}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);min-height:100vh;min-height:100dvh;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.45}
+body.lock{overflow:hidden}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue-2);outline-offset:2px;border-radius:12px}
+img{user-select:none;-webkit-user-drag:none}
+
+/* Square helper: a real spacer element keeps tiles square even where
+   aspect-ratio is ignored on form controls (Safari buttons). */
+.sq{position:relative;display:block;width:100%;padding:0}
+.sqsp{display:block;width:100%;padding-top:100%;pointer-events:none}
+
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg .wash{position:absolute;inset:-25%;
+  background:
+   radial-gradient(40% 32% at 10% -6%,rgba(36,86,230,.26),transparent 68%),
+   radial-gradient(36% 30% at 94% 0%,rgba(34,211,238,.26),transparent 70%),
+   radial-gradient(44% 38% at 78% 98%,rgba(255,176,32,.22),transparent 70%),
+   radial-gradient(34% 30% at 18% 92%,rgba(255,79,163,.18),transparent 72%);
+  animation:drift 32s ease-in-out infinite alternate}
+.bg .dots{position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(16,24,40,.08) 1px,transparent 1px);background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+@keyframes drift{to{transform:translate3d(-3%,2%,0) scale(1.08)}}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:70;height:var(--topbar);display:flex;align-items:center;gap:10px;
+  padding:0 14px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:5px 8px 5px 5px;border-radius:14px;flex:none;transition:background .15s}
+.brand:hover{background:var(--surface-2)}
+.brand .mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(140deg,#5B8CFF,#2456E6);
+  display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -6px rgba(36,86,230,.9)}
+.brand .mark svg{width:21px;height:21px}
+.brand .word{font-family:var(--disp);font-weight:800;font-size:17px;letter-spacing:-.3px;white-space:nowrap}
+.brand .word span{color:var(--blue)}
+.spacer{flex:1;min-width:2px}
+.counter{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:99px;
+  background:linear-gradient(140deg,#FFE9B8,#FFD37A);font-family:var(--disp);font-weight:700;font-size:14.5px;
+  font-variant-numeric:tabular-nums;flex:none;color:#6B4300}
+.counter svg{width:17px;height:17px;color:#B26A00}
+.counter.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.16) rotate(-3deg)}100%{transform:scale(1)}}
+.langs{display:flex;gap:3px;padding:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;flex:none}
+.lang{width:34px;height:28px;border-radius:9px;display:grid;place-items:center;transition:.15s}
+.lang svg{width:21px;height:15px;border-radius:3px;display:block;box-shadow:0 0 0 1px rgba(16,24,40,.12)}
+.lang:hover{background:#fff}
+.lang[aria-pressed="true"]{background:#fff;box-shadow:var(--sh-s),0 0 0 2px var(--blue-soft)}
+.iconbtn{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;background:var(--surface-2);
+  border:1px solid var(--line);transition:.15s;position:relative}
+.iconbtn:hover{background:#fff;box-shadow:var(--sh-s)}
+.iconbtn:active{transform:scale(.93)}
+.iconbtn svg{width:20px;height:20px}
+#sound .off{display:none}
+#sound.muted .on{display:none}
+#sound.muted .off{display:block;color:var(--danger)}
+#sound .state{position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--mint);border:2px solid #fff}
+#sound.muted .state{background:var(--danger)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 20px;border-radius:15px;
+  font-family:var(--disp);font-weight:600;font-size:15px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--sh-s);transition:transform .13s,box-shadow .16s,background .16s,border-color .16s;white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:hover{border-color:#CFDCF0;box-shadow:var(--sh-m);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.game{background:var(--g);border-color:transparent;color:var(--gt);box-shadow:0 12px 24px -14px var(--g)}
+.btn.ok{background:linear-gradient(140deg,#3FDD85,#12B76A);border-color:transparent;color:#04321A;
+  box-shadow:0 12px 24px -14px rgba(18,183,106,.95)}
+.btn.primary{background:linear-gradient(140deg,#5B8CFF,#2456E6);border-color:transparent;color:#fff;
+  box-shadow:0 12px 24px -14px rgba(36,86,230,.95)}
+.btn.danger{background:linear-gradient(140deg,#FF7071,#E23B3D);border-color:transparent;color:#fff}
+.btn.lg{height:54px;padding:0 26px;font-size:17px;border-radius:17px}
+.btn.ghost{background:transparent}
+
+main{position:relative;z-index:10;max-width:1040px;margin:0 auto;padding:calc(var(--topbar) + 22px) 18px 56px}
+.screen.enter{animation:in .42s cubic-bezier(.2,.85,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-x);box-shadow:var(--sh-s)}
+.pop{animation:pop .45s cubic-bezier(.25,1.35,.45,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes pop{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+
+.road{position:relative;height:36px;border-radius:99px;overflow:hidden;flex:1;min-width:130px;
+  background:linear-gradient(180deg,var(--asphalt-2),var(--asphalt));box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+.road .line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;
+  background:repeating-linear-gradient(90deg,rgba(255,176,32,.65) 0 14px,transparent 14px 28px)}
+.road .fill{position:absolute;left:0;top:0;bottom:0;width:calc(20px + (100% - 40px)*var(--p,0));
+  background:linear-gradient(90deg,rgba(18,183,106,.4),rgba(34,211,238,.42));transition:width .6s cubic-bezier(.3,1,.4,1)}
+.road .car{position:absolute;top:50%;left:calc(20px + (100% - 40px)*var(--p,0));transform:translate(-50%,-50%);
+  width:42px;transition:left .6s cubic-bezier(.3,1,.4,1);animation:bob 2.4s ease-in-out infinite}
+.road .car svg{width:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-2px}}
+.carsvg{width:100%;display:block}
+.carsvg .wh{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#boot{min-height:64vh;display:grid;place-items:center}
+.bootcard{width:min(94vw,410px);padding:34px 28px;text-align:center}
+.bootcard .mark{width:56px;height:56px;border-radius:18px;background:linear-gradient(140deg,#5B8CFF,#2456E6);
+  display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 16px 32px -16px rgba(36,86,230,1)}
+.bootcard .mark svg{width:32px;height:32px;animation:spin 1.4s linear infinite}
+.bootcard h1{font-family:var(--disp);font-size:21px;font-weight:700;margin-bottom:6px}
+.bootcard p{font-size:13.5px;color:var(--muted);margin-bottom:20px}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#2456E6,#22D3EE,#17C964);transition:width .3s}
+.bootnum{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bootsrc{margin-top:14px;font-size:11px;color:var(--muted)}
+
+.hero{padding:26px;margin-bottom:22px;position:relative;overflow:hidden;color:#fff;border:none;
+  background:linear-gradient(135deg,#2456E6 0%,#6D3FE8 50%,#D6247E 100%);
+  box-shadow:0 26px 50px -30px rgba(109,63,232,.95)}
+.hero::after{content:'';position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 66%);pointer-events:none}
+.hero-top{display:flex;align-items:flex-start;gap:16px;position:relative}
+.hero-top .grow{flex:1;min-width:0}
+.hero .eyebrow{color:rgba(255,255,255,.82)}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(31px,6.4vw,46px);letter-spacing:-1.6px;line-height:1.02;margin:8px 0 9px}
+.hero h1 span{color:#FFD37A}
+.hero .lead{color:rgba(255,255,255,.93);font-size:14.5px;max-width:52ch}
+.wheel{width:76px;height:76px;flex:none;border-radius:26px;display:grid;place-items:center;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)}
+.wheel svg{width:46px;height:46px;color:#fff;animation:spin 18s linear infinite}
+.hero-stats{display:flex;gap:10px;margin:18px 0 12px;flex-wrap:wrap;position:relative}
+.hs{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);border-radius:16px;padding:9px 14px;
+  display:flex;align-items:baseline;gap:7px}
+.hs b{font-family:var(--disp);font-weight:800;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.hs span{font-size:12px;color:rgba(255,255,255,.86);font-weight:600}
+.rowlabel{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.seg{display:inline-flex;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:15px;gap:3px;box-shadow:var(--sh-s);flex-wrap:wrap}
+.seg button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:11px;
+  font-family:var(--disp);font-size:13.5px;font-weight:600;color:var(--muted);transition:.16s}
+.seg button svg{width:15px;height:15px}
+.seg button .ld{width:9px;height:9px;border-radius:50%;flex:none}
+.seg button:hover{color:var(--ink);background:var(--surface-2)}
+.seg button[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue)}
+.lvlhint{font-size:12.5px;color:var(--muted);margin:0 0 20px}
+.tablehead{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px;gap:10px;flex-wrap:wrap}
+.tablehead h2{font-family:var(--disp);font-size:19px;font-weight:800}
+.modetable{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cell{position:relative;border-radius:26px;padding:18px;min-height:190px;display:flex;flex-direction:column;gap:9px;
+  text-align:left;overflow:hidden;color:var(--ct);background:var(--grad);
+  box-shadow:0 14px 28px -20px var(--glow);transition:transform .17s,box-shadow .2s}
+.cell::after{content:'';position:absolute;right:-56px;top:-70px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.3),transparent 66%);pointer-events:none}
+.cell:hover{transform:translateY(-5px);box-shadow:0 26px 44px -22px var(--glow)}
+.cell:active{transform:translateY(-1px) scale(.99)}
+.cell .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none;position:relative;
+  background:var(--icbg);color:var(--ct)}
+.cell .ic svg{width:26px;height:26px}
+.cell h3{font-family:var(--disp);font-size:17px;font-weight:800;letter-spacing:-.3px;position:relative;line-height:1.15}
+.cell p{font-size:12.5px;line-height:1.42;flex:1;position:relative;opacity:.92}
+.cell .meta{position:relative;align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  background:var(--icbg);border-radius:99px;padding:5px 11px}
+.cell .go{position:absolute;right:16px;top:18px;opacity:.6;transition:.18s}
+.cell:hover .go{opacity:1;transform:translateX(3px)}
+.cell .go svg{width:17px;height:17px;display:block}
+.cell .pulse{position:absolute;right:18px;bottom:18px;width:10px;height:10px;border-radius:50%;background:currentColor;
+  animation:pulse 1.9s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.note{margin-top:20px;font-size:12.5px;color:var(--muted);text-align:center}
+.note b{color:var(--ink-2);font-weight:600}
+
+.gtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.gcount{font-family:var(--disp);font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;background:var(--surface);
+  border:1px solid var(--line);font-family:var(--disp);font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:var(--sh-s)}
+.chip svg{width:15px;height:15px;color:var(--amber)}
+.chip.fire{background:#FFF3E0;border-color:#FFE0B2;color:#B26A00}
+.chip.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+.prompt{padding:24px 22px 20px;margin-bottom:16px;text-align:center;position:relative;overflow:hidden}
+.prompt::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--grad)}
+.prompt .eyebrow{display:inline-block;margin-bottom:12px;background:var(--gs);color:var(--g);border-radius:99px;padding:5px 13px}
+.prow{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative}
+.qname{display:inline-flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:800;
+  font-size:clamp(25px,5.6vw,40px);letter-spacing:-1.2px;line-height:1.08}
+.qname .bd{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 4px rgba(0,0,0,.05)}
+.qname.sm{font-size:clamp(19px,4vw,28px)}
+.psub{margin-top:12px;min-height:28px;font-size:13px;color:var(--muted);font-weight:500;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.reveal{display:inline-flex;align-items:center;gap:8px;background:var(--warm);border:1px solid #FFE7C2;border-radius:99px;
+  padding:5px 13px;font-size:12.5px;font-weight:600;color:#7A5100;animation:pop .4s cubic-bezier(.25,1.4,.45,1) both}
+.reveal b{font-family:var(--disp);font-weight:700}
+.reveal svg{width:20px;height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(16,24,40,.12)}
+.hud{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px}
+.hud .hudlbl{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.hud i{width:20px;height:20px;color:#D9E2EF;display:block;transition:.2s}
+.hud i svg{width:100%;height:100%}
+.hud i.on{color:var(--amber);transform:scale(1.08)}
+.listen.attn{animation:attn 1.6s ease-out 2}
+@keyframes attn{0%{box-shadow:0 0 0 0 var(--gs)}100%{box-shadow:0 0 0 16px transparent}}
+.hero-logo{display:inline-block;width:clamp(132px,28vw,186px);height:clamp(132px,28vw,186px);
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-l);padding:13%;animation:float 3.4s ease-in-out infinite}
+.ref{display:inline-block;width:78px;height:78px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-l);padding:10px;flex:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.asset{display:block;width:100%;height:100%}
+.asset img,.asset svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(16,24,40,.16))}
+.opts{display:grid;gap:14px}
+.opts.grid3{grid-template-columns:repeat(3,1fr);max-width:700px;margin:0 auto;width:100%}
+.opts.grid4{grid-template-columns:repeat(4,1fr);max-width:860px;margin:0 auto;width:100%}
+.opts.names{grid-template-columns:1fr;max-width:470px;margin:0 auto;width:100%}
+.opts.plain{display:block}
+.tile{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:26px;
+  box-shadow:var(--sh-s);transition:transform .16s,box-shadow .18s,border-color .18s,opacity .25s,filter .25s;overflow:hidden}
+.tile .tin{position:absolute;inset:0;padding:15%;display:block}
+.tile:hover:not(:disabled){transform:translateY(-5px) rotate(-.6deg);box-shadow:0 22px 38px -22px var(--g);border-color:var(--g)}
+.tile:active:not(:disabled){transform:scale(.97)}
+.tile.correct{border-color:var(--ok);box-shadow:0 0 0 4px rgba(18,183,106,.2);animation:win .6s cubic-bezier(.3,1.5,.5,1)}
+.tile.correct::after,.opt-row.correct::after{content:'';position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;
+  background:var(--ok);box-shadow:0 4px 10px -3px rgba(18,183,106,.9);z-index:3;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17.5 19 7.5'/%3E%3C/svg%3E");
+  background-size:16px;background-position:center;background-repeat:no-repeat;animation:pop .35s cubic-bezier(.25,1.6,.45,1) both}
+.tile.wrong,.opt-row.wrong,.bin.wrong{animation:shake .45s;opacity:.42;filter:grayscale(.9)}
+.tile.fade,.opt-row.fade{opacity:.4;filter:grayscale(.5)}
+.tile.hint,.opt-row.hint,.bin.hint{animation:hint 1.15s ease-in-out infinite;border-color:var(--warn)}
+@keyframes win{35%{transform:scale(1.07) rotate(1.5deg)}70%{transform:scale(.98)}100%{transform:scale(1)}}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes hint{0%,100%{box-shadow:0 0 0 0 rgba(255,176,32,0)}50%{box-shadow:0 0 0 6px rgba(255,176,32,.35)}}
+.opt-row{position:relative;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:20px;padding:8px;box-shadow:var(--sh-s);transition:transform .15s,box-shadow .18s,border-color .18s,opacity .25s,filter .25s}
+.opt-row:hover{border-color:var(--g);box-shadow:0 16px 30px -22px var(--g)}
+.opt-row .say{width:46px;height:46px;flex:none;border-radius:15px;background:var(--gs);color:var(--g);display:grid;place-items:center;transition:.15s}
+.opt-row .say:active{transform:scale(.92)}
+.opt-row .say svg{width:20px;height:20px}
+.opt-row .say.ring{animation:attn .7s ease-out 1}
+.opt-row .pick{flex:1;min-width:0;text-align:left;padding:6px 12px 6px 4px;min-height:46px;font-family:var(--disp);
+  font-weight:700;font-size:19px;letter-spacing:-.3px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.opt-row .pick small{font-family:var(--body);font-weight:500;font-size:12px;color:var(--muted)}
+.opt-row.correct{border-color:var(--ok);box-shadow:0 0 0 4px rgba(18,183,106,.18)}
+.gfoot{min-height:66px;display:grid;place-items:center;margin-top:16px}
+
+/* Car wash */
+.washb{width:clamp(184px,46vw,258px);margin:0 auto;border-radius:24px;overflow:hidden;
+  background:var(--surface-2);border:1.5px solid var(--line);box-shadow:var(--sh-m)}
+.washb .wasset{position:absolute;inset:0;padding:12%}
+.foamgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;padding:3px}
+.foam{border-radius:9px;background:linear-gradient(145deg,#FFFFFF,#D9F1FF);border:1px solid rgba(36,86,230,.1);
+  box-shadow:inset 0 -3px 6px rgba(36,86,230,.08);position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.foam::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95) 0 18%,transparent 19%),
+             radial-gradient(circle at 70% 62%,rgba(255,255,255,.9) 0 13%,transparent 14%),
+             radial-gradient(circle at 48% 82%,rgba(255,255,255,.85) 0 9%,transparent 10%)}
+.foam:hover:not(:disabled){transform:scale(1.06);border-color:var(--cyan)}
+.foam.gone{opacity:0;transform:scale(.4) rotate(12deg);pointer-events:none}
+
+/* Train */
+.trainwrap{width:100%;overflow:hidden;padding:2px 0}
+.train{display:flex;align-items:flex-end;gap:6px;width:100%}
+.tcar{flex:1 1 0;min-width:0;position:relative;display:block}
+.tcar .plate{position:relative;display:block;width:100%;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:14px;overflow:hidden;transition:.2s}
+.tcar .pin{position:absolute;inset:0;padding:14%;display:grid;place-items:center}
+.tcar:hover:not(:disabled) .plate{border-color:var(--g);transform:translateY(-3px)}
+.tcar.empty .plate{border-style:dashed;border-color:var(--g);background:var(--gs)}
+.tcar.empty .pin{font-family:var(--disp);font-weight:800;font-size:clamp(18px,4vw,28px);color:var(--g);padding:0}
+.tcar.filled .plate{border-style:solid;border-color:var(--ok);box-shadow:0 0 0 4px rgba(18,183,106,.2)}
+.tcar .body{display:block;margin-top:3px}
+.tcar.ring .plate{animation:attn .7s ease-out 1}
+.track{height:9px;border-radius:99px;margin-top:5px;background:linear-gradient(180deg,var(--asphalt-2),var(--asphalt));position:relative;overflow:hidden}
+.track::after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;
+  background:repeating-linear-gradient(90deg,rgba(255,176,32,.6) 0 10px,transparent 10px 20px)}
+
+/* Sorting bins */
+.bin{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:16px 12px 14px;
+  display:flex;flex-direction:column;align-items:center;gap:9px;box-shadow:var(--sh-s);
+  transition:transform .16s,box-shadow .18s,border-color .18s,opacity .25s}
+.bin:hover:not(:disabled){transform:translateY(-5px);border-color:var(--g);box-shadow:0 22px 38px -22px var(--g)}
+.bin:active:not(:disabled){transform:scale(.97)}
+.bin .flag{width:72px;height:50px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(16,24,40,.14),0 6px 14px -8px rgba(16,24,40,.6)}
+.bin .flag svg{width:100%;height:100%;display:block}
+.bin .bn{font-family:var(--disp);font-weight:700;font-size:14px;text-align:center;line-height:1.15}
+.bin .cnt{font-family:var(--disp);font-weight:800;font-size:12.5px;background:var(--gs);color:var(--g);border-radius:99px;padding:3px 11px;
+  font-variant-numeric:tabular-nums}
+.bin.hit{border-color:var(--ok);box-shadow:0 0 0 4px rgba(18,183,106,.2)}
+.flybadge{position:fixed;width:64px;height:64px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px;
+  z-index:96;pointer-events:none;box-shadow:var(--sh-m)}
+
+/* Memory */
+.mem{display:grid;gap:12px;margin:0 auto;width:100%}
+.mem.c3{grid-template-columns:repeat(3,1fr);max-width:430px}
+.mem.c4{grid-template-columns:repeat(4,1fr);max-width:580px}
+.mcard{perspective:900px;background:none;border:0}
+.minner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,1.15,.4,1)}
+.mcard.open .minner,.mcard.done .minner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--line);
+  border-radius:22px;box-shadow:var(--sh-s);overflow:hidden}
+.back{background:linear-gradient(140deg,#DFF7E9,#F5F8FD);display:grid;place-items:center;position:relative}
+.back::before{content:'';position:absolute;inset:0;opacity:.55;
+  background-image:repeating-linear-gradient(135deg,rgba(18,183,106,.14) 0 8px,transparent 8px 16px)}
+.back .bw{position:relative;width:52%;height:52%;border-radius:50%;background:#fff;display:grid;place-items:center;
+  box-shadow:0 6px 14px -8px rgba(18,183,106,.95)}
+.back .bw svg{width:66%;height:66%;color:var(--ok)}
+.mcard:hover:not(:disabled) .back{border-color:var(--ok)}
+.front{transform:rotateY(180deg);background:var(--surface);padding:15%}
+.mcard.done .front{border-color:var(--ok);box-shadow:0 0 0 4px rgba(18,183,106,.16)}
+.mcard.done .front::after{content:'';position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--ok);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17.5 19 7.5'/%3E%3C/svg%3E");
+  background-size:13px;background-position:center;background-repeat:no-repeat}
+.mcard.bad .minner{animation:shake .45s}
+
+/* Puzzle */
+.pzboard{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px;width:min(90vw,340px);
+  margin:0 auto;background:var(--surface);border:1.5px solid var(--line);border-radius:26px;padding:9px;
+  box-shadow:var(--sh-m);transition:gap .35s cubic-bezier(.3,1.3,.4,1)}
+.pzboard.solved{gap:0;border-color:var(--ok);box-shadow:0 0 0 5px rgba(18,183,106,.18)}
+.piece{overflow:hidden;border-radius:13px;background:var(--surface-2);border:1px solid var(--line-2);
+  transition:transform .16s,box-shadow .16s,border-color .16s}
+.piece:hover{border-color:var(--g)}
+.piece.sel{border-color:var(--g);box-shadow:0 0 0 4px var(--gs);transform:scale(.94);z-index:2}
+.pzboard.solved .piece{border-color:transparent;background:transparent;border-radius:0}
+.pza{position:absolute;width:calc(var(--n)*100%);height:calc(var(--n)*100%);
+  left:calc(var(--c)*-100%);top:calc(var(--r)*-100%)}
+
+.result{max-width:640px;margin:0 auto;padding:30px 24px;text-align:center;position:relative;overflow:hidden}
+.result::before{content:'';position:absolute;left:50%;top:-140px;width:420px;height:300px;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(255,176,32,.26),transparent 70%);pointer-events:none}
+.result h2{font-family:var(--disp);font-weight:900;font-size:clamp(30px,7vw,44px);letter-spacing:-1.4px;margin-bottom:2px;position:relative}
+.trophy{width:138px;height:130px;margin:8px auto 4px;animation:win .85s cubic-bezier(.3,1.5,.5,1) both;position:relative}
+.tier{font-family:var(--disp);font-weight:600;font-size:15.5px;color:var(--ink-2);margin-bottom:20px;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;position:relative}
+.stat{background:var(--surface-2);border:1px solid var(--line-2);border-radius:18px;padding:15px 8px}
+.stat b{display:block;font-family:var(--disp);font-weight:800;font-size:25px;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+.stat b small{font-size:13px;color:var(--muted);font-weight:600}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:600}
+.stat.a b{color:#B26A00}.stat.b b{color:#0B8A4B}.stat.c b{color:var(--blue)}
+.newrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0 4px}
+.newitem{width:76px;font-size:11px;font-weight:600;color:var(--ink-2)}
+.newitem .mini{width:58px;height:58px;margin:0 auto 5px;background:var(--surface-2);border:1px solid var(--line);border-radius:15px;padding:8px}
+.totline{font-size:13px;color:var(--muted);margin:16px 0 18px}
+.rbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chead h2{font-family:var(--disp);font-weight:800;font-size:clamp(23px,5vw,32px);letter-spacing:-.8px}
+.ctools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:12px}
+.ctile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:15px 10px 13px;
+  text-align:center;box-shadow:var(--sh-s);transition:transform .16s,box-shadow .18s,border-color .18s}
+.ctile:hover{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(45,212,191,.95);border-color:var(--teal)}
+.ctile .pic{width:76px;height:76px;margin:0 auto 9px}
+.ctile .nm{font-family:var(--disp);font-weight:600;font-size:12.5px;line-height:1.2}
+.ctile .st{position:absolute;top:10px;right:10px;width:21px;height:21px;border-radius:50%;background:#E7F8EF;display:grid;place-items:center}
+.ctile .st svg{width:13px;height:13px;color:var(--ok)}
+.ctile.todo .pic{filter:saturate(.45);opacity:.85}
+.empty{grid-column:1/-1;text-align:center;padding:46px 20px;border:1.5px dashed var(--line);border-radius:var(--r-x);color:var(--muted);font-weight:500}
+.empty b{display:block;font-family:var(--disp);font-size:16px;color:var(--ink-2);margin-bottom:6px}
+.reset{display:block;margin:26px auto 0;font-size:12.5px;color:var(--muted);text-decoration:underline;padding:8px}
+.reset:hover{color:var(--danger)}
+
+#modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.scrim{position:absolute;inset:0;background:var(--scrim);backdrop-filter:blur(5px)}
+.mbox{position:relative;background:var(--surface);border-radius:var(--r-x);box-shadow:var(--sh-l);width:min(94vw,400px);
+  max-height:86vh;max-height:86dvh;overflow-y:auto;padding:26px 22px;text-align:center;animation:pop .32s cubic-bezier(.25,1.35,.45,1) both}
+.mbox .x{position:absolute;top:12px;right:12px}
+.mlogo{width:152px;height:152px;margin:4px auto 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-l);padding:14%}
+.mbox h3{font-family:var(--disp);font-weight:800;font-size:27px;letter-spacing:-.8px}
+.mlatin{font-size:13px;color:var(--muted);margin:2px 0 12px}
+.mcountry{display:inline-flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.mcountry svg{width:22px;height:15px;border-radius:3px;box-shadow:0 0 0 1px rgba(16,24,40,.12)}
+.mfact{background:var(--warm);border:1px solid #FFE7C2;border-radius:18px;padding:15px;font-size:14px;line-height:1.5;text-align:left;margin-bottom:14px}
+.mfact b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#B26A00;margin-bottom:5px}
+.mstat{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:700;margin-bottom:14px}
+.mstat.ok{background:#E7F8EF;color:#0B8A4B}
+.mstat.todo{background:var(--blue-soft);color:var(--blue)}
+.mbox .btn.full{width:100%}
+.mbox p.txt{font-size:14px;color:var(--ink-2);margin:10px 0 18px;line-height:1.55}
+.mact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+#fx{position:fixed;inset:0;z-index:90;pointer-events:none}
+#praise{position:fixed;left:0;right:0;top:23%;z-index:80;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
+.pr{font-family:var(--disp);font-weight:800;font-size:clamp(26px,6.2vw,46px);letter-spacing:-1.2px;color:var(--gt);
+  background:var(--grad);border-radius:99px;padding:12px 30px;box-shadow:var(--sh-l);
+  animation:prIn 1.3s cubic-bezier(.25,1.35,.45,1) both;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@keyframes prIn{0%{opacity:0;transform:scale(.8) translateY(10px)}20%{opacity:1;transform:scale(1.06)}36%{transform:scale(1)}
+  74%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+#stars{position:fixed;inset:0;z-index:95;pointer-events:none}
+.sfly{position:fixed;width:28px;height:28px;color:var(--amber);filter:drop-shadow(0 3px 5px rgba(16,24,40,.35))}
+.sfly svg{width:100%;height:100%}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--topbar) + 10px);z-index:110;width:min(92vw,420px);
+  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{pointer-events:none;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
+  border-radius:15px;box-shadow:var(--sh-l);padding:10px 15px;font-size:13px;font-weight:600;max-width:100%;
+  animation:tIn .32s cubic-bezier(.25,1.35,.45,1) both}
+@keyframes tIn{from{opacity:0;transform:translateY(-12px) scale(.95)}to{opacity:1;transform:none}}
+.toast.fire{background:#FFF7EC;border-color:#FFE0B2}
+.toast.info{border-color:#C9D9FF}
+.toast .undo{pointer-events:auto;height:30px;padding:0 13px;border-radius:10px;background:var(--blue);color:#fff;
+  font-family:var(--disp);font-size:12.5px;font-weight:600;flex:none}
+
+@media (max-width:980px){.modetable{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+  .modetable{grid-template-columns:repeat(2,1fr)}
+  .opts.grid4{grid-template-columns:repeat(2,1fr);max-width:440px}
+  .wheel{width:60px;height:60px;border-radius:20px}
+  .wheel svg{width:36px;height:36px}
+}
+@media (max-width:640px){
+  :root{--topbar:58px}
+  main{padding:calc(var(--topbar) + 16px) 14px 44px}
+  .brand .word{display:none}
+  .hero{padding:20px}
+  .cell{min-height:172px;padding:15px;border-radius:22px}
+  .cell .ic{width:42px;height:42px;border-radius:14px}
+  .cell .ic svg{width:23px;height:23px}
+  .cell h3{font-size:15.5px}
+  .cell p{font-size:11.8px}
+  .cell .go{right:13px;top:15px}
+  .opts.grid3{gap:10px}
+  .tile{border-radius:20px}
+  .tile .tin{padding:13%}
+  .cgrid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .ctile .pic{width:58px;height:58px}
+  .ctile .nm{font-size:11.5px}
+  .mem.c4{grid-template-columns:repeat(3,1fr);max-width:430px}
+  .stats{gap:8px}
+  .stat b{font-size:21px}
+  .prompt{padding:20px 14px 16px}
+  .opt-row .pick{font-size:17px}
+  .ref{width:62px;height:62px}
+  .bin{padding:12px 8px 11px;border-radius:20px}
+  .bin .flag{width:56px;height:39px}
+  .bin .bn{font-size:12.5px}
+  .train{gap:4px}
+  .tcar .plate{border-radius:11px}
+}
+@media (max-width:380px){
+  .counter{padding:0 10px;font-size:13px}
+  .lang{width:29px}
+  .modetable{gap:9px}
+  .cell{min-height:164px;padding:13px}
+  .seg button{padding:0 10px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bg .wash,.carsvg .wh,.road .car,.wheel svg,.hero-logo,.cell .pulse{animation:none!important}
+  .pop,.screen.enter{animation-duration:.12s}
+  .pr{animation-duration:1s}
+}
+
+.wheel,.wheel svg{width:108px;height:108px}.wheel{background:none;border:0}.wheel svg{animation:none}.spin{transform-origin:50px 50px;animation:spin 5s linear infinite}
+.cell p,.cell .meta,.hero .lead,#modesN,.note{display:none}.cell{min-height:150px;align-items:center;justify-content:center;text-align:center;border:4px solid #fff}
+.cell .ic{width:78px;height:78px;border-radius:50%}.cell .ic svg{width:46px;height:46px}.cell h3{font-size:18px}
+.rbtns .btn{flex-direction:column;height:auto;min-width:104px;padding:12px 16px}.rbtns .btn svg{width:38px;height:38px}
+.tile .tin{padding:8%}.tcar .pin{padding:7%;display:block}.tcar.empty .pin{display:grid;padding:0}.front{padding:9%}.ref{padding:5px}.hero-logo,.mlogo{padding:7%}.washb .wasset{padding:8%}
+.mcard{aspect-ratio:1/1;align-self:start;padding:0}.face{position:absolute!important}
+.cgrid{gap:18px 12px}.ctile{background:none;border:0;box-shadow:none;padding:0;align-self:start}.ctile:hover{box-shadow:none}
+.ctile .box{display:block;position:relative;aspect-ratio:1/1;background:#fff;border:2px solid var(--line);border-radius:22px}
+.ctile .pic,.ctile.todo .pic{display:block;position:absolute;inset:11%;width:auto;height:auto;margin:0}.ctile .nm{display:block;margin-top:9px}
+.pbar{display:block;height:8px;border-radius:9px;background:#E1E8F3;overflow:hidden;width:90px;margin:8px auto}.pbar i{display:block;height:100%;background:var(--ok)}
+.ctile .box .pbar{position:absolute;left:14%;right:14%;bottom:5px;width:auto;height:5px;margin:0}
+.foamgrid{gap:0;padding:0}.foam,.foam:hover:not(:disabled){background:none;border:0;box-shadow:none;overflow:visible}.foam::after{display:none}
+.foam b{position:absolute;aspect-ratio:1/1;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,#fff 0 12%,#e9f8ff 45%,#c4e9fb 85%,#8fcdee);border:1px solid #fff}
+.listen,.say,[data-action="say"]{position:relative}.talk::before,.talk::after{content:'';position:absolute;inset:-3px;border:3px solid var(--g);border-radius:inherit;pointer-events:none;animation:waves 1.2s ease-out infinite}.talk::after{animation-delay:.6s}
+@keyframes waves{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.45)}}
+@media(max-width:640px){.wheel,.wheel svg{width:76px;height:76px}.cell{min-height:140px}}
+</style>
+</head>
+<body data-screen="boot">
+<div class="bg" aria-hidden="true"><div class="wash"></div><div class="dots"></div></div>
+
+<header class="topbar">
+  <button class="brand" data-action="home" aria-label="Home">
+    <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg></span>
+    <span class="word" id="word">Auto<span>Znaczki</span></span>
+  </button>
+  <span class="spacer"></span>
+  <span class="counter" id="total"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.6 8.6 21.2 9.2 16.2 13.6 17.7 20.1 12 16.6 6.3 20.1 7.8 13.6 2.8 9.2 9.4 8.6Z"/></svg><span id="totalN">0</span></span>
+  <div class="langs" role="group" aria-label="Language">
+    <button class="lang" data-action="lang" data-lang="pl" aria-pressed="true" title="Polski" aria-label="Polski"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#fff"/><rect y="10" width="28" height="10" fill="#DC143C"/></svg></button>
+    <button class="lang" data-action="lang" data-lang="uk" aria-pressed="false" title="Українська" aria-label="Українська"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#0057B7"/><rect y="10" width="28" height="10" fill="#FFD700"/></svg></button>
+    <button class="lang" data-action="lang" data-lang="en" aria-pressed="false" title="English" aria-label="English"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#012169"/><path d="M0 0 28 20M28 0 0 20" stroke="#fff" stroke-width="4.5"/><path d="M0 0 28 20M28 0 0 20" stroke="#C8102E" stroke-width="2"/><path d="M14 0V20M0 10H28" stroke="#fff" stroke-width="6.5"/><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3.5"/></svg></button>
+  </div>
+  <button class="iconbtn" id="sound" data-action="sound" aria-pressed="true" aria-label="Sound" title="Sound (M)">
+    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16.5 9.5q2.5 2.5 0 5M19 7q5 5 0 10"/></svg>
+    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16.5 9.5 21 14.5M21 9.5 16.5 14.5"/></svg>
+    <span class="state"></span>
+  </button>
+</header>
+
+<main>
+  <section id="boot" class="screen">
+    <div class="card bootcard">
+      <div class="mark"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><circle cx="50" cy="50" r="27"/><path d="M50 50V25M50 50L28 66M50 50L72 66"/></svg></div>
+      <h1 id="bootT"></h1><p id="bootS"></p>
+      <div class="bar"><i id="bootBar"></i></div>
+      <div class="bootnum" id="bootN">0 / 74</div>
+      <div class="bootsrc">car-logos-dataset · cdn.jsdelivr.net</div>
+    </div>
+  </section>
+
+  <section id="home" class="screen" hidden>
+    <div class="card hero">
+      <div class="hero-top">
+        <div class="grow">
+          <span class="eyebrow" id="hEye"></span>
+          <h1 id="hTitle"></h1>
+          <p class="lead" id="hLead"></p>
+        </div>
+        <span class="wheel"><svg viewBox="0 0 100 100"><defs><radialGradient id="ty"><stop offset=".68" stop-color="#3a4050"/><stop offset=".84" stop-color="#161a24"/><stop offset="1" stop-color="#05070b"/></radialGradient><linearGradient id="al" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#9aa6b8"/><stop offset="1" stop-color="#e9eef5"/></linearGradient></defs>
+<circle cx="50" cy="50" r="49" fill="url(#ty)"/><circle cx="50" cy="50" r="33" fill="#242a36"/><circle cx="50" cy="50" r="25" fill="#6b7280" stroke="#9ca3af" stroke-dasharray="2 5" stroke-width="5"/><path d="M71 33a27 27 0 0 1 3 30l-9-5a17 17 0 0 0-2-18Z" fill="#e11d2e"/>
+<g class="spin"><circle cx="50" cy="50" r="46" fill="none" stroke="#525a6b" stroke-width="4" stroke-dasharray="4 3.2"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#al)" stroke-width="6"/><g fill="url(#al)" stroke="#6b7280"><path d="M46 47 43 22h14l-3 25Z" transform="rotate(0 50 50)"/><path d="M46 47 43 22h14l-3 25Z" transform="rotate(72 50 50)"/><path d="M46 47 43 22h14l-3 25Z" transform="rotate(144 50 50)"/><path d="M46 47 43 22h14l-3 25Z" transform="rotate(216 50 50)"/><path d="M46 47 43 22h14l-3 25Z" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="13" fill="url(#al)"/><g fill="#4b5563"><circle cx="50" cy="41" r="1.8" transform="rotate(36 50 50)"/><circle cx="50" cy="41" r="1.8" transform="rotate(108 50 50)"/><circle cx="50" cy="41" r="1.8" transform="rotate(180 50 50)"/><circle cx="50" cy="41" r="1.8" transform="rotate(252 50 50)"/><circle cx="50" cy="41" r="1.8" transform="rotate(324 50 50)"/></g><circle cx="50" cy="50" r="4.5" fill="#2456E6"/></g>
+<path d="M15 36A38 38 0 0 1 46 12" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></svg></span>
+      </div>
+      <div class="hero-stats">
+        <span class="hs"><b id="sumKnown">0</b><span id="sumKnownL"></span></span>
+        <span class="hs"><b id="sumStars">0</b><span id="sumStarsL"></span></span>
+      </div>
+      <div class="road" id="homeRoad" style="--p:0"><span class="fill"></span><span class="line"></span><span class="car"></span></div>
+    </div>
+    <div class="tablehead"><h2 id="modesH"></h2><span class="eyebrow" id="modesN"></span></div>
+    <div class="modetable" id="modeTable"></div>
+    <p class="note" id="note"></p>
+    <p class="note" style="margin-top:6px"><b>car-logos-dataset</b> · jsDelivr CDN</p>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <div class="gtop">
+      <button class="iconbtn" data-action="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
+      <span class="gcount" id="gCount">1/8</span>
+      <div class="road" id="gameRoad" style="--p:0"><span class="fill"></span><span class="line"></span><span class="car"></span></div>
+      <span class="chip" id="roundChip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.6 8.6 21.2 9.2 16.2 13.6 17.7 20.1 12 16.6 6.3 20.1 7.8 13.6 2.8 9.2 9.4 8.6Z"/></svg><span id="roundN">0</span></span>
+      <span class="chip fire" id="streak" hidden>🔥 <span id="streakN">2</span></span>
+    </div>
+    <div class="card prompt">
+      <span class="eyebrow" id="pEye"></span>
+      <div class="prow">
+        <div id="pMain"></div>
+        <button class="btn game listen" id="listen" data-action="listen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16.5 9.5q2.5 2.5 0 5M19 7q5 5 0 10"/></svg>
+          <span id="listenL"></span>
+        </button>
+      </div>
+      <div class="psub" id="pSub"></div>
+      <div class="hud" id="hud" hidden></div>
+    </div>
+    <div class="opts grid3" id="opts"></div>
+    <div class="gfoot"><button class="btn ok lg" id="next" data-action="next" hidden><span id="nextL"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <section id="result" class="screen" hidden><div id="resultBox"></div></section>
+
+  <section id="catalog" class="screen" hidden>
+    <div class="chead"><h2 id="catH"></h2><span class="counter" id="catCount"></span></div>
+    <div class="ctools">
+      <div class="seg" role="group" aria-label="Filter">
+        <button data-action="filter" data-f="all" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span id="fAll"></span></button>
+        <button data-action="filter" data-f="known" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg><span id="fKnown"></span></button>
+        <button data-action="filter" data-f="new" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.6 8.6 21.2 9.2 16.2 13.6 17.7 20.1 12 16.6 6.3 20.1 7.8 13.6 2.8 9.2 9.4 8.6Z"/></svg><span id="fNew"></span></button>
+      </div>
+    </div>
+    <div class="cgrid" id="cGrid"></div>
+    <button class="reset" id="resetL" data-action="reset"></button>
+  </section>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="praise" aria-hidden="true"></div>
+<div id="stars" aria-hidden="true"></div>
+<div id="modal" hidden><div class="scrim" data-action="close"></div><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript><p style="position:fixed;inset:0;z-index:200;background:#fff;display:grid;place-items:center;padding:24px;text-align:center;font-weight:600">Włącz JavaScript, aby zagrać 🚗</p></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   Numbers spelled out — TTS reads digits with the wrong accent
+   when the system voice does not match the UI language.
+   ============================================================ */
+const NUM={
+ pl:['zero','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem','dziewięć','dziesięć','jedenaście','dwanaście','trzynaście','czternaście','piętnaście','szesnaście','siedemnaście','osiemnaście','dziewiętnaście','dwadzieścia'],
+ uk:['нуль','одна','дві','три','чотири','п’ять','шість','сім','вісім','дев’ять','десять','одинадцять','дванадцять','тринадцять','чотирнадцять','п’ятнадцять','шістнадцять','сімнадцять','вісімнадцять','дев’ятнадцять','двадцять'],
+ en:['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']};
+function numWord(n){n=Math.max(0,Math.min(30,n|0));const a=NUM[S.lang]||NUM.en;
+ if(n<=20)return a[n];
+ if(n===30)return S.lang==='pl'?'trzydzieści':S.lang==='uk'?'тридцять':'thirty';
+ const b=S.lang==='pl'?'dwadzieścia':S.lang==='uk'?'двадцять':'twenty';
+ return b+(S.lang==='en'?'-':' ')+a[n-20];}
+const plW=n=>{if(n===1)return'gwiazdkę';const m=n%10,h=n%100;return m>=2&&m<=4&&(h<12||h>14)?'gwiazdki':'gwiazdek';};
+const ukW=n=>{const m=n%10,h=n%100;return m===1&&h!==11?'зірочку':m>=2&&m<=4&&(h<12||h>14)?'зірочки':'зірочок';};
+const enW=n=>n===1?'star':'stars';
+
+/* ============================ UI strings ============================ */
+const T={
+pl:{title:'AutoZnaczki',eye:'Gra dla przedszkolaków',
+ lead:'Siedem gier ze znaczkami samochodów i katalog 74 marek. Wszystko mówi na głos — czytanie nie jest potrzebne.',
+ bootT:'Tankujemy autka…',bootS:'Pobieramy prawdziwe znaczki marek',knownL:'/ {b} marek',starsL:'gwiazdek',
+ lvl:'Poziom',lv1:'Maluch',lv2:'Kierowca',lv3:'Mistrz',
+ lv1d:'3 opcje · najsłynniejsze marki · najprostsze wzory',lv2d:'3 opcje · wszystkie 74 marek · trudniejsze wzory',lv3d:'4 opcje · więcej elementów · dla starszaków',
+ lv1s:'Poziom Maluch',lv2s:'Poziom Kierowca',lv3s:'Poziom Mistrz',
+ modes:'Wybierz grę',modesN:'7 gier + katalog',
+ mWash:'Myjnia',mWashD:'Znaczek schował się pod pianą. Zmywaj ją i zgadnij, kto to — im mniej zmyjesz, tym więcej gwiazdek.',
+ mFind:'Znajdź znaczek',mFindD:'Posłuchaj nazwy marki i stuknij właściwy znaczek.',
+ mTrain:'Dokończ pociąg',mTrainD:'Wagony jadą w pewnym porządku. Zgadnij, jaki znaczek jedzie dalej.',
+ mMemo:'Memo — pary',mMemoD:'Podejrzyj układ, a potem odkrywaj dwa takie same znaczki.',
+ mSort:'Skąd to auto?',mSortD:'Każda marka ma swój kraj. Wrzuć znaczek do właściwej flagi.',
+ mPuzzle:'Ułóż znaczek',mPuzzleD:'Zamieniaj kawałki miejscami, aż powstanie cały znaczek.',
+ mGuess:'Zgadnij nazwę',mGuessD:'Zobacz znaczek i wybierz nazwę. Każdą odpowiedź można podsłuchać.',
+ mCat:'Katalog marek',mCatD:'Wszystkie marki z ciekawostkami. Stuknij znaczek i posłuchaj.',
+ metaOpt:'{n} opcje',metaPairs:'{n} par',metaPieces:'{n} kawałki',metaCars:'{n} autek',metaCat:'{a} / {b}',
+ note:'Za dobrą odpowiedź dostajesz gwiazdki. Nie ma przegranej ani limitu czasu.',
+ eWash:'MYJNIA',eFind:'ZNAJDŹ ZNACZEK',eTrain:'DOKOŃCZ POCIĄG',eMemo:'ZNAJDŹ PARY',eSort:'SKĄD TO AUTO?',ePuzzle:'UŁÓŻ ZNACZEK',eGuess:'ZGADNIJ NAZWĘ',
+ listen:'Posłuchaj',next:'Dalej',opt:'Opcja {n}',sayOpt:'Posłuchaj tej nazwy',piece:'Kawałek {n}',car:'Wagon {n}',
+ washQ:'Kto schował się pod pianą?',washHint:'Stukaj pianę, aby ją zmyć.',washStars:'Do zdobycia',
+ trainQ:'Co jedzie dalej?',trainHint:'Stuknij wagon, aby usłyszeć jego nazwę.',
+ sortQ:'Z jakiego kraju jest ta marka?',sortHint:'Stuknij flagę, aby wybrać kraj.',
+ sortYes:'{b}. To {c}.',sortNo:'Nie. {b} to {c}.',
+ qGuess:'Co to za marka?',memoIntro:'Znajdź pary takich samych znaczków.',
+ memoPeek:'Zapamiętaj, gdzie co jest!',memoHint:'Odkrywaj kartki i szukaj dwóch takich samych.',
+ puzzleSay:'Ułóż znaczek {x}.',puzzleHint:'Stuknij dwa kawałki, aby zamienić je miejscami.',
+ where:n=>'Gdzie jest '+n+'?',yes:(p,n)=>p+' To '+n+'.',hint:'Spójrz na podpowiedź.',
+ praise:['Brawo!','Świetnie!','Super!','Tak trzymaj!','Mistrz!','Hura!','Wspaniale!'],
+ miss:['Spróbuj jeszcze raz.','Prawie. Jeszcze raz.','Ojej. Spróbuj inny.'],
+ fin:'META!',gold:'Złoty puchar — super kierowca!',silver:'Srebrny puchar — świetna jazda!',bronze:'Brązowy puchar — tak trzymaj!',
+ sStars:'Gwiazdki',sNew:'Nowe marki',sStreak:'Najlepsza seria',newFriends:'Nowo poznane marki',
+ totLine:'Razem: {s} gwiazdek · poznane marki {a}/{b}',again:'Jeszcze raz',catalog:'Katalog',home:'Dom',
+ catH:'Katalog marek',catCount:'{a} / {b}',fAll:'Wszystkie',fKnown:'Poznane',fNew:'Do nauki',
+ empty:'Nic tu nie ma.',empty2:'Zagraj rundę albo zmień filtr.',
+ reset:'Dla rodziców: zresetuj postęp',resetT:'Zresetować postęp?',resetX:'Gwiazdki i poznane marki zostaną usunięte. To przycisk dla rodziców.',
+ resetY:'Tak, usuń',resetN:'Nie, zostaw',
+ tS3:'Seria trzy. Tak trzymaj!',tS5:'Seria pięć. Ale forma!',tS8:'Seria osiem. Niesamowite!',
+ tOff:'Brak internetu. Gramy narysowanymi znaczkami.',tClear:'Postęp usunięty.',tBack:'Przywrócono.',undo:'Cofnij',
+ noVoice:'W systemie nie ma polskiego głosu. Wymowa może być niedokładna.',
+ country:'Kraj',fact:'CIEKAWOSTKA',knownBadge:'Poznane',unknownBadge:'Jeszcze do nauki',
+ hi:'Cześć!',totalT:'Razem gwiazdki',roundT:'Gwiazdki w tej rundzie',
+ res:n=>'Meta! Zdobywasz '+numWord(n)+' '+plW(n)+'. Brawo!'},
+uk:{title:'АвтоЗначки',eye:'Гра для дошкільнят',
+ lead:'Сім ігор зі значками автомобілів і каталог 74 марки. Усе озвучено — читати не потрібно.',
+ bootT:'Заправляємо машинки…',bootS:'Завантажуємо справжні значки марок',knownL:'/ {b} марок',starsL:'зірочок',
+ lvl:'Рівень',lv1:'Малюк',lv2:'Водій',lv3:'Гонщик',
+ lv1d:'3 варіанти · найвідоміші марки · найпростіші візерунки',lv2d:'3 варіанти · усі 74 марки · складніші візерунки',lv3d:'4 варіанти · більше елементів · для старших',
+ lv1s:'Рівень Малюк',lv2s:'Рівень Водій',lv3s:'Рівень Гонщик',
+ modes:'Обери гру',modesN:'7 ігор + каталог',
+ mWash:'Автомийка',mWashD:'Значок сховався під піною. Змивай її та вгадуй, хто це — менше змитого, більше зірочок.',
+ mFind:'Знайди значок',mFindD:'Послухай назву марки і тисни на правильний значок.',
+ mTrain:'Продовж поїзд',mTrainD:'Вагони їдуть у певному порядку. Вгадай, який значок їде далі.',
+ mMemo:'Меморі-пари',mMemoD:'Підгляни розклад, потім відкривай два однакові значки.',
+ mSort:'Звідки машинка?',mSortD:'Кожна марка має свою країну. Поклади значок до правильного прапора.',
+ mPuzzle:'Склади значок',mPuzzleD:'Міняй шматочки місцями, доки не вийде цілий значок.',
+ mGuess:'Вгадай назву',mGuessD:'Подивись на значок і обери назву. Кожну відповідь можна послухати.',
+ mCat:'Каталог марок',mCatD:'Усі марки з цікавинками. Тисни на значок і слухай.',
+ metaOpt:'{n} варіанти',metaPairs:'{n} пар',metaPieces:'{n} шматочки',metaCars:'{n} авто',metaCat:'{a} / {b}',
+ note:'За правильну відповідь — зірочки. Тут немає програшу й обмеження часу.',
+ eWash:'АВТОМИЙКА',eFind:'ЗНАЙДИ ЗНАЧОК',eTrain:'ПРОДОВЖ ПОЇЗД',eMemo:'ЗНАЙДИ ПАРИ',eSort:'ЗВІДКИ МАШИНКА?',ePuzzle:'СКЛАДИ ЗНАЧОК',eGuess:'ВГАДАЙ НАЗВУ',
+ listen:'Послухай',next:'Далі',opt:'Варіант {n}',sayOpt:'Послухай цю назву',piece:'Шматочок {n}',car:'Вагон {n}',
+ washQ:'Хто сховався під піною?',washHint:'Тисни на піну, щоб її змити.',washStars:'Можна здобути',
+ trainQ:'Що їде далі?',trainHint:'Тисни на вагон, щоб почути його назву.',
+ sortQ:'З якої країни ця марка?',sortHint:'Тисни на прапор, щоб обрати країну.',
+ sortYes:'{b}. Це {c}.',sortNo:'Ні. {b} — це {c}.',
+ qGuess:'Що це за марка?',memoIntro:'Знайди пари однакових значків.',
+ memoPeek:'Запам’ятай, де що є!',memoHint:'Перевертай картки й шукай два однакові.',
+ puzzleSay:'Склади значок {x}.',puzzleHint:'Торкнись двох шматочків, щоб поміняти їх місцями.',
+ where:n=>'Де '+n+'?',yes:(p,n)=>p+' Це '+n+'.',hint:'Подивись на підказку.',
+ praise:['Молодець!','Чудово!','Супер!','Так тримати!','Чемпіон!','Ура!','Блискуче!'],
+ miss:['Спробуй ще.','Майже. Ще разок.','Ой. Спробуй інший.'],
+ fin:'ФІНІШ!',gold:'Золотий кубок — суперводій!',silver:'Срібний кубок — чудова їзда!',bronze:'Бронзовий кубок — так тримати!',
+ sStars:'Зірочки',sNew:'Нові марки',sStreak:'Найкраща серія',newFriends:'Нові вивчені марки',
+ totLine:'Разом: {s} зірочок · вивчені марки {a}/{b}',again:'Ще раз',catalog:'Каталог',home:'Додому',
+ catH:'Каталог марок',catCount:'{a} / {b}',fAll:'Усі',fKnown:'Вивчені',fNew:'Ще вчу',
+ empty:'Тут поки порожньо.',empty2:'Зіграй заїзд або зміни фільтр.',
+ reset:'Для батьків: скинути прогрес',resetT:'Скинути прогрес?',resetX:'Зірочки та вивчені марки буде стерто. Це кнопка для батьків.',
+ resetY:'Так, стерти',resetN:'Ні, залишити',
+ tS3:'Серія три. Так тримати!',tS5:'Серія п’ять. Ти в ударі!',tS8:'Серія вісім. Неймовірно!',
+ tOff:'Немає інтернету. Граємо з намальованими значками.',tClear:'Прогрес очищено.',tBack:'Повернуто.',undo:'Повернути',
+ noVoice:'У системі немає українського голосу. Вимова може бути неточною.',
+ country:'Країна',fact:'ЦІКАВИНКА',knownBadge:'Вивчено',unknownBadge:'Ще вивчаємо',
+ hi:'Привіт!',totalT:'Усього зірочок',roundT:'Зірочки за цей заїзд',
+ res:n=>'Фініш! Ти заробив '+numWord(n)+' '+ukW(n)+'. Молодець!'},
+en:{title:'Car Badges',eye:'A game for preschoolers',
+ lead:'Seven car-badge games and a catalog of 74 brands. Everything is spoken aloud — no reading needed.',
+ bootT:'Filling up the cars…',bootS:'Fetching real brand logos',knownL:'/ {b} brands',starsL:'stars',
+ lvl:'Level',lv1:'Little one',lv2:'Driver',lv3:'Racer',
+ lv1d:'3 choices · most famous brands · simplest patterns',lv2d:'3 choices · all 74 brands · trickier patterns',lv3d:'4 choices · more pieces · for older kids',
+ lv1s:'Level Little one',lv2s:'Level Driver',lv3s:'Level Racer',
+ modes:'Pick a game',modesN:'7 games + catalog',
+ mWash:'Car wash',mWashD:'A badge is hiding under the foam. Wash it away and guess — less washing means more stars.',
+ mFind:'Find the badge',mFindD:'Listen to the brand name and tap the right badge.',
+ mTrain:'Finish the train',mTrainD:'The wagons follow a pattern. Guess which badge comes next.',
+ mMemo:'Memory pairs',mMemoD:'Peek at the layout, then flip two matching badges.',
+ mSort:'Where is it from?',mSortD:'Every brand has its country. Drop the badge onto the right flag.',
+ mPuzzle:'Build the badge',mPuzzleD:'Swap the pieces until the whole badge appears.',
+ mGuess:'Guess the name',mGuessD:'See the badge and pick its name. You can hear every answer.',
+ mCat:'Brand catalog',mCatD:'Every brand with a fun fact. Tap a badge and listen.',
+ metaOpt:'{n} choices',metaPairs:'{n} pairs',metaPieces:'{n} pieces',metaCars:'{n} cars',metaCat:'{a} / {b}',
+ note:'A correct answer gives you stars. No losing and no time limit.',
+ eWash:'CAR WASH',eFind:'FIND THE BADGE',eTrain:'FINISH THE TRAIN',eMemo:'FIND THE PAIRS',eSort:'WHERE IS IT FROM?',ePuzzle:'BUILD THE BADGE',eGuess:'GUESS THE NAME',
+ listen:'Listen',next:'Next',opt:'Option {n}',sayOpt:'Hear this name',piece:'Piece {n}',car:'Wagon {n}',
+ washQ:'Who is hiding under the foam?',washHint:'Tap the foam to wash it away.',washStars:'Up for grabs',
+ trainQ:'What comes next?',trainHint:'Tap a wagon to hear its name.',
+ sortQ:'Which country is this brand from?',sortHint:'Tap a flag to choose a country.',
+ sortYes:'{b}. That is {c}.',sortNo:'No. {b} is from {c}.',
+ qGuess:'What brand is this?',memoIntro:'Find pairs of matching badges.',
+ memoPeek:'Remember where everything is!',memoHint:'Flip the cards and look for two the same.',
+ puzzleSay:'Build the {x} badge.',puzzleHint:'Tap two pieces to swap them.',
+ where:n=>'Where is '+n+'?',yes:(p,n)=>p+' It is '+n+'.',hint:'Look at the hint.',
+ praise:['Well done!','Great!','Super!','Keep it up!','Champion!','Hooray!','Awesome!'],
+ miss:['Try again.','Almost. Once more.','Oops. Try another one.'],
+ fin:'FINISH!',gold:'Gold trophy — super driver!',silver:'Silver trophy — great driving!',bronze:'Bronze trophy — keep it up!',
+ sStars:'Stars',sNew:'New brands',sStreak:'Best streak',newFriends:'Newly learned brands',
+ totLine:'Total: {s} stars · brands learned {a}/{b}',again:'Play again',catalog:'Catalog',home:'Home',
+ catH:'Brand catalog',catCount:'{a} / {b}',fAll:'All',fKnown:'Learned',fNew:'Learning',
+ empty:'Nothing here yet.',empty2:'Play a round or change the filter.',
+ reset:'For parents: reset progress',resetT:'Reset progress?',resetX:'Stars and learned brands will be erased. This button is for parents.',
+ resetY:'Yes, reset',resetN:'No, keep',
+ tS3:'Streak three. Keep it up!',tS5:'Streak five. On fire!',tS8:'Streak eight. Amazing!',
+ tOff:'No internet. Playing with drawn logos.',tClear:'Progress cleared.',tBack:'Restored.',undo:'Undo',
+ noVoice:'No English system voice found. Pronunciation may be off.',
+ country:'Country',fact:'FUN FACT',knownBadge:'Learned',unknownBadge:'Still learning',
+ hi:'Hello!',totalT:'Total stars',roundT:'Stars in this race',
+ res:n=>'Finish! You earned '+numWord(n)+' '+enW(n)+'. Well done!'}};
+const PH={uk:{where:['Де {n}?','Знайди {n}!','Покажи, де {n}.','А де тут {n}?'],washQ:['Хто сховався під піною?','Чий це значок?','Змий піну й вгадай!'],trainQ:['Що їде далі?','Який вагон наступний?','Продовж поїзд!'],qGuess:['Що це за марка?','Як називається ця машинка?','Впізнаєш значок?'],sortQ:['З якої вона країни?','Звідки ця машинка?','Покажи її прапорець.'],hint:['Подивись на підказку.','Я трішки допоможу.','Дивись, ось тут світиться.'],puzzleSay:['Склади значок {x}.','Збери значок {x}!','Допоможи скласти {x}.'],praise:['Відмінно!','Оце так!','Влучно!','Ти молодчинка!'],miss:['Подумай ще трішки.','Не зовсім. Пробуй!','Нічого, спробуй ще.']},
+pl:{where:['Gdzie jest {n}?','Znajdź {n}!','Pokaż, gdzie jest {n}.'],washQ:['Kto schował się pod pianą?','Czyj to znaczek?','Zmyj pianę i zgadnij!'],trainQ:['Co jedzie dalej?','Który wagon będzie następny?','Dokończ pociąg!'],qGuess:['Co to za marka?','Jak nazywa się to auto?','Poznajesz znaczek?'],sortQ:['Z jakiego jest kraju?','Skąd jest to auto?','Pokaż jego flagę.'],hint:['Spójrz na podpowiedź.','Trochę pomogę.','Zobacz, tu świeci.'],puzzleSay:['Ułóż znaczek {x}.','Złóż znaczek {x}!','Pomóż ułożyć {x}.'],praise:['Doskonale!','Ale super!','W dziesiątkę!'],miss:['Pomyśl jeszcze.','Nie całkiem. Próbuj!','Nic nie szkodzi, jeszcze raz.']},
+en:{where:['Where is {n}?','Find {n}!','Show me {n}.'],washQ:['Who is under the foam?','Whose badge is this?','Wash and guess!'],trainQ:['What comes next?','Which wagon is next?','Finish the train!'],qGuess:['What brand is this?','What is this car called?','Do you know this badge?'],sortQ:['Which country is it from?','Where does this car come from?','Show me its flag.'],hint:['Look at the hint.','I will help a little.','See, it is glowing.'],puzzleSay:['Build the {x} badge.','Put {x} together!','Help me build {x}.'],praise:['Excellent!','Wow!','Spot on!'],miss:['Think a bit more.','Not quite. Try!','That is okay, once more.']}};
+for(const l in PH){T[l].praise.push(...PH[l].praise);T[l].miss.push(...PH[l].miss);}
+const last={};function ph(k,v){const a=PH[S.lang][k];let i;do{i=Math.random()*a.length|0;}while(a.length>1&&i===last[k]);last[k]=i;return a[i].replace(/\{\w\}/,v||'');}
+const LANGCODE={pl:'pl-PL',uk:'uk-UA',en:'en-US'};
+
+/* ====================== Countries and 74 brands ====================== */
+const C={de:['Німеччина','Niemcy','Germany'],jp:['Японія','Japonia','Japan'],fr:['Франція','Francja','France'],
+ cz:['Чехія','Czechy','Czechia'],us:['США','USA','USA'],kr:['Корея','Korea','South Korea'],se:['Швеція','Szwecja','Sweden'],
+ it:['Італія','Włochy','Italy'],gb:['Англія','Anglia','England'],es:['Іспанія','Hiszpania','Spain'],
+ ro:['Румунія','Rumunia','Romania'],cn:['Китай','Chiny','China']};
+/* Hand-drawn flags: emoji flags fall back to letters on some systems. */
+const FLAG={
+ de:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg>',
+ jp:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg>',
+ fr:'<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>',
+ cz:'<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#D7141A"/><path d="M0 0 15 10 0 20Z" fill="#11457E"/></svg>',
+ us:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#B22234"><rect width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.16" width="30" height="1.54"/><rect y="9.24" width="30" height="1.54"/><rect y="12.32" width="30" height="1.54"/><rect y="15.4" width="30" height="1.54"/><rect y="18.48" width="30" height="1.52"/></g><rect width="13" height="10.8" fill="#3C3B6E"/><g fill="#fff"><circle cx="3" cy="2.4" r="1"/><circle cx="7" cy="2.4" r="1"/><circle cx="11" cy="2.4" r="1"/><circle cx="5" cy="5.4" r="1"/><circle cx="9" cy="5.4" r="1"/><circle cx="3" cy="8.4" r="1"/><circle cx="7" cy="8.4" r="1"/><circle cx="11" cy="8.4" r="1"/></g></svg>',
+ kr:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M15 4a6 6 0 0 1 0 12 6 6 0 0 0 0-12Z" fill="#0047A0"/><path d="M15 4a6 6 0 0 0 0 12 6 6 0 0 1 0-12Z" fill="#CD2E3A"/><circle cx="15" cy="10" r="6" fill="none"/><g stroke="#101828" stroke-width="1.1"><path d="M4 4.5 7 6.5M4 6.5 7 8.5M23 13.5 26 15.5M23 15.5 26 17.5M23 4.5 26 6.5M4 13.5 7 15.5"/></g></svg>',
+ se:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#006AA7"/><rect x="9" width="4" height="20" fill="#FECC00"/><rect y="8" width="30" height="4" fill="#FECC00"/></svg>',
+ it:'<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg>',
+ gb:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4.6"/><path d="M0 0 30 20M30 0 0 20" stroke="#C8102E" stroke-width="2.2"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6.6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.6"/></svg>',
+ es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>',
+ ro:'<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#002B7F"/><rect x="10" width="10" height="20" fill="#FCD116"/><rect x="20" width="10" height="20" fill="#CE1126"/></svg>',
+ cn:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#DE2910"/><path d="M6 3 7.4 6.2 10.8 6.5 8.2 8.8 9 12.2 6 10.4 3 12.2 3.8 8.8 1.2 6.5 4.6 6.2Z" fill="#FFDE00"/><g fill="#FFDE00"><circle cx="12.5" cy="3.2" r="1"/><circle cx="14.6" cy="5.6" r="1"/><circle cx="14.6" cy="8.8" r="1"/><circle cx="12.5" cy="11" r="1"/></g></svg>'};
+function B(s,u,p,e,l,c,col,fu,fp,fe){return{slug:s,names:{uk:u,pl:p,en:e},latin:l,country:c,color:col,facts:{uk:fu,pl:fp,en:fe}};}
+const BRANDS=[
+B('audi','Ауді','Audi','Audi','Audi','de','#C40233','Чотири кільця — чотири компанії, що обійнялися!','Cztery kółka to cztery firmy, które się połączyły!','Four rings — four companies holding hands!'),
+B('bmw','Беемве','BMW','BMW','BMW','de','#1C69D4','Синьо-білі шматочки схожі на пропелер літачка!','Niebiesko-białe pola jak śmigło samolotu!','Blue and white parts look like a propeller!'),
+B('mercedes-benz','Мерседес','Mercedes','Mercedes','Mercedes-Benz','de','#5C6B7A','Трипроменева зірка: земля, вода і небо!','Trójramienna gwiazda: ląd, woda i niebo!','A three-point star: land, sea and sky!'),
+B('volkswagen','Фольксваген','Volkswagen','Volkswagen','Volkswagen','de','#001E50','Літери V і W стоять одна над одною, як акробати!','Litery V i W jak akrobaci!','Letters V and W stand like acrobats!'),
+B('toyota','Тойота','Toyota','Toyota','Toyota','jp','#EB0A1E','У трьох овалах сховані літери слова Тойота!','W trzech owalach ukryte są litery słowa Toyota!','Three ovals hide the letters of Toyota!'),
+B('renault','Рено','Renault','Renault','Renault','fr','#F2C500','Значок-ромб схожий на коштовний алмаз!','Romb wygląda jak drogocenny diament!','The diamond badge looks like a gem!'),
+B('peugeot','Пежо','Peugeot','Peugeot','Peugeot','fr','#23324D','На значку гарчить лев — король доріг!','Na znaczku ryczy lew — król dróg!','A lion roars on the badge!'),
+B('skoda','Шкода','Škoda','Škoda','Škoda','cz','#4BA82E','Зелена стріла з крилами летить уперед!','Zielona strzała ze skrzydłami leci do przodu!','A green winged arrow flies forward!'),
+B('ford','Форд','Ford','Ford','Ford','us','#003478','Синій овал із підписом, наче лист від друга!','Niebieski owal z podpisem jak list od przyjaciela!','A blue oval with a signature!'),
+B('hyundai','Хюндай','Hyundai','Hyundai','Hyundai','kr','#002C5F','Нахилена літера H — рукостискання друзів!','Pochylona litera H to uścisk dłoni!','The tilted H is a handshake!'),
+B('kia','Кіа','KIA','KIA','KIA','kr','#05141F','Значок схожий на швидкий підпис маркером!','Znaczek jak szybki podpis mazakiem!','The badge looks like a marker signature!'),
+B('nissan','Ніссан','Nissan','Nissan','Nissan','jp','#C3002F','Срібне коло з місточком посередині!','Srebrne koło z mostkiem pośrodku!','A silver circle with a little bridge!'),
+B('mazda','Мазда','Mazda','Mazda','Mazda','jp','#910A2D','Літера M розправила крила, як чайка!','Litera M rozłożyła skrzydła jak mewa!','The M spreads wings like a seagull!'),
+B('mitsubishi','Міцубіші','Mitsubishi','Mitsubishi','Mitsubishi','jp','#E60012','Три червоні ромбики склалися у зірочку!','Trzy czerwone romby tworzą gwiazdkę!','Three red diamonds make a star!'),
+B('honda','Хонда','Honda','Honda','Honda','jp','#CC0000','Велика літера H у віконці — просто і сміливо!','Wielka litera H w okienku!','A big letter H in a window!'),
+B('chevrolet','Шевроле','Chevrolet','Chevrolet','Chevrolet','us','#D1A856','Цей золотий значок називають метеликом!','Ta złota odznaka to motylek!','This golden badge is called the bowtie!'),
+B('citroen','Сітроен','Citroën','Citroën','Citroën','fr','#DA291C','Дві стрілочки вгору — сходинки для ракети!','Dwie strzałki w górę jak schodki rakiety!','Two chevrons up — steps for a rocket!'),
+B('opel','Опель','Opel','Opel','Opel','de','#F0C800','Блискавка в колі — і авто мчить!','Błyskawica w kole — i auto pędzi!','A lightning bolt in a circle!'),
+B('volvo','Вольво','Volvo','Volvo','Volvo','se','#1B365D','Коло зі стрілкою — знак заліза, міцний як богатир!','Koło ze strzałką to znak żelaza!','The circle with an arrow is the iron symbol!'),
+B('tesla','Тесла','Tesla','Tesla','Tesla','us','#E82127','Літера T, як ніс ракети: авто на батарейках!','Litera T jak nos rakiety: auta na baterie!','A T like a rocket nose: battery cars!'),
+B('porsche','Порше','Porsche','Porsche','Porsche','de','#B12B28','На гербі коник, що скаче вулицями Штутгарта!','Na herbie konik galopujący po Stuttgarcie!','The crest shows a galloping horse!'),
+B('ferrari','Феррарі','Ferrari','Ferrari','Ferrari','it','#FF2800','Чорний коник на жовтому щиті — найшвидший!','Czarny konik na żółtej tarczy — najszybszy!','A black horse on a yellow shield!'),
+B('lamborghini','Ламборгіні','Lamborghini','Lamborghini','Lamborghini','it','#C99A2C','Золотий бик на щиті: який сильний!','Złoty byk na tarczy: jaki silny!','A golden bull on a shield!'),
+B('jeep','Джип','Jeep','Jeep','Jeep','us','#4A5D23','Джипи люблять гори, калюжі та пригоди!','Jeepy kochają góry, kałuże i przygody!','Jeeps love mountains and puddles!'),
+B('mini','Міні','MINI','MINI','MINI','gb','#2B2B2B','Маленьке авто з крилами — міні, але завзяте!','Małe autko ze skrzydłami — mini, ale dzielne!','A little car with wings — mini but mighty!'),
+B('suzuki','Сузукі','Suzuki','Suzuki','Suzuki','jp','#E30613','Червона літера S — гостра, як меч самурая!','Czerwona litera S ostra jak miecz samuraja!','A red S sharp as a samurai sword!'),
+B('subaru','Субару','Subaru','Subaru','Subaru','jp','#013C74','Зірочки на синьому — це сузір’я Плеяди!','Gwiazdki na niebieskim to Plejady!','The stars on blue are the Pleiades!'),
+B('lexus','Лексус','Lexus','Lexus','Lexus','jp','#2B2B2B','Літера L в овалі — значок розкішних авто!','Litera L w owalu — luksusowe auta!','An L in an oval — luxury cars!'),
+B('seat','Сеат','SEAT','SEAT','SEAT','es','#D6001C','Іспанські авто з характером — літера S!','Hiszpańskie auta z charakterem — litera S!','Spanish cars with character — the S!'),
+B('dacia','Дачія','Dacia','Dacia','Dacia','ro','#4E5B4B','Прості й витривалі машини з Румунії.','Proste i wytrzymałe auta z Rumunii.','Simple, tough cars from Romania.'),
+B('fiat','Фіат','Fiat','Fiat','Fiat','it','#941B1E','Маленькі італійські авто люблять вузькі вулички!','Małe włoskie auta kochają wąskie uliczki!','Little Italian cars love narrow streets!'),
+B('alfa-romeo','Альфа Ромео','Alfa Romeo','Alfa Romeo','Alfa Romeo','it','#9E1B32','У колі хрест і змійка — герб Мілана!','W kole krzyż i wąż — herb Mediolanu!','A cross and a serpent — the crest of Milan!'),
+B('lancia','Лянча','Lancia','Lancia','Lancia','it','#1B3A6B','Італійські авто зі щитом і прапорцем!','Włoskie auta z tarczą i chorągiewką!','Italian cars with a shield and flag!'),
+B('abarth','Абарт','Abarth','Abarth','Abarth','it','#D6001C','На щиті скорпіон: маленькі, але дуже швидкі!','Na tarczy skorpion: małe, ale szybkie!','A scorpion shield: small but fast!'),
+B('jaguar','Ягуар','Jaguar','Jaguar','Jaguar','gb','#2B2B2B','На значку стрибає ягуар — спритний кіт!','Na znaczku skacze jaguar — zwinny kot!','A jaguar leaps on the badge!'),
+B('land-rover','Ленд Ровер','Land Rover','Land Rover','Land Rover','gb','#005A2B','Зелений овал — ці авто не бояться калюж!','Zielony owal — te auta nie boją się kałuż!','A green oval — these cars fear no puddles!'),
+B('bentley','Бентлі','Bentley','Bentley','Bentley','gb','#33475B','Літера B із крилами — розкіш, що летить!','Litera B ze skrzydłami — luksus, który leci!','A winged B — luxury that flies!'),
+B('rolls-royce','Роллс-Ройс','Rolls-Royce','Rolls-Royce','Rolls-Royce','gb','#2B3A55','Дві літери R — найурочистіші авто світу!','Dwie litery R — najbardziej dostojne auta!','Two letter R — the most dignified cars!'),
+B('aston-martin','Астон Мартін','Aston Martin','Aston Martin','Aston Martin','gb','#00594F','Крила з написом — авто для джентльменів!','Skrzydła z napisem — auta dla dżentelmenów!','Wings with a name — cars for gentlemen!'),
+B('maserati','Мазераті','Maserati','Maserati','Maserati','it','#0C2340','Тризуб Нептуна — володаря морів!','Trójząb Neptuna — władcy mórz!','The trident of Neptune, ruler of the seas!'),
+B('bugatti','Бугатті','Bugatti','Bugatti','Bugatti','fr','#BE0030','Червоний овал із перлинами — дуже швидкі авто!','Czerwony owal z perełkami — bardzo szybkie auta!','A red oval with pearls — very fast cars!'),
+B('mclaren','Макларен','McLaren','McLaren','McLaren','gb','#FF8000','Помаранчевий знак — авто з Формули один!','Pomarańczowy smukły znak — auta z Formuły jeden!','An orange swoosh — Formula One cars!'),
+B('lotus','Лотус','Lotus','Lotus','Lotus','gb','#0B6B3A','Жовто-зелений значок — легкі, як квітка лотоса!','Żółto-zielony znaczek — lekkie jak kwiat lotosu!','A yellow-green badge — light as a lotus!'),
+B('smart','Смарт','smart','smart','smart','de','#F5A700','Крихітне міське авто — паркується будь-де!','Malutkie miejskie auto — zaparkuje wszędzie!','A tiny city car — it parks anywhere!'),
+B('cupra','Купра','Cupra','Cupra','Cupra','es','#96784B','Мідний знак — гарячі іспанські авто!','Miedziany znak — gorące hiszpańskie auta!','A copper emblem — hot Spanish cars!'),
+B('ds','ДС','DS','DS','DS Automobiles','fr','#2B2B2B','Літери D і S — французька розкіш!','Litery D i S — francuski luksus!','Letters D and S — French luxury!'),
+B('genesis','Дженезіс','Genesis','Genesis','Genesis','kr','#2B2B2B','Значок із крилами — корейські лімузини!','Znaczek ze skrzydłami — koreańskie limuzyny!','A winged badge — Korean luxury cars!'),
+B('infiniti','Інфініті','Infiniti','Infiniti','Infiniti','jp','#2B2B2B','Овал із дорогою, що йде в небо!','Owal z drogą, która biegnie w niebo!','An oval with a road reaching the sky!'),
+B('acura','Акура','Acura','Acura','Acura','jp','#2B2B2B','Літера A схожа на циркуль — точно й швидко!','Litera A jak cyrkiel — precyzyjnie i szybko!','The A looks like calipers — precise!'),
+B('cadillac','Каділак','Cadillac','Cadillac','Cadillac','us','#8C1D2C','Барвистий герб — американські лімузини!','Barwny herb — amerykańskie limuzyny!','A colorful crest — American limousines!'),
+B('chrysler','Крайслер','Chrysler','Chrysler','Chrysler','us','#1B365D','Срібні крила на значку — наче літак!','Srebrne skrzydła na znaczku — jak samolot!','Silver wings on the badge — like a plane!'),
+B('dodge','Додж','Dodge','Dodge','Dodge','us','#D6001C','Дві червоні риски — м’язисті американські авто!','Dwie czerwone kreski — muskularne auta!','Two red slashes — muscular cars!'),
+B('gmc','Джі-Ем-Сі','GMC','GMC','GMC','us','#C40233','Великі літери GMC — могутні пікапи!','Wielkie litery GMC — potężne pick-upy!','Big letters GMC — mighty pickups!'),
+B('lincoln','Лінкольн','Lincoln','Lincoln','Lincoln','us','#2B3A55','Зірка в рамці — тихі розкішні авто!','Gwiazda w ramce — ciche, luksusowe auta!','A star in a frame — quiet luxury!'),
+B('polestar','Полстар','Polestar','Polestar','Polestar','se','#2B2B2B','Зірка з двох стріл — електричні авто зі Швеції!','Gwiazda z dwóch strzał — elektryki ze Szwecji!','A star of two arrows — Swedish electric cars!'),
+B('mg','Ем-Джі','MG','MG','MG','gb','#D6001C','Восьмикутник із літерами MG — британський родстер!','Ośmiokąt z literami MG — brytyjski roadster!','An octagon with MG — a British roadster!'),
+B('byd','Бі-Вай-Ді','BYD','BYD','BYD','cn','#D6001C','Китайські електромобілі — тихі, як кішки!','Chińskie elektryki — ciche jak koty!','Chinese electric cars — quiet as cats!'),
+B('daewoo','Деу','Daewoo','Daewoo','Daewoo','kr','#003A70','Значок-мушля з Кореї — добрі міські машинки!','Muszla z Korei — dobre miejskie auta!','A shell badge from Korea — good city cars!'),
+B('daihatsu','Дайхацу','Daihatsu','Daihatsu','Daihatsu','jp','#D6001C','Літера D — крихітні японські помічники!','Litera D — malutcy japońscy pomocnicy!','The letter D — tiny Japanese helpers!'),
+B('isuzu','Ісудзу','Isuzu','Isuzu','Isuzu','jp','#D6001C','Великі вантажівки, що возять усе на світі!','Wielkie ciężarówki, które wożą wszystko!','Big trucks that carry everything!'),
+B('alpine','Альпін','Alpine','Alpine','Alpine','fr','#3457A6','Значок марки Альпін.','Znaczek marki Alpine.','The Alpine badge.'),
+B('buick','Бʼюїк','Buick','Buick','Buick','us','#3457A6','Значок марки Бʼюїк.','Znaczek marki Buick.','The Buick badge.'),
+B('ram','Рем','RAM','RAM','RAM','us','#3457A6','Значок марки Рем.','Znaczek marki RAM.','The RAM badge.'),
+B('hummer','Хаммер','Hummer','Hummer','Hummer','us','#3457A6','Значок марки Хаммер.','Znaczek marki Hummer.','The Hummer badge.'),
+B('saab','Сааб','Saab','Saab','Saab','se','#3457A6','Значок марки Сааб.','Znaczek marki Saab.','The Saab badge.'),
+B('maybach','Майбах','Maybach','Maybach','Maybach','de','#3457A6','Значок марки Майбах.','Znaczek marki Maybach.','The Maybach badge.'),
+B('pagani','Пагані','Pagani','Pagani','Pagani','it','#3457A6','Значок марки Пагані.','Znaczek marki Pagani.','The Pagani badge.'),
+B('koenigsegg','Кенігсеґґ','Koenigsegg','Koenigsegg','Koenigsegg','se','#3457A6','Значок марки Кенігсеґґ.','Znaczek marki Koenigsegg.','The Koenigsegg badge.'),
+B('geely','Джилі','Geely','Geely','Geely','cn','#3457A6','Значок марки Джилі.','Znaczek marki Geely.','The Geely badge.'),
+B('chery','Чері','Chery','Chery','Chery','cn','#3457A6','Значок марки Чері.','Znaczek marki Chery.','The Chery badge.'),
+B('man','МАН','MAN','MAN','MAN','de','#3457A6','Значок марки МАН.','Znaczek marki MAN.','The MAN badge.'),
+B('scania','Сканія','Scania','Scania','Scania','se','#3457A6','Значок марки Сканія.','Znaczek marki Scania.','The Scania badge.'),
+B('iveco','Івеко','Iveco','Iveco','Iveco','it','#3457A6','Значок марки Івеко.','Znaczek marki Iveco.','The Iveco badge.'),
+B('ssangyong','Санг-Йонг','SsangYong','SsangYong','SsangYong','kr','#3457A6','Значок марки Санг-Йонг.','Znaczek marki SsangYong.','The SsangYong badge.')
+];
+const MAP=Object.fromEntries(BRANDS.map(b=>[b.slug,b]));
+
+/* Phonetic spelling for the speech engine, per language [pl, uk, en]. */
+const SAY={
+ 'audi':['Audi','А́уді','Audi'],'bmw':['be em wu','бе ем ве','bee em double you'],
+ 'mercedes-benz':['Mercedes','Мерседес','Mercedes'],'volkswagen':['Folkswagen','Фольксваген','Volkswagen'],
+ 'toyota':['Toyota','Тойота','Toyota'],'renault':['Reno','Рено','Renno'],'peugeot':['Peżo','Пежо','Perzhoh'],
+ 'skoda':['Szkoda','Шкода','Shkoda'],'ford':['Ford','Форд','Ford'],'hyundai':['Hjundai','Хюндай','Hunday'],
+ 'kia':['Kia','Кія','Kia'],'nissan':['Nissan','Ніссан','Nissan'],'mazda':['Mazda','Мазда','Mazda'],
+ 'mitsubishi':['Micubisi','Міцубіші','Mitsubishi'],'honda':['Honda','Хонда','Honda'],
+ 'chevrolet':['Szewrolet','Шевроле','Chevrolet'],'citroen':['Sitroen','Сітроен','Sitroen'],
+ 'opel':['Opel','Опель','Opel'],'volvo':['Wolwo','Вольво','Volvo'],'tesla':['Tesla','Тесла','Tesla'],
+ 'porsche':['Porsze','Порше','Porsh'],'ferrari':['Ferrari','Феррарі','Ferrari'],
+ 'lamborghini':['Lamborgini','Ламборгіні','Lamborgini'],'jeep':['Dżip','Джип','Jeep'],'mini':['Mini','Міні','Mini'],
+ 'suzuki':['Suzuki','Сузукі','Suzuki'],'subaru':['Subaru','Субару','Subaru'],'lexus':['Leksus','Лексус','Lexus'],
+ 'seat':['Seat','Сеат','Seat'],'dacia':['Dacja','Дачія','Dacia'],'fiat':['Fiat','Фіат','Fiat'],
+ 'alfa-romeo':['Alfa Romeo','Альфа Ромео','Alfa Romeo'],'lancia':['Lancza','Лянча','Lancha'],
+ 'abarth':['Abart','Абарт','Abart'],'jaguar':['Jaguar','Ягуар','Jaguar'],
+ 'land-rover':['Land Rower','Ленд Ровер','Land Rover'],'bentley':['Bentli','Бентлі','Bentley'],
+ 'rolls-royce':['Rols Rojs','Роллс Ройс','Rolls Royce'],'aston-martin':['Aston Martin','Астон Мартін','Aston Martin'],
+ 'maserati':['Maserati','Мазераті','Maserati'],'bugatti':['Bugatti','Бугатті','Bugatti'],
+ 'mclaren':['Maklaren','Макларен','McLaren'],'lotus':['Lotus','Лотус','Lotus'],'smart':['Smart','Смарт','Smart'],
+ 'cupra':['Kupra','Купра','Cupra'],'ds':['de es','де ес','dee ess'],'genesis':['Dżenesis','Дженезіс','Genesis'],
+ 'infiniti':['Infiniti','Інфініті','Infiniti'],'acura':['Akura','Акура','Acura'],'cadillac':['Kadilak','Каділак','Cadillac'],
+ 'chrysler':['Krajsler','Крайслер','Krysler'],'dodge':['Dodż','Додж','Dodge'],'gmc':['gie em ce','дже ем сі','gee em see'],
+ 'lincoln':['Linkoln','Лінкольн','Lincoln'],'polestar':['Polstar','Полстар','Polestar'],'mg':['em gie','ем джі','em gee'],
+ 'byd':['be igrek de','бі вай ді','bee why dee'],'daewoo':['Deu','Де у','Daywoo'],
+ 'daihatsu':['Daihatsu','Дайхацу','Daihatsu'],'isuzu':['Isuzu','Ісудзу','Isuzu']};
+const EASY=['bmw','mercedes-benz','audi','volkswagen','toyota','renault','ford','tesla','ferrari','lamborghini','mitsubishi','mazda','honda','jeep','mini','skoda'];
+const CONF=[['honda','hyundai'],['ferrari','lamborghini','porsche'],['nissan','opel'],['seat','cupra'],['alfa-romeo','abarth'],
+ ['bentley','rolls-royce','aston-martin','chrysler'],['infiniti','acura','lexus'],['daewoo','daihatsu'],['dacia','renault'],['mg','mini']];
+const LV={easy:{n:3,pairs:3,peek:1700,pz:2},mid:{n:3,pairs:4,peek:2000,pz:2},hard:{n:4,pairs:6,peek:2500,pz:3}};
+const PALETTE=['#2456E6','#FF4D4F','#FFB020','#17C964','#FF4FA3','#22D3EE','#FFFFFF'];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SQ='<span class="sqsp"></span>';
+
+/* Per-game art direction: gradient, accent, readable text colour. */
+const GAMES={
+ wash:{grad:'linear-gradient(150deg,#7DEDFB,#22D3EE 55%,#06B6D4)',c:'#0E7490',gs:'rgba(34,211,238,.2)',t:'#101828',glow:'rgba(34,211,238,.95)',
+  ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M6 14V9a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v5"/><circle cx="8" cy="3.5" r="1.4"/><circle cx="13" cy="2.6" r="1.1"/><circle cx="17.5" cy="4" r="1.3"/></svg>'},
+ find:{grad:'linear-gradient(150deg,#4E86FF,#2456E6 55%,#1B3BB8)',c:'#2456E6',gs:'rgba(36,86,230,.14)',t:'#fff',glow:'rgba(36,86,230,.95)',
+  ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9v6h4l5 4.5v-15l-5 4.5Z" fill="currentColor"/><path d="M16 9q3 3 0 6M18.5 6.5q5 5.5 0 11"/></svg>'},
+ train:{grad:'linear-gradient(150deg,#FFD37A,#FFB020 55%,#F08C00)',c:'#B26A00',gs:'rgba(255,176,32,.2)',t:'#101828',glow:'rgba(255,176,32,.95)',
+  ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="7" height="9" rx="2"/><rect x="12" y="6" width="7" height="9" rx="2"/><path d="M9.5 11h2.5M4 18.5h16"/><circle cx="6" cy="17" r="1.4"/><circle cx="16" cy="17" r="1.4"/></svg>'},
+ memory:{grad:'linear-gradient(150deg,#6FEBA6,#17C964 55%,#0FA455)',c:'#0B8A4B',gs:'rgba(23,201,100,.16)',t:'#101828',glow:'rgba(23,201,100,.95)',
+  ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="9.5" height="13.5" rx="2.5"/><rect x="11.5" y="3.5" width="9.5" height="13.5" rx="2.5" fill="currentColor" fill-opacity=".3"/></svg>'},
+ sort:{grad:'linear-gradient(150deg,#9B72FF,#7C4DFF 52%,#5A2FC9)',c:'#6D3FE8',gs:'rgba(124,77,255,.15)',t:'#fff',glow:'rgba(124,77,255,.95)',
+  ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M5 4h11l-2 3 2 3H5"/><path d="M13 14h6v6h-6z"/></svg>'},
+ puzzle:{grad:'linear-gradient(150deg,#FF9AC9,#FF4FA3 55%,#E0338A)',c:'#D6247E',gs:'rgba(255,79,163,.16)',t:'#101828',glow:'rgba(255,79,163,.95)',
+  ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h7v3.2a2 2 0 1 0 4 0V4h5v5h-3.2a2 2 0 1 0 0 4H20v7h-7v-3.2a2 2 0 1 0-4 0V20H4Z"/></svg>'},
+ guess:{grad:'linear-gradient(150deg,#FF9A9B,#FF4D4F 55%,#E23B3D)',c:'#D6303A',gs:'rgba(255,77,79,.15)',t:'#101828',glow:'rgba(255,77,79,.95)',
+  ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 21 6v6c0 5-3.6 8.3-9 9.5C6.6 20.3 3 17 3 12V6Z"/><text x="12" y="16.6" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none" font-family="Rubik">?</text></svg>'},
+ catalog:{grad:'linear-gradient(150deg,#7FF0E2,#2DD4BF 55%,#14B8A6)',c:'#0B7F74',gs:'rgba(45,212,191,.2)',t:'#101828',glow:'rgba(45,212,191,.95)',
+  ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>'}};
+const ORDER=['wash','find','train','memory','sort','puzzle','guess','catalog'];
+const MKEY={wash:['mWash','mWashD'],find:['mFind','mFindD'],train:['mTrain','mTrainD'],memory:['mMemo','mMemoD'],
+ sort:['mSort','mSortD'],puzzle:['mPuzzle','mPuzzleD'],guess:['mGuess','mGuessD'],catalog:['mCat','mCatD']};
+const EKEY={wash:'eWash',find:'eFind',train:'eTrain',memory:'eMemo',sort:'eSort',puzzle:'ePuzzle',guess:'eGuess'};
+const QLEN={find:8,wash:5,train:6,guess:8};
+
+/* =================== Drawn fallback badges (offline) =================== */
+const s4=(x,y,s)=>{const k=s*.28;return `M${x} ${y-s}L${x+k} ${y-k}L${x+s} ${y}L${x+k} ${y+k}L${x} ${y+s}L${x-k} ${y+k}L${x-s} ${y}L${x-k} ${y-k}Z`;};
+const FB={
+audi:'<svg viewBox="0 0 100 100"><g fill="none" stroke="#6E7C93" stroke-width="5"><circle cx="23" cy="50" r="15.5"/><circle cx="41" cy="50" r="15.5"/><circle cx="59" cy="50" r="15.5"/><circle cx="77" cy="50" r="15.5"/></g></svg>',
+bmw:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#1b2430"/><circle cx="50" cy="50" r="25" fill="#fff"/><path d="M50 50V25A25 25 0 0 0 25 50Z" fill="#2E9BD6"/><path d="M50 50v25A25 25 0 0 0 75 50Z" fill="#2E9BD6"/><text x="50" y="20.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="10" letter-spacing="2" fill="#fff">BMW</text></svg>',
+'mercedes-benz':'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="37" fill="none" stroke="#6E7C93" stroke-width="5"/><path d="M50 50V14M50 50 19 68M50 50l31 18" stroke="#6E7C93" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="4.5" fill="#6E7C93"/></svg>',
+volkswagen:'<svg viewBox="0 0 100 100" fill="none" stroke="#001E50" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="37" stroke-width="5.5"/><path d="M34 20 50 47 66 20" stroke-width="5.5"/><path d="M25 52 37 80 50 55 63 80 75 52" stroke-width="5.5"/></svg>',
+toyota:'<svg viewBox="0 0 100 100" fill="none" stroke="#EB0A1E"><ellipse cx="50" cy="50" rx="37" ry="24" stroke-width="6"/><ellipse cx="50" cy="41.5" rx="10.5" ry="16" stroke-width="5.5"/><ellipse cx="50" cy="33.5" rx="22.5" ry="8.5" stroke-width="5.5"/></svg>',
+renault:'<svg viewBox="0 0 100 100"><path d="M50 10 79 50 50 90 21 50Z" fill="#F2C500" stroke="#1b2430" stroke-width="5" stroke-linejoin="round"/><path d="M50 24 68 50 50 76 32 50Z" fill="none" stroke="#1b2430" stroke-width="3.5"/></svg>',
+mitsubishi:'<svg viewBox="0 0 100 100" fill="#E60012"><path d="M50 50 59.5 33.5 50 17 40.5 33.5Z"/><path d="M50 50 59.5 33.5 50 17 40.5 33.5Z" transform="rotate(120 50 50)"/><path d="M50 50 59.5 33.5 50 17 40.5 33.5Z" transform="rotate(240 50 50)"/></svg>',
+mazda:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="37" ry="25" fill="none" stroke="#910A2D" stroke-width="5.5"/><path d="M20 44Q35 28 50 45Q65 28 80 44L73 51Q60 38 50 53Q40 38 27 51Z" fill="#910A2D"/></svg>',
+honda:'<svg viewBox="0 0 100 100" fill="none" stroke="#6E7C93"><rect x="17" y="22" width="66" height="56" rx="13" stroke-width="6"/><path d="M35 31 39 69M65 31 61 69M39 50h22" stroke-width="7" stroke-linecap="round"/></svg>',
+hyundai:'<svg viewBox="0 0 100 100" fill="none" stroke="#002C5F"><ellipse cx="50" cy="50" rx="37" ry="25" stroke-width="6"/><path d="M38 35 32 65M68 35 62 65M35 51 65 49" stroke-width="6.5" stroke-linecap="round"/></svg>',
+chevrolet:'<svg viewBox="0 0 100 100"><path d="M41 33h18v8h27l-4 18H59v8H41v-8H14l4-18h23Z" fill="#D1A856" stroke="#8C6D2F" stroke-width="3" stroke-linejoin="round"/></svg>',
+citroen:'<svg viewBox="0 0 100 100" fill="#DA291C"><path d="M50 16 76 38v12L50 29 24 50V38Z"/><path d="M50 45 76 67v12L50 58 24 79V67Z"/></svg>',
+opel:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#6E7C93" stroke-width="6"/><path d="M15 53 55 44 47 52 85 47 45 56 53 48Z" fill="#6E7C93"/></svg>',
+nissan:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="none" stroke="#6E7C93" stroke-width="6"/><rect x="13" y="41" width="74" height="18" rx="3" fill="#6E7C93"/><text x="50" y="54" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="10" fill="#fff">NISSAN</text></svg>',
+volvo:'<svg viewBox="0 0 100 100"><circle cx="46" cy="55" r="27" fill="none" stroke="#1B365D" stroke-width="6"/><path d="M65 36 81 20M69 18h14v14" stroke="#1B365D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="48" width="68" height="14" rx="3" fill="#1B365D"/><text x="46" y="58.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="9.5" fill="#fff">VOLVO</text></svg>',
+tesla:'<svg viewBox="0 0 100 100"><path d="M18 28Q50 12 82 28v8Q70 28 56 27v53H44V27Q30 28 18 36Z" fill="#E82127"/></svg>',
+ford:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="24" fill="#003478"/><ellipse cx="50" cy="50" rx="35" ry="19.5" fill="none" stroke="#fff" stroke-width="2"/><text x="50" y="58" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="24" fill="#fff">Ford</text></svg>',
+jeep:'<svg viewBox="0 0 100 100"><text x="50" y="61" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="30" fill="#4A5D23">Jeep</text></svg>',
+mini:'<svg viewBox="0 0 100 100"><path d="M32 44 6 40 16 50 6 60 32 56Z" fill="#6E7C93"/><path d="M68 44 94 40 84 50 94 60 68 56Z" fill="#6E7C93"/><rect x="30" y="40" width="40" height="20" rx="10" fill="#1b2430"/><text x="50" y="54" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="9.5" fill="#fff">MINI</text></svg>',
+kia:'<svg viewBox="0 0 100 100"><text x="50" y="61" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-style="italic" font-size="32" fill="#05141F">KIA</text></svg>',
+lexus:'<svg viewBox="0 0 100 100" fill="none" stroke="#6E7C93"><ellipse cx="50" cy="50" rx="37" ry="25" stroke-width="5.5"/><path d="M47 30 38 63h28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+subaru:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="38" ry="25" fill="#013C74"/><g fill="#fff"><path d="${s4(31,50,11)}"/><path d="${s4(52,41,5)}"/><path d="${s4(63,45,4.5)}"/><path d="${s4(57,56,4)}"/><path d="${s4(70,52,3.5)}"/><path d="${s4(72,40,3)}"/></g></svg>`,
+infiniti:'<svg viewBox="0 0 100 100" fill="none" stroke="#2B2B2B" stroke-width="6"><ellipse cx="50" cy="52" rx="38" ry="24"/><path d="M28 62 50 30l22 32" stroke-linejoin="round"/></svg>',
+acura:'<svg viewBox="0 0 100 100" fill="none" stroke="#2B2B2B" stroke-width="6"><ellipse cx="50" cy="50" rx="37" ry="25"/><path d="M34 68 50 30l16 38M40 54h20" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+polestar:'<svg viewBox="0 0 100 100" fill="none" stroke="#2B2B2B" stroke-width="7" stroke-linecap="round"><path d="M22 78 50 22l28 56M50 22v56"/></svg>',
+lincoln:'<svg viewBox="0 0 100 100" fill="none" stroke="#2B3A55" stroke-width="5"><rect x="24" y="18" width="52" height="64" rx="4"/><path d="M50 22v56M28 50h44" stroke-width="7"/></svg>',
+maserati:'<svg viewBox="0 0 100 100" fill="none" stroke="#0C2340" stroke-width="6" stroke-linecap="round"><path d="M50 22v56M28 30v22q0 12 22 12t22-12V30M22 30h12M66 30h12M44 78h12"/></svg>',
+mg:'<svg viewBox="0 0 100 100"><path d="M30 16h40l16 16v36L70 84H30L14 68V32Z" fill="none" stroke="#D6001C" stroke-width="5"/><text x="50" y="60" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="26" fill="#D6001C">MG</text></svg>',
+bugatti:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="38" ry="24" fill="#BE0030"/><text x="50" y="55" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" letter-spacing="1" fill="#fff">BUGATTI</text></svg>',
+lotus:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#0B6B3A"/><circle cx="50" cy="50" r="27" fill="#F2C500"/><text x="50" y="55" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#0B6B3A">LOTUS</text></svg>',
+bentley:'<svg viewBox="0 0 100 100"><path d="M34 44 4 40l14 10-14 10 30-4Z" fill="#6E7C93"/><path d="M66 44 96 40 82 50l14 10-30-4Z" fill="#6E7C93"/><circle cx="50" cy="50" r="17" fill="#33475B"/><text x="50" y="57" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="19" fill="#fff">B</text></svg>',
+'rolls-royce':'<svg viewBox="0 0 100 100"><rect x="26" y="16" width="48" height="68" rx="4" fill="#2B3A55"/><text x="50" y="60" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#fff">RR</text></svg>'
+};
+function mono(b){const i=(b.latin[0]||'?').toUpperCase();
+ return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="${b.color}"/><text x="50" y="65" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="40" fill="#fff">${i}</text></svg>`;}
+const WHEEL='<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><circle cx="50" cy="50" r="27"/><path d="M50 50V25M50 50L28 66M50 50L72 66"/></svg>';
+function carSVG(col){return `<svg viewBox="0 0 120 62" class="carsvg"><path d="M8 44v-6q0-8 10-10l14-3q8-12 22-13h18q12 1 20 12l12 3q8 2 8 11v6q0 4-6 4H14q-6 0-6-4Z" fill="${col}" stroke="#0E1420" stroke-width="3" stroke-linejoin="round"/><path d="M40 24q6-8 15-9h5v9Z" fill="#DCEFFF" stroke="#0E1420" stroke-width="2.4" stroke-linejoin="round"/><path d="M65 15h6q9 1 15 9H65Z" fill="#DCEFFF" stroke="#0E1420" stroke-width="2.4" stroke-linejoin="round"/><circle cx="108" cy="35" r="3" fill="#FFB020"/><rect x="6" y="33" width="4" height="6" rx="1.5" fill="#FF4D4F"/><g class="wh"><circle cx="30" cy="50" r="10" fill="#131A28"/><circle cx="30" cy="50" r="4.4" fill="#C6CFDC"/><path d="M30 45.6v8.8M25.6 50h8.8" stroke="#131A28" stroke-width="1.8"/></g><g class="wh"><circle cx="92" cy="50" r="10" fill="#131A28"/><circle cx="92" cy="50" r="4.4" fill="#C6CFDC"/><path d="M92 45.6v8.8M87.6 50h8.8" stroke="#131A28" stroke-width="1.8"/></g></svg>`;}
+function trophy(f){return `<svg viewBox="0 0 160 150" class="trophy"><path d="M45 26Q20 26 23 45q3 17 27 18" fill="none" stroke="#101828" stroke-width="4"/><path d="M115 26q25 0 22 19-3 17-27 18" fill="none" stroke="#101828" stroke-width="4"/><path d="M45 16h70v36q0 32-35 39-35-7-35-39Z" fill="${f}" stroke="#101828" stroke-width="4" stroke-linejoin="round"/><rect x="71" y="90" width="18" height="15" fill="${f}" stroke="#101828" stroke-width="3"/><rect x="52" y="104" width="56" height="13" rx="4" fill="#101828"/><rect x="44" y="117" width="72" height="12" rx="4" fill="#3A4761"/><path d="M80 34 84.7 44.6 96.2 45.5 87.4 53.1 90 64.4 80 58.3 70 64.4 72.6 53.1 63.8 45.5 75.3 44.6Z" fill="#fff" stroke="#101828" stroke-width="2"/><path d="M58 24Q56 44 62 58" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/></svg>`;}
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.6 8.6 21.2 9.2 16.2 13.6 17.7 20.1 12 16.6 6.3 20.1 7.8 13.6 2.8 9.2 9.4 8.6Z"/></svg>';
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16.5 9.5q2.5 2.5 0 5M19 7q5 5 0 10"/></svg>';
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg>';
+const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6 18 18M18 6 6 18"/></svg>';
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg>';
+
+/* ============================== State ============================== */
+const KEY='autoznaczki.v7';
+const S={screen:'boot',lvl:'mid',lang:'pl',muted:false,played:false,known:new Set(),prog:{},stars:0,best:0,
+ round:null,last:null,filter:'all',assets:{}};
+BRANDS.forEach(b=>S.assets[b.slug]={ok:false,src:''});
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[(Math.random()*a.length)|0];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({k:[...S.known],p:S.prog,s:S.stars,b:S.best,lv:S.lvl,lang:S.lang,mute:S.muted,played:S.played}));}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');
+ if(Array.isArray(d.k))d.k.forEach(x=>{if(MAP[x])S.known.add(x);});
+ if(d.p)Object.assign(S.prog,d.p);S.known.forEach(x=>S.prog[x]=100);
+  if(typeof d.s==='number')S.stars=Math.max(0,d.s|0);
+ if(typeof d.b==='number')S.best=d.b|0;
+ if(T[d.lang])S.lang=d.lang;
+ if(typeof d.mute==='boolean')S.muted=d.mute;if(typeof d.played==='boolean')S.played=d.played;}catch(e){}}
+function t(k,p){let v=T[S.lang][k];if(v===undefined)v=T.en[k];
+ return typeof v==='string'?v.replace(/\{(\w+)\}/g,(m,x)=>p&&p[x]!=null?p[x]:m):v;}
+const L=()=>T[S.lang];
+const nm=b=>b.names[S.lang];
+const cIdx=()=>({uk:0,pl:1,en:2})[S.lang];
+const cname=c=>C[c][cIdx()];
+function sayName(b){const s=SAY[b.slug];return s?s[{pl:0,uk:1,en:2}[S.lang]]:nm(b);}
+/* Strip emoji and punctuation noise before handing text to the synthesiser. */
+function ttsText(x){return String(x)
+ .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{2190}-\u{21FF}\u{2022}\u{00B7}]/gu,'')
+ .replace(/[„”“«»"]/g,'').replace(/[—–]/g,', ').replace(/\s*-\s*/g,' ')
+ .replace(/\s+([,.!?])/g,'$1').replace(/\s+/g,' ').trim();}
+function bump(el){if(!el)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}
+function total(){$('#totalN').textContent=S.stars;}
+
+/* ============================ Audio engine ============================ */
+const A=(()=>{let ctx,mas,sfx,mus,tmr,next=0,step=0,duck;
+ const SPB=60/132/4,SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+ const nf=n=>{const m=n.match(/^([A-G])(\d)$/);return 440*Math.pow(2,((+m[2]+1)*12+SEMI[m[1]]-69)/12);};
+   let nz;const hz=m=>440*Math.pow(2,(m-69)/12);
+  const CH=[[48,4],[55,4],[57,3],[53,4],[48,4],[52,3],[53,4],[55,4]];
+  const LD=['76 . 79 . 84 . 83 79 . 76 . 79 81 . 79 .','74 . 79 . 83 . 81 79 . 74 . 71 74 . . .','72 . 76 . 81 . 79 76 . 72 . 76 77 76 74 .','72 . 77 . 81 . 84 . 81 . 79 . 77 . 76 .','84 . . 83 84 . 79 . 76 . 79 . 84 86 88 .','88 . 86 . 83 . 79 . . 83 . 86 83 . 79 .','81 . 84 . 89 . 88 . 86 . 84 . 81 . 84 .','86 . 86 86 . 83 . 79 81 . 83 . 86 . . .'].map(x=>x.split(' '));
+  function drum(at,f,p,d){if(!nz){nz=ctx.createBuffer(1,ctx.sampleRate/4,ctx.sampleRate);const a=nz.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;}
+   const n=ctx.createBufferSource(),h=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=nz;h.type='highpass';h.frequency.value=f;g.gain.setValueAtTime(p,at);g.gain.exponentialRampToValueAtTime(.0001,at+d);n.connect(h);h.connect(g);g.connect(mus);n.start(at);n.stop(at+d);}
+  function song(i,at){const bar=i>>4,k=i%16,[r,th]=CH[bar],n=LD[bar][k];
+   if(n!=='.'){note(hz(+n),at,.2,.11,mus,'square');note(hz(+n)*1.006,at+.17,.16,.04,mus,'square');}
+   note(hz(r+24+[0,th,7,12][k%4]),at,.09,.035,mus,'sawtooth');
+   if(k%2===0)note(hz(r-12+(k%4?12:0)),at,.17,.2,mus,'triangle');
+   if(k%8===0||k===10)note(60,at,.12,.35,mus,'sine');if(k%8===4)drum(at,1200,.16,.12);if(k%2)drum(at,7000,.07,.04);}
+function note(f,at,d,p,bus,type,harm){const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,at);
+  g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(p,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+d);
+  o.connect(g);g.connect(bus);o.start(at);o.stop(at+d+.05);
+  if(harm){const o2=ctx.createOscillator(),g2=ctx.createGain();o2.frequency.setValueAtTime(f*4,at);
+   g2.gain.setValueAtTime(.0001,at);g2.gain.linearRampToValueAtTime(p*.12,at+.008);g2.gain.exponentialRampToValueAtTime(.0001,at+.09);
+   o2.connect(g2);g2.connect(bus);o2.start(at);o2.stop(at+.14);}}
+ function tick(){if(!ctx)return;
+  if(S.muted||document.hidden||ctx.state!=='running'){next=ctx.currentTime+.1;return;}
+  while(next<ctx.currentTime+.35){song(step,next);step=(step+1)%128;next+=SPB;}}
+return{
+  unlock(){if(ctx){if(ctx.state==='suspended')ctx.resume();return;}
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   ctx=new AC();mas=ctx.createGain();mas.gain.value=.9;mas.connect(ctx.destination);
+   sfx=ctx.createGain();sfx.gain.value=.5;sfx.connect(mas);
+   mus=ctx.createGain();mus.gain.value=S.muted?0:.05;mus.connect(mas);
+   if(ctx.state==='suspended')ctx.resume();next=ctx.currentTime+.15;tmr=setInterval(tick,120);},
+  get ctx(){return ctx;},
+  mute(m){if(ctx)mus.gain.setTargetAtTime(m?0:.05,ctx.currentTime,.03);},
+  click(){if(ctx)note(760,ctx.currentTime,.06,.07,sfx,'square');},
+  soft(){if(ctx)note(520,ctx.currentTime,.09,.07,sfx,'sine');},
+  pop(){if(!ctx)return;const n=ctx.currentTime;
+   note(880+Math.random()*260,n,.09,.09,sfx,'sine',true);note(1500,n+.03,.07,.05,sfx,'triangle');},
+  ping(){if(ctx)note(1318,ctx.currentTime,.13,.1,sfx,'sine',true);},
+  bad(){if(!ctx)return;const n=ctx.currentTime;note(320,n,.15,.1,sfx);note(240,n+.13,.18,.09,sfx);},
+  good(){if(!ctx)return;const n=ctx.currentTime;
+   [523.25,659.25,783.99,1046.5].forEach((f,i)=>note(f,n+i*.08,.28,.15,sfx,'triangle',true));
+   note(1568,n+.34,.18,.08,sfx,'sine',true);this.vroom(n+.15);},
+  whistle(){if(!ctx)return;const n=ctx.currentTime;
+   note(880,n,.22,.12,sfx,'triangle',true);note(1174,n+.16,.3,.12,sfx,'triangle',true);this.vroom(n+.3);},
+  vroom(at){if(!ctx)return;const n=at||ctx.currentTime;
+   const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+   o.type='sawtooth';o.frequency.setValueAtTime(70,n);o.frequency.exponentialRampToValueAtTime(185,n+.26);o.frequency.exponentialRampToValueAtTime(95,n+.58);
+   f.type='lowpass';f.frequency.value=420;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.18,n+.06);g.gain.exponentialRampToValueAtTime(.0001,n+.64);
+   o.connect(f);f.connect(g);g.connect(sfx);o.start(n);o.stop(n+.7);},
+  fanfare(){if(!ctx)return;const n=ctx.currentTime;
+   [['C5',0],['C5',.13],['E5',.26],['G5',.42],['G5',.62],['A5',.75],['G5',.88],['C6',1.05]].forEach(([x,d])=>{
+    note(nf(x),n+d,.24,.14,sfx,'triangle',true);note(nf(x)/2,n+d,.24,.05,sfx,'square');});
+   note(nf('C3'),n,.5,.1,sfx,'triangle');note(nf('C4'),n+1.05,.6,.11,sfx,'triangle');
+   mus.gain.setTargetAtTime(S.muted?0:.014,n,.04);clearTimeout(duck);duck=setTimeout(()=>{if(ctx)mus.gain.setTargetAtTime(S.muted?0:.05,ctx.currentTime,.25);},1700);}
+ };})();
+
+/* ================= Speech: best voice, queue, clean text ================= */
+const V=(()=>{const ok='speechSynthesis'in window;
+ let vs=[],q=[],busy=false,cur=null,safe=null,start=null,warned={},warmed=false;
+ const target=()=>({pl:'pl-pl',uk:'uk-ua',en:'en-us'})[S.lang];
+ function grab(){if(!ok)return;try{const l=speechSynthesis.getVoices();if(l&&l.length)vs=l;}catch(e){}}
+ if(ok){grab();speechSynthesis.onvoiceschanged=grab;}
+ function best(){grab();const tg=target();let win=null,hi=-1;
+  for(const v of vs){const lg=(v.lang||'').toLowerCase().replace('_','-');
+   let sc;if(lg===tg)sc=100;else if(lg.startsWith(S.lang))sc=60;else continue;
+   const n=(v.name||'').toLowerCase();
+   if(/natural|neural|premium|enhanced|online|multilingual|siri/.test(n))sc+=40;
+   if(/google/.test(n))sc+=28;if(/microsoft|apple/.test(n))sc+=16;if(v.localService)sc+=8;
+   if(/espeak|compact|eloquence|novelty|whisper|bells|boing|bubbles|bad news|good news|deranged|hysterical|pipe organ|trinoids|zarvox|albert|kathy|ralph|fred|bruce|junior|agnes|grandma|grandpa|reed|rocko|sandy|shelley/.test(n))sc-=90;
+   if(sc>hi){hi=sc;win=v;}}
+  return win;}
+ function wave(el){document.querySelectorAll('.talk').forEach(e=>e.classList.remove('talk'));if(el)el.classList.add('talk');}
+  function next(){if(!ok||busy||!q.length)return;const it=q.shift();
+  try{const u=new SpeechSynthesisUtterance(it.x);const v=best();
+   if(v){u.voice=v;u.lang=v.lang;}else{u.lang=LANGCODE[S.lang];
+    if(!warned[S.lang]){warned[S.lang]=1;setTimeout(()=>toast(t('noVoice'),'info'),500);}}
+   u.rate=it.r||.92;u.pitch=1.04;u.volume=1;busy=true;cur=u;
+   const done=()=>{if(cur!==u)return;cur=null;busy=false;wave();if(safe){clearTimeout(safe);safe=null;}next();};
+   wave(it.el||document.querySelector($('#modal').hidden?'#listen':'#mbox [data-action="say"]'));u.onend=done;u.onerror=done;try{speechSynthesis.resume();}catch(e){}
+   speechSynthesis.speak(u);safe=setTimeout(done,Math.max(3000,it.x.length*120+1800));
+  }catch(e){busy=false;cur=null;}}
+ return{
+  warm(){if(!ok||warmed)return;warmed=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}},
+  stop(){q=[];if(start){clearTimeout(start);start=null;}if(safe){clearTimeout(safe);safe=null;}
+   cur=null;busy=false;wave();if(ok){try{speechSynthesis.cancel();}catch(e){}}},
+  say(x,r){if(!ok||(S.muted&&!this.force))return;const s=ttsText(x);if(!s)return;this.stop();
+   const el=this.from;start=setTimeout(()=>{start=null;q.push({x:s,r,el});next();},80);},
+  queue(x,r){if(!ok||(S.muted&&!this.force))return;const s=ttsText(x);if(!s)return;q.push({x:s,r,el:this.from});next();},
+  busy(){return busy||q.length>0||start!==null;}};})();
+
+/* ============================== Confetti ============================== */
+const CF=(()=>{const cv=$('#fx'),cx=cv.getContext('2d');let W,H,ps=[],run=false,last=0;
+ function size(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);}
+ size();addEventListener('resize',size);
+ function star(x,y,r,rot){cx.beginPath();for(let i=0;i<10;i++){const a=rot+i*Math.PI/5,rr=i%2?r*.45:r;
+  i?cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr):cx.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}cx.closePath();cx.fill();}
+ function loop(ts){if(!ps.length){run=false;cx.clearRect(0,0,W,H);return;}
+  const dt=Math.min(.04,(ts-last)/1000||.016);last=ts;cx.clearRect(0,0,W,H);
+  ps=ps.filter(p=>{p.life+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt+Math.sin(p.life*6+p.sd)*p.w*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+   if(p.y>H+40||p.life>p.ttl)return false;
+   cx.save();cx.globalAlpha=Math.max(0,1-Math.max(0,(p.life-p.ttl*.7)/(p.ttl*.3)));cx.fillStyle=p.c;
+   if(p.sh==='s')star(p.x,p.y,p.sz*.8,p.rot);
+   else if(p.sh==='c'){cx.beginPath();cx.arc(p.x,p.y,p.sz*.5,0,7);cx.fill();}
+   else{cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillRect(-p.sz*.6,-p.sz*.4,p.sz*1.2,p.sz*.8);}
+   cx.restore();return true;});
+  requestAnimationFrame(loop);}
+ function kick(){if(!run){run=true;last=performance.now();requestAnimationFrame(loop);}}
+ function add(p){if(ps.length>380)ps.shift();ps.push(p);}
+ return{
+  burst(x,y,col){const n=RM?10:34,cs=col?[col,...PALETTE]:PALETTE;
+   for(let i=0;i<n;i++){const a=-Math.PI/2+rnd(-1.1,1.1),sp=rnd(230,600);
+    add({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:980,rot:rnd(0,6),vr:rnd(-9,9),sz:rnd(4,10),
+     sh:Math.random()<.25?'s':Math.random()<.35?'c':'r',c:pick(cs),life:0,ttl:rnd(1,1.8),w:rnd(0,26),sd:rnd(0,9)});}
+   kick();},
+  suds(x,y){const n=RM?5:14;
+   for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),sp=rnd(60,240);
+    add({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-70,g:420,rot:0,vr:rnd(-4,4),sz:rnd(4,11),
+     sh:'c',c:pick(['#FFFFFF','#E4F7FF','#BFEFFF','#FFFFFF']),life:0,ttl:rnd(.5,1),w:rnd(0,18),sd:rnd(0,9)});}
+   kick();},
+  storm(){this.burst(W*.5,H*.34);setTimeout(()=>this.burst(W*.24,H*.44),200);setTimeout(()=>this.burst(W*.76,H*.44),380);
+   if(RM)return;
+   for(let i=0;i<54;i++)add({x:rnd(0,W),y:-20,vx:rnd(-40,40),vy:rnd(110,240),g:300,rot:rnd(0,6),vr:rnd(-7,7),
+    sz:rnd(4,9),sh:Math.random()<.3?'s':'r',c:pick(PALETTE),life:0,ttl:rnd(2,3),w:rnd(20,50),sd:rnd(0,9)});
+   kick();}};})();
+
+/* ============================ Feedback bits ============================ */
+function fly(rect,n){const p=$('#total').getBoundingClientRect(),tx=p.left+p.width/2,ty=p.top+p.height/2;
+ for(let k=0;k<n;k++)setTimeout(()=>{const fx=rect.left+rect.width/2,fy=rect.top+rect.height/2;
+  if(RM||!document.body.animate){A.ping();bump($('#total'));return;}
+  const el=document.createElement('div');el.className='sfly';el.innerHTML=STAR;
+  el.style.left=(fx-14)+'px';el.style.top=(fy-14)+'px';$('#stars').appendChild(el);
+  const an=el.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${tx-fx}px,${ty-fy}px) scale(.4)`,opacity:.85}],
+   {duration:620,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});
+  an.onfinish=()=>{el.remove();A.ping();bump($('#total'));};},k*130);}
+function praise(x){const el=document.createElement('div');el.className='pr';el.textContent=x;
+ $('#praise').appendChild(el);el.addEventListener('animationend',()=>el.remove());
+ setTimeout(()=>{if(el.parentNode)el.remove();},1900);}
+function toast(msg,type,undo,sayText){const root=$('#toasts');
+ while(root.children.length>=2)root.firstChild.remove();
+ const el=document.createElement('div');el.className='toast'+(type?' '+type:'');
+ const sp=document.createElement('span');sp.textContent=msg;el.appendChild(sp);let to;
+ if(undo){const b=document.createElement('button');b.className='undo';b.textContent=t('undo');
+  b.addEventListener('click',()=>{clearTimeout(to);el.remove();undo();});el.appendChild(b);}
+ root.appendChild(el);to=setTimeout(()=>{if(el.parentNode)el.remove();},undo?6500:3400);
+ V.queue(sayText||msg);}
+
+/* ========================= Remote badge loading ========================= */
+const urls=b=>[`https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/${b.slug}.png`,
+ `https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/optimized/${b.slug}.png`,
+ `https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@main/logos/optimized/${b.slug}.png`];
+let done=0,booted=false;const t0=performance.now();
+function prog(){const p=Math.round(done/BRANDS.length*100);$('#bootBar').style.width=p+'%';$('#bootN').textContent=`${done} / ${BRANDS.length}`;}
+function finishBoot(){if(booted)return;booted=true;
+ setTimeout(()=>{show('home');
+  if(!BRANDS.some(b=>S.assets[b.slug].ok))setTimeout(()=>toast(t('tOff'),'info'),700);},Math.max(0,600-(performance.now()-t0)));}
+function trim(img,src){try{const w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,320/Math.max(w,h)),c=document.createElement('canvas');
+ c.width=w*k|0;c.height=h*k|0;const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data;
+ let a=c.width,t=c.height,r=0,z=0;for(let j=0;j<c.height;j++)for(let i=0;i<c.width;i++)if(d[(j*c.width+i)*4+3]>16){a=Math.min(a,i);r=Math.max(r,i);t=Math.min(t,j);z=Math.max(z,j);}
+ if(r<=a||z<=t)return src;const o=document.createElement('canvas');o.width=r-a+1;o.height=z-t+1;o.getContext('2d').drawImage(c,a,t,o.width,o.height,0,0,o.width,o.height);return o.toDataURL();}catch(e){return src;}}
+function preload(){BRANDS.forEach(b=>{const list=urls(b);let i=0;
+  const go=()=>{if(i>=list.length){settle(b,false,'');return;}
+   const img=new Image();img.crossOrigin='anonymous';let fin=false;
+   const to=setTimeout(()=>{if(!fin){fin=true;img.src='';i++;go();}},7000);
+   img.onload=()=>{if(fin)return;fin=true;clearTimeout(to);settle(b,true,trim(img,list[i]));};
+   img.onerror=()=>{if(fin)return;fin=true;clearTimeout(to);i++;go();};
+   img.src=list[i];};go();});
+ setTimeout(finishBoot,11000);}
+function settle(b,ok,src){const a=S.assets[b.slug];const first=!a.ok&&a.src==='';
+ a.ok=ok;a.src=src;if(first||ok){done++;if(!booted)prog();}
+ if(done>=BRANDS.length)finishBoot();
+ if(booted&&S.screen==='catalog')catGrid();}
+window.__fail=(slug,el)=>{const b=MAP[slug];if(!b)return;S.assets[slug].ok=false;
+ const w=document.createElement('span');w.innerHTML=asset(b,true);if(el.parentNode)el.parentNode.replaceChild(w.firstChild,el);};
+function assetInner(b,quiz){const a=S.assets[b.slug];
+ return a.ok?`<img src="${a.src}" alt="${quiz?'':nm(b)}" draggable="false" decoding="async" onerror="__fail('${b.slug}',this)">`:(FB[b.slug]||mono(b));}
+function asset(b,quiz){return `<span class="asset">${assetInner(b,quiz)}</span>`;}
+const pool=lv=>{let p=BRANDS.filter(b=>S.assets[b.slug].ok||FB[b.slug]);
+ if(p.length<6)p=BRANDS.filter(b=>FB[b.slug]);
+ if(lv==='easy'){const e=p.filter(b=>EASY.includes(b.slug));if(e.length>=6)p=e;}
+ return p;};
+
+/* ============================== Screens ============================== */
+const SC={boot:$('#boot'),home:$('#home'),game:$('#game'),result:$('#result'),catalog:$('#catalog')};
+function clearRound(){const r=S.round;if(!r)return;r.timers.forEach(clearTimeout);r.timers=[];}
+function show(n){clearRound();V.stop();
+ Object.entries(SC).forEach(([k,e])=>e.hidden=k!==n);
+ S.screen=n;document.body.dataset.screen=n;
+ const e=SC[n];e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter');
+ scrollTo(0,0);
+ if(n==='home')home();
+ if(n==='catalog')catalog();}
+function texts(){document.documentElement.lang=S.lang;document.title=t('title');
+ const split=x=>x.replace(/^(\S+?)([A-ZА-ЯІЇЄ].*)$/,(m,a,b)=>a+'<span>'+b+'</span>');
+ $('#word').innerHTML=split(t('title'));$('#hTitle').innerHTML=split(t('title'));
+ $('#hEye').textContent=t('eye');$('#hLead').textContent=t('lead');
+ $('#bootT').textContent=t('bootT');$('#bootS').textContent=t('bootS');
+ $('#sumKnownL').textContent=t('knownL',{b:BRANDS.length});$('#sumStarsL').textContent=t('starsL');
+ 
+ $('#modesH').textContent=t('modes');$('#modesN').textContent=t('modesN');$('#note').textContent=t('note');
+ $('#listenL').textContent=t('listen');$('#nextL').textContent=t('next');
+ $('#catH').textContent=t('catH');
+ $('#fAll').textContent=t('fAll');$('#fKnown').textContent=t('fKnown');$('#fNew').textContent=t('fNew');$('#resetL').textContent=t('reset');
+ $('#total').title=t('totalT');$('#roundChip').title=t('roundT');
+ document.querySelectorAll('[data-action="lvl"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lvl===S.lvl)));
+ document.querySelectorAll('[data-action="lang"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));}
+function home(){const n=S.known.size,l=LV[S.lvl];
+ $('#sumKnown').textContent=n;$('#sumStars').textContent=S.stars;
+ $('#homeRoad').style.setProperty('--p',(n/BRANDS.length).toFixed(3));
+ const meta={wash:t('metaCars',{n:QLEN.wash}),find:t('metaOpt',{n:l.n}),train:t('metaCars',{n:QLEN.train}),
+  memory:t('metaPairs',{n:l.pairs}),sort:t('metaCars',{n:8}),puzzle:t('metaPieces',{n:l.pz*l.pz}),
+  guess:t('metaOpt',{n:l.n}),catalog:t('metaCat',{a:n,b:BRANDS.length})};
+ $('#modeTable').innerHTML=ORDER.map(id=>{const g=GAMES[id];
+  return `<button class="cell" data-action="${id==='catalog'?'catalog':'play'}" data-mode="${id}"
+   style="--grad:${g.grad};--ct:${g.t};--glow:${g.glow};--icbg:${g.t==='#fff'?'rgba(255,255,255,.22)':'rgba(16,24,40,.12)'}">
+   <span class="ic">${g.ic}</span><span class="go">${ARROW}</span>
+   <h3>${t(MKEY[id][0])}</h3><p>${t(MKEY[id][1])}</p><span class="meta">${meta[id]}</span>
+   ${id==='wash'&&!S.played?'<span class="pulse"></span>':''}</button>`;}).join('');
+ total();}
+function theme(mode){const g=GAMES[mode]||GAMES.find;const el=$('#game');
+ el.style.setProperty('--g',g.c);el.style.setProperty('--gs',g.gs);el.style.setProperty('--gt',g.t);
+ el.style.setProperty('--grad',g.grad);
+ $('#praise').style.setProperty('--grad',g.grad);$('#praise').style.setProperty('--gt',g.t);}
+
+function road(){const r=S.round;
+ $('#gameRoad').style.setProperty('--p',(r.total?r.doneN/r.total:0).toFixed(3));
+ $('#gCount').textContent=(r.qs?Math.min(r.i+1,r.total):r.doneN)+'/'+r.total;}
+function streakUI(){const r=S.round,e=$('#streak');
+ if(r&&r.streak>=2){e.hidden=false;$('#streakN').textContent=r.streak;bump(e);}else e.hidden=true;}
+const GAIN={guess:34,find:25,wash:25,memory:20,sort:20,train:15,puzzle:15};
+const pbar=sl=>`<span class="pbar"><i style="width:${S.prog[sl]||0}%"></i></span>`;
+function markKnown(r,b,w){const k=b.slug;S.prog[k]=Math.min(100,(S.prog[k]||0)+(w?Math.ceil(GAIN[r.mode]/2):GAIN[r.mode]));
+ if(S.prog[k]>=100&&!S.known.has(k)){S.known.add(k);r.fresh.push(b);}save();}
+function milestone(r){if([3,5,8].includes(r.streak))r.timers.push(setTimeout(()=>toast(t('tS'+r.streak),'fire'),1300));}
+function reward(r,b,rect,n,line){r.stars+=n;S.stars+=n;save();total();
+ $('#roundN').textContent=r.stars;bump($('#roundChip'));
+ CF.burst(rect.left+rect.width/2,rect.top+rect.height/2,b.color);fly(rect,n);A.good();
+ const p=pick(L().praise);praise(p);
+ r.timers.push(setTimeout(()=>V[r.mode==='memory'?'queue':'say'](line||L().yes(p,sayName(b))),240));}
+function reveal(b){$('#pSub').innerHTML=`<span class="reveal">${FLAG[b.country]} <b>${nm(b)}</b> · ${cname(b.country)}</span>${pbar(b.slug)}`;}
+function play(mode){if(!S.played){S.played=true;save();}
+ const r={mode,lv:S.lvl,stars:0,streak:0,best:0,fresh:[],timers:[],lock:false,adv:false,wait:0,i:0,doneN:0,total:0,max:0};
+ S.round=r;show('game');theme(mode);
+ $('#roundN').textContent='0';$('#next').hidden=true;$('#hud').hidden=true;
+ if(mode==='memory')memo(r);else if(mode==='puzzle')pzInit(r);else if(mode==='sort')sortInit(r);else quizInit(r);}
+function finish(){const r=S.round;if(!r)return;save();S.last=r;show('result');result(r);
+ A.fanfare();CF.storm();const s=r.stars;
+ setTimeout(()=>{if(S.screen==='result')V.say(L().res(s));},700);S.round=null;}
+function result(r){const ratio=r.stars/Math.max(1,r.max);
+ const tier=ratio>=.75?['#FFB020','gold']:ratio>=.45?['#C6CFDC','silver']:['#D08A4E','bronze'];
+ $('#resultBox').innerHTML=`<div class="card result">
+  <h2>${t('fin')}</h2>${trophy(tier[0])}<p class="tier">${t(tier[1])}</p>
+  <div class="stats">
+   <div class="stat a"><b>${r.stars}<small>/${r.max}</small></b><span>${t('sStars')}</span></div>
+   <div class="stat b"><b>${r.fresh.length}</b><span>${t('sNew')}</span></div>
+   <div class="stat c"><b>${r.best}</b><span>${t('sStreak')}</span></div></div>
+  <p class="totline">${t('totLine',{s:S.stars,a:S.known.size,b:BRANDS.length})}</p>
+  <div class="rbtns"><button class="btn primary lg" data-action="play" data-mode="${r.mode}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>${t('again')}</button>
+   <button class="btn" data-action="catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>${t('catalog')}</button>
+   <button class="btn ghost" data-action="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg>${t('home')}</button></div></div>`;}
+
+/* ================= Quiz family: wash / find / train / guess ================= */
+function trainPattern(lv,p){
+ const a=shuf(p).slice(0,3);const[Aa,Bb,Cc]=a;
+ let seq,next;
+ if(lv==='easy'){seq=[Aa,Bb,Aa,Bb];next=Aa;}
+ else if(lv==='mid'){
+  if(Math.random()<.5){seq=[Aa,Bb,Bb,Aa,Bb];next=Bb;}
+  else{seq=[Aa,Bb,Cc,Aa];next=Bb;}
+ }else{
+  if(Math.random()<.5){seq=[Aa,Bb,Cc,Aa,Bb];next=Cc;}
+  else{seq=[Aa,Aa,Bb,Bb,Cc];next=Cc;}
+ }
+ return{seq,next,alpha:a};}
+function quizInit(r){const n=LV[r.lv].n,p=pool(r.lv),len=QLEN[r.mode];r.qs=[];let prev=null;
+ for(let i=0;i<len;i++){
+  if(r.mode==='train'){
+   let pt,g=0;do{pt=trainPattern(r.lv,p);}while(pt.next.slug===prev&&++g<10);prev=pt.next.slug;
+   const others=shuf(p.filter(b=>b.slug!==pt.next.slug));
+   const near=pt.alpha.filter(b=>b.slug!==pt.next.slug);
+   const dis=shuf([...near,...others.filter(b=>!near.includes(b))]).slice(0,n-1);
+   r.qs.push({tg:pt.next,seq:pt.seq,opts:shuf([pt.next,...dis])});
+   continue;
+  }
+  const bag=[];p.forEach(b=>{bag.push(b);if(!S.known.has(b.slug))bag.push(b);if(S.prog[b.slug]&&!S.known.has(b.slug))bag.push(b,b);});
+  let g=0,tg;do{tg=pick(bag);}while(tg.slug===prev&&++g<14);prev=tg.slug;
+  const cf=new Set();CONF.forEach(x=>{if(x.includes(tg.slug))x.forEach(s=>cf.add(s));});
+  let c=shuf(p.filter(b=>b.slug!==tg.slug&&(r.lv==='hard'||!cf.has(b.slug))));
+  if(c.length<n-1)c=c.concat(shuf(p.filter(b=>b.slug!==tg.slug&&cf.has(b.slug))));
+  r.qs.push({tg,opts:shuf([tg,...c.slice(0,n-1)])});}
+ r.total=len;r.max=len*3;question(r);}
+function trainHTML(q){
+ const cars=q.seq.map((b,i)=>`<button class="tcar" data-action="hear" data-slug="${b.slug}" aria-label="${t('car',{n:i+1})}">
+   <span class="plate">${SQ}<span class="pin">${asset(b,true)}</span></span>
+   <span class="body">${carSVG(b.color)}</span></button>`).join('');
+ return `<div class="trainwrap"><div class="train">${cars}
+  <span class="tcar empty"><span class="plate">${SQ}<span class="pin">?</span></span>
+  <span class="body">${carSVG('#9AA9BF')}</span></span></div><div class="track"></div></div>`;}
+function bubbles(){let h='<b style="left:-24%;top:-24%;width:148%;opacity:1"></b>';for(let i=0;i<9;i++){const d=rnd(18,85);h+=`<b style="left:${rnd(0,100)-d/2}%;top:${rnd(0,100)-d/2}%;width:${d}%;opacity:${rnd(.45,1)}"></b>`;}return h;}
+function washHTML(b){
+ let cells='';for(let i=0;i<16;i++)cells+=`<button class="foam" data-action="wipe" data-i="${i}" aria-label="${t('opt',{n:i+1})}">${bubbles()}</button>`;
+  return `<div class="washb sq">${SQ}<span class="asset wasset">${assetInner(b,true)}</span><div class="foamgrid">${cells}</div></div>`;}
+function washStars(r){return (r.wiped<=4&&r.wrong===0)?3:(r.wiped<=9&&r.wrong<=1)?2:1;}
+function washHud(r){const n=washStars(r);const el=$('#hud');el.hidden=false;
+ el.innerHTML=`<span class="hudlbl">${t('washStars')}</span>`+[0,1,2].map(i=>`<i class="${i<n?'on':''}">${STAR}</i>`).join('');}
+function question(r){const q=r.qs[r.i];r.wrong=0;r.lock=false;r.adv=false;r.wait=0;r.doneN=r.i;
+ $('#next').hidden=true;$('#hud').hidden=true;road();streakUI();$('#roundN').textContent=r.stars;
+ const pm=$('#pMain'),ps=$('#pSub'),o=$('#opts');
+ $('#pEye').textContent=t(EKEY[r.mode]);
+ if(r.mode==='find'){
+  pm.innerHTML=`<span class="qname"><i class="bd" style="background:${q.tg.color}"></i>${nm(q.tg)}</span>`;
+  ps.textContent=q.tg.latin;
+ }else if(r.mode==='wash'){
+  r.wiped=0;pm.innerHTML=washHTML(q.tg);ps.textContent=t('washHint');washHud(r);
+ }else if(r.mode==='train'){
+  pm.innerHTML=trainHTML(q);ps.textContent=t('trainHint');
+ }else{
+  pm.innerHTML=`<span class="hero-logo">${asset(q.tg,true)}</span>`;ps.textContent=t('qGuess');
+ }
+ if(r.mode==='guess'){
+  o.className='opts names';
+  o.innerHTML=q.opts.map((b,i)=>`<div class="opt-row pop" style="--i:${i}">
+   <button class="say" data-action="sayopt" data-slug="${b.slug}" aria-label="${t('sayOpt')}">${SPK}</button>
+   <button class="pick" data-action="answer" data-slug="${b.slug}">${nm(b)}${b.latin!==nm(b)?`<small>${b.latin}</small>`:''}</button></div>`).join('');
+ }else{
+  o.className='opts '+(q.opts.length===4?'grid4':'grid3');
+  o.innerHTML=q.opts.map((b,i)=>`<button class="tile sq pop" style="--i:${i}" data-action="answer" data-slug="${b.slug}" aria-label="${t('opt',{n:i+1})}">${SQ}<span class="tin">${asset(b,true)}</span></button>`).join('');
+ }
+ const lb=$('#listen');lb.classList.remove('attn');void lb.offsetWidth;lb.classList.add('attn');
+ r.timers.push(setTimeout(()=>{
+  V.say(r.mode==='find'?ph('where',sayName(q.tg)):r.mode==='wash'?ph('washQ'):r.mode==='train'?ph('trainQ'):ph('qGuess'));},420));}
+function nodeFor(slug){const el=document.querySelector(`#opts [data-action="answer"][data-slug="${slug}"]`);
+ if(!el)return null;return el.classList.contains('pick')?el.closest('.opt-row'):el;}
+function disableNode(n){if(!n)return;if(n.tagName==='BUTTON')n.disabled=true;else n.querySelectorAll('button').forEach(b=>b.disabled=true);}
+function wipe(el){const r=S.round;if(!r||r.mode!=='wash'||el.disabled)return;
+ el.classList.add('gone');el.disabled=true;r.wiped++;
+ const rc=el.getBoundingClientRect();CF.suds(rc.left+rc.width/2,rc.top+rc.height/2);A.pop();washHud(r);}
+function answer(el){const r=S.round;if(!r||!r.qs||r.lock||el.disabled)return;const q=r.qs[r.i];
+ const node=el.classList.contains('pick')?el.closest('.opt-row'):el;
+ if(el.dataset.slug===q.tg.slug){r.lock=true;
+  let n=r.wrong===0?3:r.wrong===1?2:1;
+  if(r.mode==='wash'){n=washStars(r);document.querySelectorAll('.foam').forEach(f=>{f.classList.add('gone');f.disabled=true;});}
+  if(r.mode==='train'){
+   const ec=document.querySelector('.tcar.empty');
+   if(ec){ec.classList.remove('empty');ec.classList.add('filled');ec.querySelector('.pin').innerHTML=asset(q.tg,true);}
+   const tr=document.querySelector('.train');
+   if(tr&&tr.animate&&!RM){r.timers.push(setTimeout(()=>{A.whistle();
+    tr.animate([{transform:'translateX(0)'},{transform:'translateX(118%)'}],{duration:800,easing:'cubic-bezier(.4,0,.7,1)',fill:'forwards'});},700));}
+  }
+  r.streak++;r.best=Math.max(r.best,r.streak);S.best=Math.max(S.best,r.streak);
+  markKnown(r,q.tg,r.wrong);streakUI();r.doneN=r.i+1;road();
+  node.classList.add('correct');
+  [...$('#opts').children].forEach(c=>{if(c!==node){c.classList.add('fade');disableNode(c);}});
+  reward(r,q.tg,node.getBoundingClientRect(),n);milestone(r);reveal(q.tg);
+  $('#hud').hidden=true;$('#next').hidden=false;
+  r.timers.push(setTimeout(()=>adv(false),r.mode==='train'?2300:2100));
+ }else{r.wrong++;r.streak=0;streakUI();disableNode(node);node.classList.add('wrong');A.bad();V.say(pick(L().miss));
+  if(r.mode==='wash')washHud(r);
+  if(r.wrong>=q.opts.length-1){const c=nodeFor(q.tg.slug);
+   r.timers.push(setTimeout(()=>{if(c){c.classList.add('hint');A.soft();V.say(ph('hint'));}},850));}}}
+function adv(force){const r=S.round;if(!r||!r.qs||r.adv)return;
+ if(!force&&V.busy()&&r.wait<10){r.wait++;r.timers.push(setTimeout(()=>adv(false),300));return;}
+ r.adv=true;clearRound();V.stop();r.i++;
+ if(r.i>=r.qs.length)finish();else question(r);}
+
+/* ============================== Memory ============================== */
+function memo(r){const pairs=LV[r.lv].pairs,p=pool(r.lv);
+ r.pairs=pairs;r.matched=0;r.miss=0;r.clean=true;r.open=[];
+ r.cards=shuf(shuf(p).slice(0,pairs).flatMap(b=>[{b,f:false,m:false},{b,f:false,m:false}]));
+ r.total=pairs;r.max=pairs*2+3;r.lock=true;
+ road();streakUI();memoLabels();$('#pSub').textContent=t('memoPeek');
+ const o=$('#opts');o.className='mem '+(pairs===3?'c3':'c4');
+ o.innerHTML=r.cards.map((c,i)=>`<button class="mcard sq pop" style="--i:${Math.min(i,8)}" data-action="flip" data-i="${i}" aria-label="${t('opt',{n:i+1})}">
+   <span class="minner"><span class="face back"><span class="bw">${WHEEL}</span></span><span class="face front">${asset(c.b,true)}</span></span></button>`).join('');
+ const bs=[...document.querySelectorAll('.mcard')];bs.forEach(b=>b.classList.add('open'));
+ const lb=$('#listen');lb.classList.remove('attn');void lb.offsetWidth;lb.classList.add('attn');
+ r.timers.push(setTimeout(()=>V.say(t('memoPeek')),350));
+ r.timers.push(setTimeout(()=>{bs.forEach(b=>b.classList.remove('open'));r.lock=false;
+  $('#pSub').textContent=t('memoHint');A.soft();},LV[r.lv].peek));}
+function memoLabels(){$('#pEye').textContent=t('eMemo');
+ $('#pMain').innerHTML=`<span class="qname sm">${t('mMemo')}</span>`;}
+function flip(i){const r=S.round;if(!r||r.mode!=='memory'||r.lock)return;const c=r.cards[i];if(!c||c.m||c.f)return;
+ const bs=[...document.querySelectorAll('.mcard')];
+ c.f=true;bs[i].classList.add('open');A.click();V[r.open.length?'queue':'say'](sayName(c.b));r.open.push(i);
+ if(r.open.length<2)return;r.lock=true;
+ const [a,b]=r.open,ca=r.cards[a],cb=r.cards[b];
+ if(ca.b.slug===cb.b.slug){
+  r.timers.push(setTimeout(()=>{ca.m=cb.m=true;
+   bs[a].classList.add('done');bs[b].classList.add('done');bs[a].disabled=bs[b].disabled=true;
+   r.matched++;r.doneN=r.matched;
+   const dirty=!r.clean;if(r.clean)r.streak++;else r.streak=0;r.clean=true;
+   r.best=Math.max(r.best,r.streak);S.best=Math.max(S.best,r.streak);
+   markKnown(r,ca.b,dirty);streakUI();road();
+   reward(r,ca.b,bs[b].getBoundingClientRect(),2);milestone(r);r.open=[];
+   if(r.matched>=r.pairs){const bon=r.miss<=2?3:r.miss<=5?1:0;r.stars+=bon;S.stars+=bon;save();total();
+    $('#roundN').textContent=r.stars;const end=k=>{if(V.busy()&&k<12)r.timers.push(setTimeout(()=>end(k+1),300));else finish();};r.timers.push(setTimeout(()=>end(0),1900));}
+   else r.lock=false;},520));
+ }else{r.miss++;r.clean=false;r.streak=0;streakUI();
+  r.timers.push(setTimeout(()=>{bs[a].classList.add('bad');bs[b].classList.add('bad');A.bad();V.queue(pick(L().miss));},480));
+  r.timers.push(setTimeout(()=>{ca.f=cb.f=false;bs[a].classList.remove('open','bad');bs[b].classList.remove('open','bad');
+   r.open=[];r.lock=false;},1600));}}
+
+/* ========================= Sorting by country ========================= */
+function sortInit(r){
+ const p=pool(r.lv),byC={};
+ p.forEach(b=>{(byC[b.country]=byC[b.country]||[]).push(b);});
+ let cs=Object.keys(byC).filter(c=>byC[c].length>=2);
+ if(cs.length<3)cs=Object.keys(byC);
+ cs=shuf(cs).slice(0,3);
+ r.countries=cs;r.counts={};cs.forEach(c=>r.counts[c]=0);
+ const buckets={};cs.forEach(c=>buckets[c]=shuf(byC[c]));
+ const items=[];
+ cs.forEach(c=>{if(buckets[c].length)items.push(buckets[c].pop());});
+ let guard=0;
+ while(items.length<8&&guard++<80){
+  const c=pick(cs);
+  if(buckets[c].length){const b=buckets[c].pop();if(!items.includes(b))items.push(b);}
+  else if(cs.every(x=>!buckets[x].length))break;
+ }
+ r.items=shuf(items);r.i=0;r.wrong=0;r.total=r.items.length;r.max=r.total*3;r.doneN=0;
+ road();streakUI();sortRender();}
+function sortRender(){const r=S.round,b=r.items[r.i];r.wrong=0;r.lock=false;
+ $('#pEye').textContent=t('eSort');
+ $('#pMain').innerHTML=`<span class="hero-logo" id="sortBadge">${asset(b,true)}</span><span class="qname">${nm(b)}</span>`;
+ $('#pSub').textContent=t('sortHint');$('#hud').hidden=true;$('#next').hidden=true;
+ const o=$('#opts');o.className='opts grid3';
+ o.innerHTML=r.countries.map((c,i)=>`<button class="bin pop" style="--i:${i}" data-action="bin" data-c="${c}">
+  <span class="flag">${FLAG[c]}</span><span class="bn">${cname(c)}</span>
+  <span class="cnt" data-cnt="${c}">${r.counts[c]}</span></button>`).join('');
+ const lb=$('#listen');lb.classList.remove('attn');void lb.offsetWidth;lb.classList.add('attn');
+ r.timers.push(setTimeout(()=>V.say(sayName(b)+'. '+ph('sortQ')),400));}
+function flyToBin(b,binEl){
+ const src=document.querySelector('#sortBadge');if(!src||!binEl||RM||!document.body.animate)return;
+ const a=src.getBoundingClientRect(),z=binEl.getBoundingClientRect();
+ const el=document.createElement('div');el.className='flybadge';el.innerHTML=asset(b,true);
+ el.style.left=(a.left+a.width/2-32)+'px';el.style.top=(a.top+a.height/2-32)+'px';
+ document.body.appendChild(el);
+ const dx=z.left+z.width/2-(a.left+a.width/2),dy=z.top+z.height/2-(a.top+a.height/2);
+ const an=el.animate([{transform:'translate(0,0) scale(1)',opacity:1},
+  {transform:`translate(${dx}px,${dy}px) scale(.45)`,opacity:.2}],{duration:620,easing:'cubic-bezier(.35,.8,.4,1)',fill:'forwards'});
+ an.onfinish=()=>el.remove();}
+function binTap(el){const r=S.round;if(!r||r.mode!=='sort'||r.lock||el.disabled)return;
+ const b=r.items[r.i],c=el.dataset.c;
+ if(c===b.country){
+  r.lock=true;const n=r.wrong===0?3:r.wrong===1?2:1;
+  r.counts[c]++;const cnt=el.querySelector('.cnt');if(cnt)cnt.textContent=r.counts[c];
+  el.classList.add('hit');flyToBin(b,el);
+  r.streak++;r.best=Math.max(r.best,r.streak);S.best=Math.max(S.best,r.streak);
+  markKnown(r,b,r.wrong);r.doneN++;streakUI();road();
+  const G={uk:{de:'з Німеччини',jp:'з Японії',fr:'з Франції',cz:'з Чехії',us:'зі США',kr:'з Кореї',se:'зі Швеції',it:'з Італії',gb:'з Англії',es:'з Іспанії',ro:'з Румунії',cn:'з Китаю'},
+   pl:{de:'z Niemiec',jp:'z Japonii',fr:'z Francji',cz:'z Czech',us:'z USA',kr:'z Korei',se:'ze Szwecji',it:'z Włoch',gb:'z Anglii',es:'z Hiszpanii',ro:'z Rumunii',cn:'z Chin'}};
+  reward(r,b,el.getBoundingClientRect(),n,S.lang==='en'?`Correct, ${sayName(b)} is from ${cname(b.country)}.`:`${S.lang==='uk'?'Правильно':'Dobrze'}, ${sayName(b)} ${G[S.lang][b.country]}.`);milestone(r);
+  $('#pSub').innerHTML=`<span class="reveal">${FLAG[b.country]} <b>${nm(b)}</b> · ${cname(b.country)}</span>`;
+  r.timers.push(setTimeout(()=>{
+   const go=k=>{if(V.busy()&&k<12){r.timers.push(setTimeout(()=>go(k+1),300));return;}el.classList.remove('hit');r.i++;
+    if(r.i>=r.items.length)finish();else sortRender();};go(0);},1800));
+ }else{
+  r.wrong++;r.streak=0;streakUI();
+  el.classList.add('wrong');A.bad();
+  V.say(t('sortNo',{b:sayName(b),c:cname(b.country)}));
+  r.timers.push(setTimeout(()=>{el.classList.remove('wrong');el.style.opacity='';el.style.filter='';},520));
+  if(r.wrong>=2){const good=document.querySelector(`#opts .bin[data-c="${b.country}"]`);
+   r.timers.push(setTimeout(()=>{if(good)good.classList.add('hint');A.soft();},700));}
+ }}
+
+/* ============================== Puzzle ============================== */
+function pzInit(r){r.total=3;r.max=9;r.doneN=0;road();streakUI();
+ $('#pEye').textContent=t('ePuzzle');pzNew(r);}
+function pzNew(r){const n=LV[r.lv].pz,b=pick(pool(r.lv));
+ let order,g=0;do{order=shuf(Array.from({length:n*n},(_,i)=>i));}while(order.every((v,i)=>v===i)&&++g<10);
+ r.pz={b,n,order,sel:null,moves:0,solved:false};r.lock=false;
+ $('#pMain').innerHTML=`<span class="ref">${asset(b,true)}</span><span class="qname">${nm(b)}</span>`;
+ $('#pSub').textContent=t('puzzleHint');$('#hud').hidden=true;$('#next').hidden=true;
+ pzRender();
+ const lb=$('#listen');lb.classList.remove('attn');void lb.offsetWidth;lb.classList.add('attn');
+ r.timers.push(setTimeout(()=>V.say(ph('puzzleSay',sayName(b))),380));}
+function pzRender(){const r=S.round,p=r.pz,o=$('#opts');o.className='opts plain';
+ o.innerHTML=`<div class="pzboard${p.solved?' solved':''}" style="--n:${p.n}">`+
+  p.order.map((src,i)=>`<button class="piece sq${p.sel===i?' sel':''}" data-action="pz" data-i="${i}" aria-label="${t('piece',{n:i+1})}">${SQ}
+   <span class="asset pza" style="--c:${src%p.n};--r:${Math.floor(src/p.n)};--n:${p.n}">${assetInner(p.b,true)}</span></button>`).join('')+`</div>`;}
+function pzTap(i){const r=S.round;if(!r||r.mode!=='puzzle'||r.lock)return;const p=r.pz;
+ if(p.sel===null){p.sel=i;A.click();pzRender();return;}
+ if(p.sel===i){p.sel=null;pzRender();return;}
+ const a=p.sel;p.sel=null;[p.order[a],p.order[i]]=[p.order[i],p.order[a]];p.moves++;A.click();pzRender();
+ if(p.order.every((v,k)=>v===k)){
+  p.solved=true;r.lock=true;pzRender();
+  const n=p.moves<=p.n*p.n?3:p.moves<=p.n*p.n*2?2:1;
+  r.streak++;r.best=Math.max(r.best,r.streak);S.best=Math.max(S.best,r.streak);
+  markKnown(r,p.b);r.doneN++;streakUI();road();
+  const board=document.querySelector('.pzboard');
+  reward(r,p.b,board?board.getBoundingClientRect():$('#opts').getBoundingClientRect(),n);
+  milestone(r);reveal(p.b);
+  if(r.doneN>=r.total)r.timers.push(setTimeout(finish,2100));
+  else r.timers.push(setTimeout(()=>pzNew(r),2100));}}
+
+/* ============================== Catalog ============================== */
+function catalog(){$('#catCount').textContent=t('catCount',{a:S.known.size,b:BRANDS.length});
+ document.querySelectorAll('[data-action="filter"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
+ catGrid();}
+function catGrid(){const list=BRANDS.filter(b=>S.filter==='known'?S.known.has(b.slug):S.filter==='new'?!S.known.has(b.slug):true);
+ const g=$('#cGrid');
+ if(!list.length){g.innerHTML=`<div class="empty"><b>${t('empty')}</b>${t('empty2')}</div>`;return;}
+ g.innerHTML=list.map((b,i)=>{const ok=S.known.has(b.slug);
+  return `<button class="ctile pop${ok?'':' todo'}" style="--i:${Math.min(i,12)}" data-action="brand" data-slug="${b.slug}">
+   <span class="box">${ok?`<span class="st">${CHK}</span>`:''}<span class="pic">${asset(b)}</span>${pbar(b.slug)}</span><span class="nm">${nm(b)}</span></button>`;}).join('');}
+
+/* =============================== Modal =============================== */
+let lastFocus=null;
+function modal(html){lastFocus=document.activeElement;$('#mbox').innerHTML=html;$('#modal').hidden=false;
+ document.body.classList.add('lock');const f=$('#mbox').querySelector('button');if(f)f.focus();}
+function close(){if($('#modal').hidden)return;$('#modal').hidden=true;document.body.classList.remove('lock');V.stop();
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function brand(slug){const b=MAP[slug];if(!b)return;const ok=S.known.has(slug);A.click();
+ modal(`<button class="iconbtn x" data-action="close" aria-label="OK">${X}</button>
+  <div class="mlogo">${asset(b)}</div><h3>${nm(b)}</h3><p class="mlatin">${b.latin}</p>
+  <span class="mcountry">${FLAG[b.country]} ${t('country')}: ${cname(b.country)}</span>
+  <div class="mfact"><b>${t('fact')}</b>${b.facts[S.lang]}</div>
+  ${pbar(b.slug)}<span class="mstat ${ok?'ok':'todo'}">${ok?'★ '+t('knownBadge'):t('unknownBadge')}</span>
+  <button class="btn primary full" data-action="say" data-slug="${b.slug}">${SPK} ${t('listen')}</button>`);
+ V.say(sayName(b)+'. '+b.facts[S.lang],.9);}
+function resetAsk(){A.click();
+ modal(`<button class="iconbtn x" data-action="close" aria-label="OK">${X}</button>
+  <h3 style="margin-top:6px">${t('resetT')}</h3><p class="txt">${t('resetX')}</p>
+  <div class="mact"><button class="btn danger" data-action="resetYes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>${t('resetY')}</button>
+  <button class="btn" data-action="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>${t('resetN')}</button></div>`);}
+function resetDo(){const snap={p:{...S.prog},k:[...S.known],s:S.stars,b:S.best};
+ S.known.clear();S.prog={};S.stars=0;S.best=0;save();total();close();catalog();
+ toast(t('tClear'),'info',()=>{S.known=new Set(snap.k);S.prog=snap.p;S.stars=snap.s;S.best=snap.b;save();total();catalog();toast(t('tBack'),'ok');});}
+
+/* ============================ Language switch ============================ */
+function setLang(l){if(!T[l])return;S.lang=l;save();V.stop();texts();
+ if(S.screen==='home')home();
+ else if(S.screen==='catalog')catalog();
+ else if(S.screen==='result'&&S.last)result(S.last);
+ else if(S.screen==='game'){const r=S.round;
+  if(r){
+   if(r.mode==='memory'){memoLabels();road();}
+   else if(r.mode==='puzzle'){const p=r.pz;$('#pEye').textContent=t('ePuzzle');
+    if(p){$('#pMain').innerHTML=`<span class="ref">${asset(p.b,true)}</span><span class="qname">${nm(p.b)}</span>`;
+     $('#pSub').textContent=t('puzzleHint');pzRender();}road();}
+   else if(r.mode==='sort'){$('#pEye').textContent=t('eSort');
+    const b=r.items[r.i];if(b)$('#pMain').innerHTML=`<span class="hero-logo" id="sortBadge">${asset(b,true)}</span><span class="qname">${nm(b)}</span>`;
+    $('#pSub').textContent=t('sortHint');
+    document.querySelectorAll('#opts .bin').forEach(el=>{el.querySelector('.bn').textContent=cname(el.dataset.c);});road();}
+   else if(r.qs&&!r.lock)question(r);
+   else{$('#pEye').textContent=t(EKEY[r.mode]);road();}
+  }}
+ A.unlock();V.say(t('hi'));}
+
+/* ============================== Events ============================== */
+document.addEventListener('pointerdown',()=>{A.unlock();V.warm();},{once:true});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-action]');if(!el||el.disabled)return;
+ A.unlock();const a=el.dataset.action;
+  V.force=['listen','say','sayopt','hear'].includes(a);V.from=['say','sayopt','hear'].includes(a)?el:null;
+ if(!['answer','flip','listen','say','sayopt','pz','wipe','bin','hear'].includes(a))A.click();
+ switch(a){
+  case'home':show('home');break;
+  case'sound':S.muted=!S.muted;save();A.mute(S.muted);V.stop();
+   $('#sound').classList.toggle('muted',S.muted);$('#sound').setAttribute('aria-pressed',String(!S.muted));bump($('#sound'));break;
+  case'lang':setLang(el.dataset.lang);break;
+  case'play':play(el.dataset.mode||'wash');break;
+  case'catalog':show('catalog');break;
+  case'lvl':S.lvl=el.dataset.lvl;save();texts();home();V.say(t('lv'+(S.lvl==='easy'?1:S.lvl==='mid'?2:3)+'s'));break;
+  case'answer':answer(el);break;
+  case'wipe':wipe(el);break;
+  case'bin':binTap(el);break;
+  case'hear':{const b=MAP[el.dataset.slug];if(b){A.click();V.say(sayName(b));
+   el.classList.remove('ring');void el.offsetWidth;el.classList.add('ring');}break;}
+  case'sayopt':{const b=MAP[el.dataset.slug];if(b){A.click();V.say(sayName(b));
+   el.classList.remove('ring');void el.offsetWidth;el.classList.add('ring');}break;}
+  case'flip':flip(+el.dataset.i);break;
+  case'pz':pzTap(+el.dataset.i);break;
+  case'listen':{const r=S.round;if(!r)break;A.click();
+   if(r.qs){const q=r.qs[r.i];
+    V.say(r.mode==='find'?ph('where',sayName(q.tg)):r.mode==='wash'?ph('washQ'):r.mode==='train'?ph('trainQ'):ph('qGuess'));}
+   else if(r.mode==='memory')V.say(r.lock?t('memoPeek'):t('memoIntro'));
+   else if(r.mode==='sort')V.say(sayName(r.items[r.i])+'. '+ph('sortQ'));
+   else if(r.mode==='puzzle'&&r.pz)V.say(ph('puzzleSay',sayName(r.pz.b)));
+   bump($('#listen'));break;}
+  case'next':adv(true);break;
+  case'filter':S.filter=el.dataset.f;catalog();break;
+  case'brand':brand(el.dataset.slug);break;
+  case'close':close();break;
+  case'say':{const b=MAP[el.dataset.slug];if(b){A.click();V.say(sayName(b)+'. '+b.facts[S.lang],.9);}break;}
+  case'reset':resetAsk();break;
+  case'resetYes':resetDo();break;}V.force=false;V.from=null;});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){close();return;}
+ if(!$('#modal').hidden&&e.key==='Tab'){const b=[...$('#mbox').querySelectorAll('button')];if(!b.length)return;
+  const f=b[0],l=b[b.length-1];
+  if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus();}
+  else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus();}return;}
+ if(e.key==='m'||e.key==='M'){A.unlock();$('#sound').click();return;}
+ if(S.screen==='game'&&S.round&&!S.round.lock&&/^[1-9]$/.test(e.key)){
+  const b=[...$('#opts').querySelectorAll('[data-action="answer"],[data-action="flip"],[data-action="pz"],[data-action="bin"]')][+e.key-1];
+  if(b&&!b.disabled)b.click();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)V.stop();
+ else if(A.ctx&&A.ctx.state==='suspended')A.ctx.resume();});
+
+/* ================================ Boot ================================ */
+load();texts();total();
+$('#homeRoad').querySelector('.car').innerHTML=carSVG('#FF4D4F');
+$('#gameRoad').querySelector('.car').innerHTML=carSVG('#FFB020');
+$('#sound').classList.toggle('muted',S.muted);$('#sound').setAttribute('aria-pressed',String(!S.muted));
+prog();preload();
+})();
+</script>
+</body>
+</html>
