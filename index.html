@@ -520,7 +520,7 @@ background:rgba(255,255,255,.96);padding:0 18px;font:600 16px var(--body);color:
 /* badge train */
 .fzs{--s:clamp(140px,36vw,200px);height:clamp(400px,64vh,580px)}
 .fzs::after{background:linear-gradient(180deg,rgba(12,17,32,.45),transparent 30%)}
-.fzt{position:absolute;inset:0;z-index:1}.fzt .fzb{cursor:pointer}.fzt .fzb.f{pointer-events:auto}
+.fzt{position:absolute;inset:0;z-index:1}.fzh.err{white-space:normal;width:88%;border-radius:16px;text-align:center;background:rgba(160,30,40,.92)}
 </style>
 </head>
 <body data-screen="boot">
@@ -1770,6 +1770,9 @@ g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.16,n+.02);g.gain.
 const FX=(c,x,y,kf,o)=>{const e=document.createElement('i');e.className='fzx '+c;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);
 if(!e.animate){e.remove();return;}e.animate(kf,o).onfinish=()=>e.remove();};
 const shake=()=>{const s=$('#fzs');if(RM||!s||!s.animate)return;s.animate([{transform:'translate(0)'},{transform:'translate(-6px,3px)'},{transform:'translate(5px,-3px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0)'}],{duration:300});};
+Object.assign(T.pl,{errPage:'Ta strona została otwarta tak, że przeglądarka blokuje mikrofon. Otwórz grę z adresu https.',errDenied:'Dostęp do mikrofonu jest zablokowany. Sprawdź uprawnienia strony i przeglądarki.',errMic:'Nie udało się włączyć mikrofonu.',errModel:'Nie udało się wczytać rozpoznawania mowy.'});
+Object.assign(T.uk,{errPage:'Гру відкрито так, що браузер блокує мікрофон. Відкрий її з адреси https.',errDenied:'Доступ до мікрофона заблоковано. Перевір дозволи сайту та браузера.',errMic:'Не вдалося ввімкнути мікрофон.',errModel:'Не вдалося завантажити розпізнавання мови.'});
+Object.assign(T.en,{errPage:'The page was opened in a way that blocks the microphone. Open the game from an https address.',errDenied:'Microphone access is blocked. Check the site and browser permissions.',errMic:'Could not start the microphone.',errModel:'Could not load speech recognition.'});
 /* Microphone: opened once per round, recognised on the device, so there are no start beeps. */
 const MODEL='https://huggingface.co/rhasspy/vosk-models/resolve/main/pl/vosk-model-small-pl-0.22.zip';
 let VM=null,flyNote='';
@@ -1789,10 +1792,13 @@ try{await c.put(key,new Response(blob));}catch(e){}return blob;}
 const loadModel=progress=>VM||(VM=(async()=>{const blob=await modelFile(progress);
 /* drop the unpacked copy left by an earlier visit, so storage does not grow */
 await new Promise(ok=>{try{const q=indexedDB.deleteDatabase('/vosk');q.onsuccess=q.onerror=q.onblocked=ok;}catch(e){ok();}});
-return Vosk.createModel(URL.createObjectURL(blob));})().catch(e=>{VM=null;throw e;}));
-async function micStart(r){if(r.mic||r.loading)return;r.loading=true;flyNote='';ui(r);let stream;
+return Promise.race([Vosk.createModel(URL.createObjectURL(blob)),new Promise((ok,no)=>setTimeout(()=>no(new Error('model timeout')),90000))])
+.catch(async e=>{try{await caches.delete('az-vosk');}catch(x){}throw e;});})().catch(e=>{VM=null;throw e;}));
+async function micStart(r){if(r.mic||r.loading)return;r.loading=true;flyNote='';let stream,stage='mic';const h=$('#fzh');h.textContent='';h.classList.remove('err');ui(r);
 const off=()=>stream&&stream.getTracks().forEach(x=>x.stop());
-try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('getUserMedia unavailable');
+stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+stage='model';if(!window.Vosk||!window.fflate)throw new Error('library not loaded');
 const model=await loadModel(n=>{flyNote=n;if(S.round===r)ui(r);});
 if(S.round!==r){off();return;}
 A.unlock();const c=A.ctx,rec=new model.KaldiRecognizer(c.sampleRate);
@@ -1801,7 +1807,9 @@ const src=c.createMediaStreamSource(stream),node=c.createScriptProcessor(4096,1,
 node.onaudioprocess=e=>{try{rec.acceptWaveform(e.inputBuffer);}catch(x){}};src.connect(node);node.connect(c.destination);
 r.mic={stop(){node.onaudioprocess=null;src.disconnect();node.disconnect();off();rec.remove();}};
 r.next=performance.now()+5000;V.say(t('qFly'));
-}catch(e){off();if(S.round===r)toast(t('flyDeny').split('.').slice(0,1)+'.','info');}
+}catch(e){off();if(S.round===r){
+const key=!window.isSecureContext||!navigator.mediaDevices?'errPage':stage==='model'?'errModel':e&&e.name==='NotAllowedError'?'errDenied':'errMic';
+h.classList.add('err');h.textContent=`${t(key)} [${stage}: ${e&&e.name||''} ${e&&e.message||e||''}; ${location.protocol}]`;}}
 r.loading=false;if(S.round===r)ui(r);}
 function hear(r,text,fin){const words=(text||'').split(' ').filter(w=>w&&w!=='[unk]'),fresh=words.slice(r.used).join(' ');
 if(fin)r.used=0;const f=r.q[0];
@@ -1809,7 +1817,7 @@ if(S.round!==r||r.lock||!f||!fresh||document.hidden||performance.now()<r.deaf)re
 $('#fzh').textContent='🎤 '+fresh;
 if(match(f.b,[fresh])){if(!fin)r.used=words.length;win(r,f);}}
 /* Badges */
-function spawn(r,k){if(r.sp>=r.total)return;const b=r.list[r.sp++],e=document.createElement('div');e.className='fzb';e.dataset.action='fzpass';e.innerHTML=asset(b,true);r.w.appendChild(e);
+function spawn(r,k){if(r.sp>=r.total)return;const b=r.list[r.sp++],e=document.createElement('div');e.className='fzb';e.innerHTML=asset(b,true);r.w.appendChild(e);
 r.q.push({b,el:e,p:(k||0)+4,o:0,ov:0,rz:0,rv:0,hit:0,s:Math.random()*6});}
 function impact(r,b){b.ov=-900;b.rv=(Math.random()<.5?-1:1)*260;A.boing();const c=b.el.getBoundingClientRect();
 FX('rg',c.left+c.width/2,c.top+c.height/2,[{transform:'scale(.5)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:520,easing:'ease-out'});shake();
@@ -1853,8 +1861,8 @@ road();streakUI();ui(r);
 micStart(r);
 r.raf=requestAnimationFrame(ts=>loop(r,ts));}
 function flyTxt(r){ui(r);road();}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-action="fzmic"],[data-action="fzpass"]'),r=S.round;if(!el||!r||r.mode!=='fly')return;
-if(el.dataset.action==='fzmic')micStart(r);else if(!r.lock&&r.q[0]&&r.q[0].el===el)win(r,r.q[0]);});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-action="fzmic"]'),r=S.round;if(!el||!r||r.mode!=='fly')return;
+micStart(r);});
 /* ================================ Boot ================================ */
 load();texts();total();
 $('#homeRoad').querySelector('.car').innerHTML=carSVG('#FF4D4F');
