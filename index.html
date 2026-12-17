@@ -517,6 +517,10 @@ background:rgba(255,255,255,.96);padding:0 18px;font:600 16px var(--body);color:
 .fzx.sb{background:repeating-conic-gradient(rgba(255,255,255,.95) 0 3deg,transparent 3deg 14deg);-webkit-mask:radial-gradient(circle,transparent 26%,#000 28%,transparent 68%);mask:radial-gradient(circle,transparent 26%,#000 28%,transparent 68%)}
 .fzx.fl{width:100vw;height:100vh;margin:0;border-radius:0;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.85) 35%,rgba(217,249,157,0) 75%)}
 @media (prefers-reduced-motion:reduce){.fzf,.fzm.on,.fzb.f{animation:none}}
+/* badge train */
+.fzs{--s:clamp(140px,36vw,200px);height:clamp(400px,64vh,580px)}
+.fzs::after{background:linear-gradient(180deg,rgba(12,17,32,.45),transparent 30%)}
+.fzt{position:absolute;inset:0;z-index:1}.fzt .fzb{cursor:pointer}.fzt .fzb.f{pointer-events:auto}
 </style>
 </head>
 <body data-screen="boot">
@@ -616,6 +620,8 @@ background:rgba(255,255,255,.96);padding:0 18px;font:600 16px var(--body);color:
 <div id="modal" hidden><div class="scrim" data-action="close"></div><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <noscript><p style="position:fixed;inset:0;z-index:200;background:#fff;display:grid;place-items:center;padding:24px;text-align:center;font-weight:600">Włącz JavaScript, aby zagrać 🚗</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/dist/vosk.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1032,7 +1038,7 @@ if(harm){const o2=ctx.createOscillator(),g2=ctx.createGain();o2.frequency.setVal
 g2.gain.setValueAtTime(.0001,at);g2.gain.linearRampToValueAtTime(p*.12,at+.008);g2.gain.exponentialRampToValueAtTime(.0001,at+.09);
 o2.connect(g2);g2.connect(bus);o2.start(at);o2.stop(at+.14);}}
 function tick(){if(!ctx)return;
-if(S.muted||document.hidden||ctx.state!=='running'){next=ctx.currentTime+.1;return;}
+if(S.muted||(S.round&&S.round.mode==='fly')||document.hidden||ctx.state!=='running'){next=ctx.currentTime+.1;return;}
 while(next<ctx.currentTime+.35){song(step,next);step=(step+1)%128;next+=SPB;}}
 return{
 unlock(){if(ctx){if(ctx.state==='suspended')ctx.resume();return;}
@@ -1193,7 +1199,7 @@ const sp=document.createElement('span');sp.textContent=msg;el.appendChild(sp);le
 if(undo){const b=document.createElement('button');b.className='undo';b.textContent=t('undo');
 b.addEventListener('click',()=>{clearTimeout(to);el.remove();undo();});el.appendChild(b);}
 root.appendChild(el);to=setTimeout(()=>{if(el.parentNode)el.remove();},undo?6500:3400);
-V.queue(sayText||msg);}
+if(!(S.round&&S.round.mode==='fly'))V.queue(sayText||msg);}
 /* ========================= Remote badge loading ========================= */
 const urls=b=>[`https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/${b.slug}.png`,
 `https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/optimized/${b.slug}.png`,
@@ -1283,17 +1289,17 @@ function reward(r,b,rect,n,line){r.stars+=n;S.stars+=n;save();total();
 $('#roundN').textContent=r.stars;bump($('#roundChip'));
 CF.burst(rect.left+rect.width/2,rect.top+rect.height/2,b.color);fly(rect,n);A.good();
 const p=pick(L().praise);praise(p);
-r.timers.push(setTimeout(()=>V[r.mode==='memory'?'queue':'say'](line||L().yes(p,sayName(b))),240));}
+if(r.mode!=='fly')r.timers.push(setTimeout(()=>V[r.mode==='memory'?'queue':'say'](line||L().yes(p,sayName(b))),240));}
 function reveal(b){$('#pSub').innerHTML=`<span class="reveal">${FLAG[b.country]} <b>${nm(b)}</b> · ${cname(b.country)}</span>${pbar(b.slug)}`;}
 function play(mode){if(!S.played){S.played=true;save();}
 const r={mode,lv:S.lvl,stars:0,streak:0,best:0,fresh:[],timers:[],lock:false,adv:false,wait:0,i:0,doneN:0,total:0,max:0};
-S.round=r;show('game');theme(mode);
+S.round=r;show('game');theme(mode);$('#game .prompt').hidden=mode==='fly';
 if((mode==='photo'||mode==='link')&&!r.ready){$('#roundN').textContent='0';$('#next').hidden=true;$('#hud').hidden=true;picStart(r);return;}
 $('#roundN').textContent='0';$('#next').hidden=true;$('#hud').hidden=true;
 if(mode==='fly')flyInit(r);else if(mode==='memory')memo(r);else if(mode==='puzzle')pzInit(r);else if(mode==='sort')sortInit(r);else quizInit(r);}
 function finish(){const r=S.round;if(!r)return;save();S.last=r;show('result');result(r);
-A.fanfare();CF.storm();const s=r.stars;
-setTimeout(()=>{if(S.screen==='result')V.say(L().res(s));},700);S.round=null;}
+A.fanfare();CF.storm();const s=r.stars,quiet=r.mode==='fly';
+setTimeout(()=>{if(!quiet&&S.screen==='result')V.say(L().res(s));},700);S.round=null;}
 function result(r){const ratio=r.stars/Math.max(1,r.max);
 const tier=ratio>=.75?['#FFB020','gold']:ratio>=.45?['#C6CFDC','silver']:['#D08A4E','bronze'];
 $('#resultBox').innerHTML=`<div class="card result">
@@ -1712,7 +1718,6 @@ case'listen':{const r=S.round;if(!r)break;A.click();
 if(r.qs){const q=r.qs[r.i];
 V.say(r.mode==='find'?ph('where',sayName(q.tg)):r.mode==='wash'?ph('washQ'):r.mode==='train'?ph('trainQ'):r.mode==='photo'?t('qPhoto'):ph('qGuess'));}
 else if(r.mode==='link')V.say(t('qLink'));
-else if(r.mode==='fly')V.say(t('qFly'));
 else if(r.mode==='memory')V.say(r.lock?t('memoPeek'):t('memoIntro'));
 else if(r.mode==='sort')V.say(sayName(r.items[r.i])+'. '+ph('sortQ'));
 else if(r.mode==='puzzle'&&r.pz)V.say(ph('puzzleSay',sayName(r.pz.b)));
@@ -1738,13 +1743,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)V.stop();
 else if(A.ctx&&A.ctx.state==='suspended')A.ctx.resume();});
 
 /* ===================== Game 10: flying badges, answer by voice ===================== */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 Object.assign(GAMES,{fly:{grad:'linear-gradient(150deg,#D9F99D,#A3E635 55%,#65A30D)',c:'#4D7C0F',gs:'rgba(132,204,22,.18)',t:'#101828',glow:'rgba(132,204,22,.95)',
 ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>'}});
-ORDER.splice(ORDER.indexOf('catalog'),0,'fly');MKEY.fly=['mFly','mFlyD'];EKEY.fly='eFly';QLEN.fly=6;GAIN.fly=25;
-Object.assign(T.uk,{modesN:'10 ігор + каталог',mFly:'Значки летять',mFlyD:'Назви вголос марку найближчого значка.',eFly:'СКАЖИ ВГОЛОС',qFly:'Який значок найближче? Скажи його марку вголос!',flyMic:'Говори',flyOn:'Слухаю…',flyDeny:'Мікрофон недоступний. Дозволь його в браузері або введи назву марки.',flyNoSR:'Цей браузер не чує голос. Введи назву марки.',flyIn:'Назва марки…'});
-Object.assign(T.pl,{modesN:'10 gier + katalog',mFly:'Lecą znaczki',mFlyD:'Powiedz na głos markę najbliższego znaczka.',eFly:'POWIEDZ NA GŁOS',qFly:'Który znaczek jest najbliżej? Powiedz jego markę na głos!',flyMic:'Mów',flyOn:'Słucham…',flyDeny:'Mikrofon jest niedostępny. Zezwól na niego w przeglądarce lub wpisz nazwę marki.',flyNoSR:'Ta przeglądarka nie słyszy głosu. Wpisz nazwę marki.',flyIn:'Nazwa marki…'});
-Object.assign(T.en,{modesN:'10 games + catalog',mFly:'Badge rush',mFlyD:'Say the brand of the nearest badge out loud.',eFly:'SAY IT OUT LOUD',qFly:'Which badge is closest? Say its brand out loud!',flyMic:'Speak',flyOn:'Listening…',flyDeny:'The microphone is unavailable. Allow it in your browser or type the brand name.',flyNoSR:'This browser cannot hear speech. Type the brand name.',flyIn:'Brand name…'});
+ORDER.splice(ORDER.indexOf('catalog'),0,'fly');MKEY.fly=['mFly','mFlyD'];EKEY.fly='eFly';QLEN.fly=10;GAIN.fly=25;
+Object.assign(T.uk,{modesN:'10 ігор + каталог',mFly:'Значки летять',mFlyD:'Назви вголос марку найближчого значка.',eFly:'СКАЖИ ВГОЛОС',qFly:'Скажи, яка це марка?',flyLoad:'Завантажую…',flyMic:'Говори',flyOn:'Слухаю…',flyDeny:'Мікрофон недоступний. Дозволь його в браузері або введи назву марки.',flyNoSR:'Цей браузер не чує голос. Введи назву марки.',flyIn:'Назва марки…'});
+Object.assign(T.pl,{modesN:'10 gier + katalog',mFly:'Lecą znaczki',mFlyD:'Powiedz na głos markę najbliższego znaczka.',eFly:'POWIEDZ NA GŁOS',qFly:'Powiedz, jaka to marka?',flyLoad:'Ładuję…',flyMic:'Mów',flyOn:'Słucham…',flyDeny:'Mikrofon jest niedostępny. Zezwól na niego w przeglądarce lub wpisz nazwę marki.',flyNoSR:'Ta przeglądarka nie słyszy głosu. Wpisz nazwę marki.',flyIn:'Nazwa marki…'});
+Object.assign(T.en,{modesN:'10 games + catalog',mFly:'Badge rush',mFlyD:'Say the brand of the nearest badge out loud.',eFly:'SAY IT OUT LOUD',qFly:'What brand is this?',flyLoad:'Loading…',flyMic:'Speak',flyOn:'Listening…',flyDeny:'The microphone is unavailable. Allow it in your browser or type the brand name.',flyNoSR:'This browser cannot hear speech. Type the brand name.',flyIn:'Brand name…'});
 A.whoosh=()=>{const c=A.ctx;if(!c)return;const n=c.currentTime,len=c.sampleRate*.9|0,bf=c.createBuffer(1,len,c.sampleRate),d=bf.getChannelData(0);
 for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=bf;f.type='bandpass';f.Q.value=1.4;
 f.frequency.setValueAtTime(260,n);f.frequency.exponentialRampToValueAtTime(3800,n+.55);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.5,n+.3);
@@ -1755,39 +1759,62 @@ const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 .replace(/w/g,'v').replace(/y/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[b.length];};
 const th=n=>n<4?0:n<8?1:2,FM={};
-const ALIAS={'bmw':['бмв','бе эм ве'],'mercedes-benz':['мерс','benz','бенц'],'volkswagen':['vw','фольцваген','фольксвагена'],'kia':['кия','киа'],'citroen':['ситроен'],'jeep':['джип'],'ram':['рам'],'mini':['мини'],'renault':['рено','reno']};
+const ALIAS={'bmw':['бмв','бе эм ве','beemka','bemka'],'mercedes-benz':['мерс','benz','бенц'],'volkswagen':['vw','фольцваген','фольксвагена'],'kia':['кия','киа'],'citroen':['ситроен'],'jeep':['джип'],'ram':['рам'],'mini':['мини'],'peugeot':['pezot','pezo'],'skoda':['szkoda'],'porsche':['porsze','porshe'],'hyundai':['hiundai','hundai'],'renault':['рено','reno']};
 const forms=b=>FM[b.slug]||(FM[b.slug]=[...new Set([...Object.values(b.names),b.latin,...(SAY[b.slug]||[]),...(ALIAS[b.slug]||[])].map(fold).filter(Boolean))]);
 function match(b,alts){const F=forms(b);return alts.some(a=>{const w=fold(a).split(' '),j=w.join('');
 return F.some(f=>{const g=f.replace(/ /g,''),n=g.length;return n<4?w.includes(g):j.includes(g)||w.some(x=>x.length>2&&lev(x,g)<=th(n))||lev(j,g)<=th(n);});});}
+A.boing=()=>{const c=A.ctx;if(!c)return;const n=c.currentTime,o=c.createOscillator(),g=c.createGain();
+o.type='triangle';o.frequency.setValueAtTime(150,n);o.frequency.exponentialRampToValueAtTime(420,n+.09);o.frequency.exponentialRampToValueAtTime(190,n+.3);
+g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.16,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+.34);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.4);};
 /* Effects */
 const FX=(c,x,y,kf,o)=>{const e=document.createElement('i');e.className='fzx '+c;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);
 if(!e.animate){e.remove();return;}e.animate(kf,o).onfinish=()=>e.remove();};
 const shake=()=>{const s=$('#fzs');if(RM||!s||!s.animate)return;s.animate([{transform:'translate(0)'},{transform:'translate(-6px,3px)'},{transform:'translate(5px,-3px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0)'}],{duration:300});};
-/* Microphone */
-function ui(r){const m=$('#fzm');if(!m)return;const on=!!r.rec;m.classList.toggle('on',on);m.setAttribute('aria-pressed',String(on));$('#fzml').textContent=t(on?'flyOn':'flyMic');}
-function typed(r){r.typed=true;const m=$('#fzm'),i=$('#fzi');if(m)m.hidden=true;if(i)i.hidden=false;}
-function micGo(r){if(!SR||r.rec||r.deny||document.hidden)return;let rec;try{rec=new SR();}catch(e){return;}
-rec.lang=LANGCODE[S.lang];rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=4;r.skip=-1;
-rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(i<=r.skip)continue;const x=e.results[i];hear(r,Array.from(x,a=>a.transcript),x.isFinal,i);}};
-rec.onerror=e=>{if(/not-allowed|service-not-allowed|network|audio-capture/.test(e.error)){r.deny=true;r.want=false;toast(t('flyDeny'),'info');typed(r);}};
-rec.onend=()=>{if(r.rec===rec)r.rec=null;ui(r);};
-try{rec.start();r.rec=rec;r.t1=performance.now();}catch(e){r.rec=null;}ui(r);}
-function hear(r,alts,fin,i=-1){const f=r.q[0],now=performance.now();
-if(V.busy())r.deaf=now+700;
-if(r.lock||!f||now<r.deaf){r.skip=Math.max(r.skip,i);return;}
-$('#fzh').textContent=alts[0]?'🎤 '+alts[0]:'';
-if(match(f.b,alts)){r.skip=Math.max(r.skip,i);win(r,f);}
-else if(fin){r.skip=Math.max(r.skip,i);lose(r,f);}}
+/* Microphone: opened once per round, recognised on the device, so there are no start beeps. */
+const MODEL='https://huggingface.co/rhasspy/vosk-models/resolve/main/pl/vosk-model-small-pl-0.22.zip';
+let VM=null,flyNote='';
+function ui(r){const m=$('#fzm');if(!m)return;m.classList.toggle('on',!!r.mic);$('#fzml').textContent=r.mic?t('flyOn'):r.loading?t('flyLoad')+' '+flyNote:t('flyMic');}
+function tarGz(files){const parts=[],enc=new TextEncoder(),oct=(n,l)=>n.toString(8).padStart(l,'0');
+for(const[name,data]of Object.entries(files)){const dir=name.endsWith('/'),h=new Uint8Array(512),put=(s,o)=>h.set(enc.encode(s),o);
+put(name,0);put(dir?'0000755':'0000644',100);put('0000000',108);put('0000000',116);put(oct(data.length,11),124);put(oct(0,11),136);put('        ',148);put(dir?'5':'0',156);put('ustar',257);put('00',263);
+put(oct(h.reduce((a,b)=>a+b,0),6)+'\0 ',148);parts.push(h,data,new Uint8Array((512-data.length%512)%512));}
+parts.push(new Uint8Array(1024));return new Blob(parts).arrayBuffer().then(b=>new Blob([fflate.gzipSync(new Uint8Array(b),{level:1})]));}
+async function modelFile(progress){const key='https://autoznaczki.local/pl.tar.gz';let c;
+try{c=await caches.open('az-vosk');const hit=await c.match(key);if(hit)return hit.blob();}catch(e){}
+const res=await fetch(MODEL);if(!res.ok)throw new Error(res.status);
+const size=+res.headers.get('content-length')||53e6,rd=res.body.getReader(),chunks=[];let got=0;
+for(;;){const{done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;progress(Math.min(99,got/size*100|0)+'%');}
+const blob=await tarGz(fflate.unzipSync(new Uint8Array(await new Blob(chunks).arrayBuffer())));
+try{await c.put(key,new Response(blob));}catch(e){}return blob;}
+const loadModel=progress=>VM||(VM=(async()=>{const blob=await modelFile(progress);
+/* drop the unpacked copy left by an earlier visit, so storage does not grow */
+await new Promise(ok=>{try{const q=indexedDB.deleteDatabase('/vosk');q.onsuccess=q.onerror=q.onblocked=ok;}catch(e){ok();}});
+return Vosk.createModel(URL.createObjectURL(blob));})().catch(e=>{VM=null;throw e;}));
+async function micStart(r){if(r.mic||r.loading)return;r.loading=true;flyNote='';ui(r);let stream;
+const off=()=>stream&&stream.getTracks().forEach(x=>x.stop());
+try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+const model=await loadModel(n=>{flyNote=n;if(S.round===r)ui(r);});
+if(S.round!==r){off();return;}
+A.unlock();const c=A.ctx,rec=new model.KaldiRecognizer(c.sampleRate);
+rec.on('partialresult',m=>hear(r,m.result.partial,false));rec.on('result',m=>hear(r,m.result.text,true));
+const src=c.createMediaStreamSource(stream),node=c.createScriptProcessor(4096,1,1);
+node.onaudioprocess=e=>{try{rec.acceptWaveform(e.inputBuffer);}catch(x){}};src.connect(node);node.connect(c.destination);
+r.mic={stop(){node.onaudioprocess=null;src.disconnect();node.disconnect();off();rec.remove();}};
+r.next=performance.now()+5000;V.say(t('qFly'));
+}catch(e){off();if(S.round===r)toast(t('flyDeny').split('.').slice(0,1)+'.','info');}
+r.loading=false;if(S.round===r)ui(r);}
+function hear(r,text,fin){const words=(text||'').split(' ').filter(w=>w&&w!=='[unk]'),fresh=words.slice(r.used).join(' ');
+if(fin)r.used=0;const f=r.q[0];
+if(S.round!==r||r.lock||!f||!fresh||document.hidden||performance.now()<r.deaf)return;
+$('#fzh').textContent='🎤 '+fresh;
+if(match(f.b,[fresh])){if(!fin)r.used=words.length;win(r,f);}}
 /* Badges */
-function spawn(r,k){if(r.sp>=r.total)return;const b=r.list[r.sp++],e=document.createElement('div');e.className='fzb';e.innerHTML=asset(b,true);r.w.appendChild(e);
-r.q.push({b,el:e,z:-3300-(k||0)*200,x:0,y:0,o:0,ov:0,rz:0,rv:0,hit:0,s:Math.random()*6});}
-function lose(r,f){r.lock=true;const b=f.b,n=r.wr[b.slug]=(r.wr[b.slug]||0)+1;r.streak=0;streakUI();f.hit=1;f.ov=1000;
-if(n>=2){reveal(b);V.say(sayName(b));}else V.say(pick(L().miss));
-r.timers.push(setTimeout(()=>{r.lock=false;},1100));}
-function impact(r,b){b.ov=-1500;b.rv=(Math.random()<.5?-1:1)*380;A.bad();const c=b.el.getBoundingClientRect();
+function spawn(r,k){if(r.sp>=r.total)return;const b=r.list[r.sp++],e=document.createElement('div');e.className='fzb';e.dataset.action='fzpass';e.innerHTML=asset(b,true);r.w.appendChild(e);
+r.q.push({b,el:e,p:(k||0)+4,o:0,ov:0,rz:0,rv:0,hit:0,s:Math.random()*6});}
+function impact(r,b){b.ov=-900;b.rv=(Math.random()<.5?-1:1)*260;A.boing();const c=b.el.getBoundingClientRect();
 FX('rg',c.left+c.width/2,c.top+c.height/2,[{transform:'scale(.5)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:520,easing:'ease-out'});shake();
 r.q.slice(1).forEach((x,j)=>setTimeout(()=>{x.ov-=1100*Math.pow(.62,j);},70*(j+1)));}
-function win(r,f){r.lock=true;const b=f.b,w=r.wr[b.slug]||0,rc=f.el.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;
+function win(r,f){r.lock=true;const b=f.b,w=0,rc=f.el.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;
 r.q.shift();r.streak++;r.best=Math.max(r.best,r.streak);S.best=Math.max(S.best,r.streak);markKnown(r,b,w);r.doneN++;
 streakUI();road();spawn(r);$('#fzh').textContent='';$('#pSub').textContent=t('qFly');A.whoosh();
 const o=document.createElement('div'),c=f.el.cloneNode(true),dx=innerWidth/2-cx,dy=innerHeight/2-cy,D=RM?350:1000;o.className='fzo';c.classList.remove('f');
@@ -1802,34 +1829,32 @@ r.timers.push(setTimeout(()=>{reward(r,b,rc,Math.max(1,3-w));milestone(r);},D*.3
 r.timers.push(setTimeout(()=>{if(r.doneN>=r.total)finish();else r.lock=false;},r.doneN>=r.total?2200:D+80));}
 function loop(r,ts){if(S.round!==r||S.screen!=='game')return;r.raf=requestAnimationFrame(a=>loop(r,a));
 const dt=Math.min(.05,(ts-(r.pt||ts))/1000),tm=ts/1000,now=performance.now();r.pt=ts;
-if(V.busy())r.deaf=now+700;
-if(r.want&&!r.rec&&!r.deny&&now-r.t1>700)micGo(r);
-r.q.forEach((b,i)=>{const tz=-i*520,tx=i?Math.sin(i*1.9+.6)*(90+i*50):0,ty=i?Math.cos(i*1.3)*20-i*14:0,k=1-Math.exp(-dt*(RM?9:2.6));
-b.z+=(tz-b.z)*k;b.x+=(tx-b.x)*k;b.y+=(ty-b.y)*k;
+if(V.busy())r.deaf=now+500;
+if(r.mic&&!r.lock&&r.q[0]&&now>r.next){r.next=now+3500;r.q[0].ov=1000;r.q[0].hit=1;}
+if(!r.q[0])return;
+const H=r.w.clientHeight,s=r.q[0].el.offsetWidth,rise=H*.65-46;
+r.q.forEach((b,i)=>{b.p+=(i-b.p)*(1-Math.exp(-dt*(RM?12:4)));
 b.ov+=(-40*b.o-7*b.ov)*dt;b.o+=b.ov*dt;b.rz=(b.rz+b.rv*dt)*Math.exp(-dt*3);b.rv*=Math.exp(-dt*4);
 if(b.hit&&b.o>60){b.hit=0;impact(r,b);}
-const z=b.z+b.o,ry=RM?0:Math.sin(tm*1.1+b.s)*14,yy=b.y+(RM?0:Math.sin(tm*1.5+b.s)*7);
-b.el.style.transform=`translate3d(${b.x.toFixed(1)}px,${yy.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${b.rz.toFixed(1)}deg)`;
-b.el.style.opacity=Math.max(0,Math.min(1,1+z/4200)).toFixed(2);b.el.classList.toggle('f',i===0);});}
+const d=b.p,sc=Math.pow(.83,d)*Math.max(.6,1+b.o/(i?900:420)),x=Math.sin(d*.7)*s*.32,
+y=H*.15-rise*(1-Math.pow(.8,d))+(RM?0:Math.sin(tm*1.6+b.s)*4);
+b.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${b.rz.toFixed(1)}deg)`;
+b.el.style.zIndex=100-i;b.el.style.filter=`brightness(${Math.max(.5,1-d*.055).toFixed(2)})`;
+b.el.classList.toggle('f',i===0);});}
 function flyInit(r){const p=shuf(pool(r.lv)).slice(0,QLEN.fly);
-Object.assign(r,{total:p.length,max:p.length*3,list:p,sp:0,q:[],wr:{},skip:-1,deaf:0,t1:0,want:true});
+Object.assign(r,{total:p.length,max:p.length*3,list:p,sp:0,q:[],wr:{},used:0,deaf:0,next:0});
 $('#pEye').textContent=t('eFly');$('#pMain').innerHTML='';$('#pSub').textContent=t('qFly');
 const o=$('#opts');o.className='opts plain';
-o.innerHTML=`<div class="fz"><div class="fzs" id="fzs"><div class="fzw" id="fzw"><i class="fzf"></i></div><span class="fzh" id="fzh"></span>
-<button class="fzm" id="fzm" data-action="fzmic" aria-pressed="false">${GAMES.fly.ic}<span id="fzml"></span></button>
-<input class="fzin" id="fzi" hidden autocomplete="off" autocapitalize="off" enterkeyhint="go" placeholder="${t('flyIn')}"></div></div>`;
-r.w=$('#fzw');const inp=$('#fzi');
-inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&inp.value.trim()){hear(r,[inp.value],true);inp.value='';}});
-for(let k=0;k<5;k++)spawn(r,k);
-r.stop=()=>{cancelAnimationFrame(r.raf);r.want=false;if(r.rec){try{r.rec.abort();}catch(e){}r.rec=null;}document.querySelectorAll('.fzo,.fzx').forEach(e=>e.remove());};
+o.innerHTML=`<div class="fz"><div class="fzs" id="fzs"><div class="fzw" id="fzw"><i class="fzf"></i></div><div class="fzt" id="fzt"></div><span class="fzh" id="fzh"></span>
+<button class="fzm" id="fzm" data-action="fzmic">${GAMES.fly.ic}<span id="fzml"></span></button></div></div>`;
+r.w=$('#fzt');for(let k=0;k<p.length;k++)spawn(r,k);
+r.stop=()=>{cancelAnimationFrame(r.raf);if(r.mic){r.mic.stop();r.mic=null;}document.querySelectorAll('.fzo,.fzx').forEach(e=>e.remove());};
 road();streakUI();ui(r);
-if(SR)micGo(r);else{typed(r);toast(t('flyNoSR'),'info');}
-r.timers.push(setTimeout(()=>V.say(t('qFly')),500));
+micStart(r);
 r.raf=requestAnimationFrame(ts=>loop(r,ts));}
-function flyTxt(r){$('#pEye').textContent=t('eFly');$('#pSub').textContent=t('qFly');const i=$('#fzi');if(i)i.placeholder=t('flyIn');
-if(r.rec){try{r.rec.abort();}catch(e){}}ui(r);road();}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-action="fzmic"]'),r=S.round;if(!el||!r||r.mode!=='fly')return;
-if(r.rec){r.want=false;try{r.rec.stop();}catch(x){}}else{r.want=true;r.deny=false;micGo(r);}});
+function flyTxt(r){ui(r);road();}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-action="fzmic"],[data-action="fzpass"]'),r=S.round;if(!el||!r||r.mode!=='fly')return;
+if(el.dataset.action==='fzmic')micStart(r);else if(!r.lock&&r.q[0]&&r.q[0].el===el)win(r,r.q[0]);});
 /* ================================ Boot ================================ */
 load();texts();total();
 $('#homeRoad').querySelector('.car').innerHTML=carSVG('#FF4D4F');
