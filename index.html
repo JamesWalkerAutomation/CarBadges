@@ -523,6 +523,8 @@ background:rgba(255,255,255,.96);padding:0 18px;font:600 16px var(--body);color:
 .fzt{position:absolute;inset:0;z-index:1}.fzh.err{white-space:normal;width:88%;border-radius:16px;text-align:center;background:rgba(160,30,40,.92)}
 @media (prefers-reduced-motion:no-preference){.fzf{animation-duration:.6s!important}}
 .fzs{--s:clamp(128px,33vw,190px);height:clamp(420px,68vh,620px)}
+.fzt .fzb,.fzo .fzb{border-radius:22px}
+.fzs{--s:clamp(150px,42vw,220px)}
 </style>
 </head>
 <body data-screen="boot">
@@ -1827,12 +1829,14 @@ if(!n)$('#fzh').textContent='🎤 '+fresh;
 if(match(f.b,[fresh])||loose(f.b,fresh)){r.used=[...r.last];win(r,f);}}
 /* Badges */
 function spawn(r,k){if(r.sp>=r.total)return;const b=r.list[r.sp++],e=document.createElement('div');e.className='fzb';e.innerHTML=asset(b,true);r.w.appendChild(e);
-r.q.push({b,el:e,p:(k||0)+4,o:0,ov:0,rz:0,rv:0,hit:0,s:Math.random()*6});}
-function impact(r,b){b.ov=-1900;b.rv=(Math.random()<.5?-1:1)*260;A.boing();const c=b.el.getBoundingClientRect();
-FX('rg',c.left+c.width/2,c.top+c.height/2,[{transform:'scale(.5)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:520,easing:'ease-out'});shake();
-r.q.slice(1).forEach((x,j)=>setTimeout(()=>{x.ov-=1100*Math.pow(.62,j);},70*(j+1)));}
+r.q.push({b,el:e,p:k===undefined?6:k+START+1,v:0,o:0,ov:0,rz:0,rv:0,hit:0,s:Math.random()*6});}
+/* front badge: FLY seconds to travel START slots along the line, then it hits and knocks the whole row back */
+const START=1.7,FLY=8,SHOWN=4;
+function impact(r,b){r.D=START;b.v=11;b.ov=7;b.rv=(Math.random()<.5?-1:1)*120;A.boing();const c=b.el.getBoundingClientRect();
+FX('rg',c.left+c.width/2,c.top+c.height/2,[{transform:'scale(.5)',opacity:1},{transform:'scale(3.4)',opacity:0}],{duration:600,easing:'ease-out'});shake();
+r.q.slice(1).forEach((x,j)=>r.timers.push(setTimeout(()=>{x.v+=9*Math.pow(.75,j);x.ov-=2.5;},80*(j+1))));}
 function win(r,f){r.lock=true;const b=f.b,w=0,rc=f.el.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;
-r.q.shift();r.streak++;r.best=Math.max(r.best,r.streak);S.best=Math.max(S.best,r.streak);markKnown(r,b,w);r.doneN++;
+r.q.shift();r.D=Math.min(START,r.D+1);r.streak++;r.best=Math.max(r.best,r.streak);S.best=Math.max(S.best,r.streak);markKnown(r,b,w);r.doneN++;
 streakUI();road();spawn(r);$('#fzh').textContent='';$('#pSub').textContent=t('qFly');A.whoosh();
 const o=document.createElement('div'),c=f.el.cloneNode(true),dx=innerWidth/2-cx,dy=innerHeight/2-cy,D=RM?350:620;o.className='fzo';c.classList.remove('f');
 c.style.cssText=`left:${rc.left}px;top:${rc.top}px;width:${rc.width}px;height:${rc.height}px;opacity:1`;o.appendChild(c);document.body.appendChild(o);f.el.remove();
@@ -1845,26 +1849,25 @@ if(c.animate)c.animate([{transform:'translate3d(0,0,0) rotate(0)',opacity:1},{tr
 r.timers.push(setTimeout(()=>{reward(r,b,rc,Math.max(1,3-w));milestone(r);},D*.3));
 r.timers.push(setTimeout(()=>{if(r.doneN>=r.total)finish();else r.lock=false;},r.doneN>=r.total?2200:D+80));}
 function loop(r,ts){if(S.round!==r||S.screen!=='game')return;r.raf=requestAnimationFrame(a=>loop(r,a));
-const dt=Math.min(.05,(ts-(r.pt||ts))/1000),tm=ts/1000,now=performance.now();r.pt=ts;
+const dt=Math.min(.05,(ts-(r.pt||ts))/1000),now=performance.now();r.pt=ts;
 if(V.busy())r.deaf=now+500;
-if(r.mic&&!r.lock&&r.q[0]&&now>r.next){r.next=now+2600;r.q[0].ov=2100;r.q[0].hit=1;}
 if(!r.q[0])return;
-const H=r.w.clientHeight,s=r.q[0].el.offsetWidth,rise=H*.65-46;
-r.q.forEach((b,i)=>{b.p+=(i-b.p)*(1-Math.exp(-dt*(RM?14:9)));
-b.ov+=(-90*b.o-8*b.ov)*dt;b.o+=b.ov*dt;b.rz=(b.rz+b.rv*dt)*Math.exp(-dt*3);b.rv*=Math.exp(-dt*4);
-if(b.hit&&b.o>90){b.hit=0;impact(r,b);}
-const d=b.p,sc=Math.pow(.83,d)*Math.max(.55,1+b.o/(i?700:300)),x=Math.sin(d*.9)*s*.55,
-y=H*.16-rise*(1-Math.pow(.72,d))+(i?0:b.o*.35)+(RM?0:Math.sin(tm*1.6+b.s)*4);
-b.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${b.rz.toFixed(1)}deg)`;
-b.el.style.zIndex=100-i;b.el.style.filter=`brightness(${Math.max(.5,1-d*.055).toFixed(2)})`;
+if(r.mic&&!r.lock&&!V.busy()){r.D-=dt*START/FLY;if(r.D<=0)impact(r,r.q[0]);}
+const W=r.w.clientWidth,H=r.w.clientHeight,s=r.q[0].el.offsetWidth,fx=W*.08,fy=H*.13,tx=s*.24-W/2,ty=s*.24-H/2;
+r.q.forEach((b,i)=>{b.v+=(70*(r.D+i-b.p)-9*b.v)*dt;b.p=Math.max(-.15,b.p+b.v*dt);
+b.ov+=(-200*b.o-13*b.ov)*dt;b.o+=b.ov*dt;b.rv*=Math.exp(-dt*4);b.rz=(b.rz+b.rv*dt)*Math.exp(-dt*4);
+const d=b.p,f=(1-Math.pow(.72,d))/(1-Math.pow(.72,5)),sc=Math.pow(.76,d)*Math.max(.7,1+b.o);
+b.el.style.transform=`translate(${(fx+(tx-fx)*f).toFixed(1)}px,${(fy+(ty-fy)*f).toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${b.rz.toFixed(1)}deg)`;
+b.el.style.opacity=Math.max(0,Math.min(1,6-d)).toFixed(2);
+b.el.style.zIndex=100-i;b.el.style.filter=`brightness(${Math.max(.6,1-d*.07).toFixed(2)})`;
 b.el.classList.toggle('f',i===0);});}
 function flyInit(r){const p=shuf(pool(r.lv)).slice(0,QLEN.fly);
-Object.assign(r,{total:p.length,max:p.length*3,list:p,sp:0,q:[],wr:{},used:[0,0],last:[0,0],deaf:0,next:0});
+Object.assign(r,{total:p.length,max:p.length*3,list:p,sp:0,q:[],wr:{},D:START,used:[0,0],last:[0,0],deaf:0,next:0});
 $('#pEye').textContent=t('eFly');$('#pMain').innerHTML='';$('#pSub').textContent=t('qFly');
 const o=$('#opts');o.className='opts plain';
 o.innerHTML=`<div class="fz"><div class="fzs" id="fzs"><div class="fzw" id="fzw"><i class="fzf"></i></div><div class="fzt" id="fzt"></div><span class="fzh" id="fzh"></span>
 <button class="fzm" id="fzm" data-action="fzmic">${GAMES.fly.ic}<span id="fzml"></span></button></div></div>`;
-r.w=$('#fzt');for(let k=0;k<p.length;k++)spawn(r,k);
+r.w=$('#fzt');for(let k=0;k<SHOWN;k++)spawn(r,k);
 r.stop=()=>{cancelAnimationFrame(r.raf);if(r.mic){r.mic.stop();r.mic=null;}document.querySelectorAll('.fzo,.fzx').forEach(e=>e.remove());};
 road();streakUI();ui(r);
 micStart(r);
