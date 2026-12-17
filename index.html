@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#EDF2FA">
-<meta name="description" content="AutoZnaczki — nine car-badge games and a catalog of 74 brands for preschoolers.">
+<meta name="description" content="AutoZnaczki — ten car-badge games and a catalog of 74 brands for preschoolers.">
 <title>AutoZnaczki</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%232456E6'/%3E%3Ccircle cx='50' cy='50' r='27' fill='none' stroke='%23fff' stroke-width='8'/%3E%3Cpath d='M50 50V25M50 50L28 66M50 50L72 66' stroke='%23fff' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23FFB020'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -483,6 +483,40 @@ main{padding:calc(var(--topbar) + 16px) 14px 44px}
 .lk>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
 .lk line{stroke:var(--ok);stroke-width:6;stroke-linecap:round}
 .lk #lkt{stroke:var(--g);stroke-dasharray:2 12}
+
+/* ===== Game 10: flying badges (voice) ===== */
+.fz{max-width:760px;margin:0 auto}
+.fzs{--s:clamp(140px,36vw,200px);position:relative;isolation:isolate;height:clamp(290px,47vh,470px);border-radius:28px;overflow:hidden;perspective:620px;perspective-origin:50% 42%;
+background:radial-gradient(120% 90% at 50% 38%,#2C4A86 0,#182034 58%,#0C1120 100%);box-shadow:0 0 0 6px #fff,0 0 0 7px var(--line),var(--sh-l)}
+.fzs::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(12,17,32,.95),rgba(12,17,32,0) 42%),radial-gradient(90% 70% at 50% 50%,transparent 55%,rgba(5,8,18,.55))}
+.fzs::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.13),rgba(255,255,255,0) 30%)}
+.fzw{position:absolute;inset:0;transform-style:preserve-3d}
+.fzf{position:absolute;left:50%;top:50%;width:1400px;height:2400px;margin:-1200px 0 0 -700px;
+background:repeating-linear-gradient(90deg,rgba(163,230,53,.5) 0 2px,transparent 2px 100px),repeating-linear-gradient(0deg,rgba(163,230,53,.5) 0 2px,transparent 2px 100px);
+transform:translate3d(0,160px,-900px) rotateX(90deg);animation:fzg .5s linear infinite}
+@keyframes fzg{to{transform:translate3d(0,160px,-900px) rotateX(90deg) translateY(100px)}}
+.fzb{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;will-change:transform,opacity;
+background:radial-gradient(circle at 34% 26%,#fff,#EAF1FF 62%,#BFD0F2);box-shadow:inset 0 0 0 5px rgba(255,255,255,.9),0 16px 34px -10px rgba(0,0,0,.65)}
+.fzb .asset{padding:17%}
+.fzb.f{animation:fzp 1.6s ease-in-out infinite;box-shadow:inset 0 0 0 5px #fff,0 0 0 4px #A3E635,0 0 44px 6px rgba(163,230,53,.6),0 16px 34px -10px rgba(0,0,0,.65)}
+@keyframes fzp{50%{box-shadow:inset 0 0 0 5px #fff,0 0 0 4px #D9F99D,0 0 70px 14px rgba(163,230,53,.85),0 16px 34px -10px rgba(0,0,0,.65)}}
+.fzh{position:absolute;z-index:3;top:12px;left:50%;transform:translateX(-50%);max-width:88%;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.16);
+color:#fff;font:600 14px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(6px)}
+.fzh:empty{display:none}
+.fzm{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);height:50px;padding:0 22px 0 16px;border-radius:99px;display:flex;align-items:center;gap:9px;
+background:linear-gradient(140deg,#D9F99D,#A3E635);color:#101828;font-family:var(--disp);font-weight:700;font-size:15px;box-shadow:0 10px 24px -8px rgba(163,230,53,.8)}
+.fzm svg{width:22px;height:22px}
+.fzm.on{animation:fzm 1.2s ease-out infinite}
+@keyframes fzm{0%{box-shadow:0 0 0 0 rgba(163,230,53,.7)}100%{box-shadow:0 0 0 22px rgba(163,230,53,0)}}
+.fzin{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);width:min(86%,340px);height:48px;border-radius:99px;border:2px solid #A3E635;
+background:rgba(255,255,255,.96);padding:0 18px;font:600 16px var(--body);color:var(--ink);text-align:center;outline:none}
+.fzo{position:fixed;inset:0;z-index:92;pointer-events:none;perspective:720px}
+.fzo .fzb{margin:0}
+.fzx{position:fixed;z-index:93;pointer-events:none;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%}
+.fzx.rg{border:4px solid #fff;box-shadow:0 0 28px 6px rgba(163,230,53,.85),inset 0 0 22px rgba(255,255,255,.7)}
+.fzx.sb{background:repeating-conic-gradient(rgba(255,255,255,.95) 0 3deg,transparent 3deg 14deg);-webkit-mask:radial-gradient(circle,transparent 26%,#000 28%,transparent 68%);mask:radial-gradient(circle,transparent 26%,#000 28%,transparent 68%)}
+.fzx.fl{width:100vw;height:100vh;margin:0;border-radius:0;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.85) 35%,rgba(217,249,157,0) 75%)}
+@media (prefers-reduced-motion:reduce){.fzf,.fzm.on,.fzb.f{animation:none}}
 </style>
 </head>
 <body data-screen="boot">
@@ -604,7 +638,7 @@ const enW=n=>n===1?'star':'stars';
 /* ============================ UI strings ============================ */
 const T={
 pl:{title:'AutoZnaczki',eye:'Gra dla przedszkolaków',
-lead:'Siedem gier ze znaczkami samochodów i katalog 74 marek. Wszystko mówi na głos — czytanie nie jest potrzebne.',
+lead:'Dziesięć gier ze znaczkami samochodów i katalog 74 marek. Wszystko mówi na głos — czytanie nie jest potrzebne.',
 bootT:'Tankujemy autka…',bootS:'Pobieramy prawdziwe znaczki marek',knownL:'/ {b} marek',starsL:'gwiazdek',
 lvl:'Poziom',lv1:'Maluch',lv2:'Kierowca',lv3:'Mistrz',
 lv1d:'4 opcje · najsłynniejsze marki · najprostsze wzory',lv2d:'4 opcje · wszystkie 74 marek · trudniejsze wzory',lv3d:'4 opcje · więcej elementów · dla starszaków',
@@ -1197,7 +1231,7 @@ if(lv==='easy'){const e=p.filter(b=>EASY.includes(b.slug));if(e.length>=6)p=e;}
 return p;};
 /* ============================== Screens ============================== */
 const SC={boot:$('#boot'),home:$('#home'),game:$('#game'),result:$('#result'),catalog:$('#catalog')};
-function clearRound(){const r=S.round;if(!r)return;r.timers.forEach(clearTimeout);r.timers=[];}
+function clearRound(){const r=S.round;if(!r)return;if(r.stop)r.stop();r.timers.forEach(clearTimeout);r.timers=[];}
 function show(n){clearRound();V.stop();
 Object.entries(SC).forEach(([k,e])=>e.hidden=k!==n);
 S.screen=n;document.body.dataset.screen=n;
@@ -1223,7 +1257,7 @@ $('#sumKnown').textContent=n;$('#sumStars').textContent=S.stars;
 $('#homeRoad').style.setProperty('--p',(n/BRANDS.length).toFixed(3));
 const meta={wash:t('metaCars',{n:QLEN.wash}),find:t('metaOpt',{n:l.n}),train:t('metaCars',{n:QLEN.train}),
 memory:t('metaPairs',{n:memoEstimate()}),sort:t('metaCars',{n:8}),puzzle:t('metaPieces',{n:l.pz*l.pz}),
-guess:t('metaOpt',{n:l.n}),photo:t('metaCars',{n:8}),link:t('metaPairs',{n:9}),catalog:t('metaCat',{a:n,b:BRANDS.length})};
+guess:t('metaOpt',{n:l.n}),photo:t('metaCars',{n:8}),link:t('metaPairs',{n:9}),fly:t('metaCars',{n:QLEN.fly}),catalog:t('metaCat',{a:n,b:BRANDS.length})};
 $('#modeTable').innerHTML=ORDER.map(id=>{const g=GAMES[id];
 return `<button class="cell" data-action="${id==='catalog'?'catalog':'play'}" data-mode="${id}"
 style="--grad:${g.grad};--ct:${g.t};--glow:${g.glow};--icbg:${g.t==='#fff'?'rgba(255,255,255,.22)':'rgba(16,24,40,.12)'}">
@@ -1256,7 +1290,7 @@ const r={mode,lv:S.lvl,stars:0,streak:0,best:0,fresh:[],timers:[],lock:false,adv
 S.round=r;show('game');theme(mode);
 if((mode==='photo'||mode==='link')&&!r.ready){$('#roundN').textContent='0';$('#next').hidden=true;$('#hud').hidden=true;picStart(r);return;}
 $('#roundN').textContent='0';$('#next').hidden=true;$('#hud').hidden=true;
-if(mode==='memory')memo(r);else if(mode==='puzzle')pzInit(r);else if(mode==='sort')sortInit(r);else quizInit(r);}
+if(mode==='fly')flyInit(r);else if(mode==='memory')memo(r);else if(mode==='puzzle')pzInit(r);else if(mode==='sort')sortInit(r);else quizInit(r);}
 function finish(){const r=S.round;if(!r)return;save();S.last=r;show('result');result(r);
 A.fanfare();CF.storm();const s=r.stars;
 setTimeout(()=>{if(S.screen==='result')V.say(L().res(s));},700);S.round=null;}
@@ -1634,6 +1668,7 @@ const b=r.items[r.i];if(b)$('#pMain').innerHTML=`<span class="hero-logo" id="sor
 $('#pSub').textContent=t('sortHint');
 document.querySelectorAll('#opts .bin').forEach(el=>{el.querySelector('.bn').textContent=cname(el.dataset.c);});road();}
 else if(r.mode==='link'){$('#pEye').textContent=t('eLink');$('#pSub').textContent=t('qLink');road();}
+else if(r.mode==='fly')flyTxt(r);
 else if(r.qs&&!r.lock)question(r);
 else{$('#pEye').textContent=t(EKEY[r.mode]);road();}
 }}
@@ -1677,6 +1712,7 @@ case'listen':{const r=S.round;if(!r)break;A.click();
 if(r.qs){const q=r.qs[r.i];
 V.say(r.mode==='find'?ph('where',sayName(q.tg)):r.mode==='wash'?ph('washQ'):r.mode==='train'?ph('trainQ'):r.mode==='photo'?t('qPhoto'):ph('qGuess'));}
 else if(r.mode==='link')V.say(t('qLink'));
+else if(r.mode==='fly')V.say(t('qFly'));
 else if(r.mode==='memory')V.say(r.lock?t('memoPeek'):t('memoIntro'));
 else if(r.mode==='sort')V.say(sayName(r.items[r.i])+'. '+ph('sortQ'));
 else if(r.mode==='puzzle'&&r.pz)V.say(ph('puzzleSay',sayName(r.pz.b)));
@@ -1700,6 +1736,100 @@ const b=[...$('#opts').querySelectorAll('[data-action="answer"],[data-action="fl
 if(b&&!b.disabled)b.click();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)V.stop();
 else if(A.ctx&&A.ctx.state==='suspended')A.ctx.resume();});
+
+/* ===================== Game 10: flying badges, answer by voice ===================== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+Object.assign(GAMES,{fly:{grad:'linear-gradient(150deg,#D9F99D,#A3E635 55%,#65A30D)',c:'#4D7C0F',gs:'rgba(132,204,22,.18)',t:'#101828',glow:'rgba(132,204,22,.95)',
+ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>'}});
+ORDER.splice(ORDER.indexOf('catalog'),0,'fly');MKEY.fly=['mFly','mFlyD'];EKEY.fly='eFly';QLEN.fly=6;GAIN.fly=25;
+Object.assign(T.uk,{modesN:'10 ігор + каталог',mFly:'Значки летять',mFlyD:'Назви вголос марку найближчого значка.',eFly:'СКАЖИ ВГОЛОС',qFly:'Який значок найближче? Скажи його марку вголос!',flyMic:'Говори',flyOn:'Слухаю…',flyDeny:'Мікрофон недоступний. Дозволь його в браузері або введи назву марки.',flyNoSR:'Цей браузер не чує голос. Введи назву марки.',flyIn:'Назва марки…'});
+Object.assign(T.pl,{modesN:'10 gier + katalog',mFly:'Lecą znaczki',mFlyD:'Powiedz na głos markę najbliższego znaczka.',eFly:'POWIEDZ NA GŁOS',qFly:'Który znaczek jest najbliżej? Powiedz jego markę na głos!',flyMic:'Mów',flyOn:'Słucham…',flyDeny:'Mikrofon jest niedostępny. Zezwól na niego w przeglądarce lub wpisz nazwę marki.',flyNoSR:'Ta przeglądarka nie słyszy głosu. Wpisz nazwę marki.',flyIn:'Nazwa marki…'});
+Object.assign(T.en,{modesN:'10 games + catalog',mFly:'Badge rush',mFlyD:'Say the brand of the nearest badge out loud.',eFly:'SAY IT OUT LOUD',qFly:'Which badge is closest? Say its brand out loud!',flyMic:'Speak',flyOn:'Listening…',flyDeny:'The microphone is unavailable. Allow it in your browser or type the brand name.',flyNoSR:'This browser cannot hear speech. Type the brand name.',flyIn:'Brand name…'});
+A.whoosh=()=>{const c=A.ctx;if(!c)return;const n=c.currentTime,len=c.sampleRate*.9|0,bf=c.createBuffer(1,len,c.sampleRate),d=bf.getChannelData(0);
+for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=bf;f.type='bandpass';f.Q.value=1.4;
+f.frequency.setValueAtTime(260,n);f.frequency.exponentialRampToValueAtTime(3800,n+.55);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.5,n+.3);
+g.gain.exponentialRampToValueAtTime(.0001,n+.8);s.connect(f);f.connect(g);g.connect(c.destination);s.start(n);};
+/* Matching what the child said: fold Cyrillic and Latin into one alphabet, then allow a small typo budget. */
+const TR={а:'a',б:'b',в:'v',г:'g',ґ:'g',д:'d',е:'e',є:'ie',ж:'zh',з:'z',и:'i',і:'i',ї:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ы:'i',э:'e',ю:'iu',я:'ia'};
+const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/[ʼ’'`\-]/g,'').replace(/[а-яіїєґё]/g,c=>TR[c]||'')
+.replace(/w/g,'v').replace(/y/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[b.length];};
+const th=n=>n<4?0:n<8?1:2,FM={};
+const ALIAS={'bmw':['бмв','бе эм ве'],'mercedes-benz':['мерс','benz','бенц'],'volkswagen':['vw','фольцваген','фольксвагена'],'kia':['кия','киа'],'citroen':['ситроен'],'jeep':['джип'],'ram':['рам'],'mini':['мини'],'renault':['рено','reno']};
+const forms=b=>FM[b.slug]||(FM[b.slug]=[...new Set([...Object.values(b.names),b.latin,...(SAY[b.slug]||[]),...(ALIAS[b.slug]||[])].map(fold).filter(Boolean))]);
+function match(b,alts){const F=forms(b);return alts.some(a=>{const w=fold(a).split(' '),j=w.join('');
+return F.some(f=>{const g=f.replace(/ /g,''),n=g.length;return n<4?w.includes(g):j.includes(g)||w.some(x=>x.length>2&&lev(x,g)<=th(n))||lev(j,g)<=th(n);});});}
+/* Effects */
+const FX=(c,x,y,kf,o)=>{const e=document.createElement('i');e.className='fzx '+c;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);
+if(!e.animate){e.remove();return;}e.animate(kf,o).onfinish=()=>e.remove();};
+const shake=()=>{const s=$('#fzs');if(RM||!s||!s.animate)return;s.animate([{transform:'translate(0)'},{transform:'translate(-6px,3px)'},{transform:'translate(5px,-3px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0)'}],{duration:300});};
+/* Microphone */
+function ui(r){const m=$('#fzm');if(!m)return;const on=!!r.rec;m.classList.toggle('on',on);m.setAttribute('aria-pressed',String(on));$('#fzml').textContent=t(on?'flyOn':'flyMic');}
+function typed(r){r.typed=true;const m=$('#fzm'),i=$('#fzi');if(m)m.hidden=true;if(i)i.hidden=false;}
+function micGo(r){if(!SR||r.rec||r.deny||document.hidden)return;let rec;try{rec=new SR();}catch(e){return;}
+rec.lang=LANGCODE[S.lang];rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=4;r.skip=-1;
+rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(i<=r.skip)continue;const x=e.results[i];hear(r,Array.from(x,a=>a.transcript),x.isFinal,i);}};
+rec.onerror=e=>{if(/not-allowed|service-not-allowed|network|audio-capture/.test(e.error)){r.deny=true;r.want=false;toast(t('flyDeny'),'info');typed(r);}};
+rec.onend=()=>{if(r.rec===rec)r.rec=null;ui(r);};
+try{rec.start();r.rec=rec;r.t1=performance.now();}catch(e){r.rec=null;}ui(r);}
+function hear(r,alts,fin,i=-1){const f=r.q[0],now=performance.now();
+if(V.busy())r.deaf=now+700;
+if(r.lock||!f||now<r.deaf){r.skip=Math.max(r.skip,i);return;}
+$('#fzh').textContent=alts[0]?'🎤 '+alts[0]:'';
+if(match(f.b,alts)){r.skip=Math.max(r.skip,i);win(r,f);}
+else if(fin){r.skip=Math.max(r.skip,i);lose(r,f);}}
+/* Badges */
+function spawn(r,k){if(r.sp>=r.total)return;const b=r.list[r.sp++],e=document.createElement('div');e.className='fzb';e.innerHTML=asset(b,true);r.w.appendChild(e);
+r.q.push({b,el:e,z:-3300-(k||0)*200,x:0,y:0,o:0,ov:0,rz:0,rv:0,hit:0,s:Math.random()*6});}
+function lose(r,f){r.lock=true;const b=f.b,n=r.wr[b.slug]=(r.wr[b.slug]||0)+1;r.streak=0;streakUI();f.hit=1;f.ov=1000;
+if(n>=2){reveal(b);V.say(sayName(b));}else V.say(pick(L().miss));
+r.timers.push(setTimeout(()=>{r.lock=false;},1100));}
+function impact(r,b){b.ov=-1500;b.rv=(Math.random()<.5?-1:1)*380;A.bad();const c=b.el.getBoundingClientRect();
+FX('rg',c.left+c.width/2,c.top+c.height/2,[{transform:'scale(.5)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:520,easing:'ease-out'});shake();
+r.q.slice(1).forEach((x,j)=>setTimeout(()=>{x.ov-=1100*Math.pow(.62,j);},70*(j+1)));}
+function win(r,f){r.lock=true;const b=f.b,w=r.wr[b.slug]||0,rc=f.el.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;
+r.q.shift();r.streak++;r.best=Math.max(r.best,r.streak);S.best=Math.max(S.best,r.streak);markKnown(r,b,w);r.doneN++;
+streakUI();road();spawn(r);$('#fzh').textContent='';$('#pSub').textContent=t('qFly');A.whoosh();
+const o=document.createElement('div'),c=f.el.cloneNode(true),dx=innerWidth/2-cx,dy=innerHeight/2-cy,D=RM?350:1000;o.className='fzo';c.classList.remove('f');
+c.style.cssText=`left:${rc.left}px;top:${rc.top}px;width:${rc.width}px;height:${rc.height}px;opacity:1`;o.appendChild(c);document.body.appendChild(o);f.el.remove();
+if(!RM){FX('rg',cx,cy,[{transform:'scale(.4)',opacity:1},{transform:'scale(5)',opacity:0}],{duration:800,easing:'ease-out'});
+FX('sb',cx,cy,[{transform:'scale(.3) rotate(0)',opacity:.9},{transform:'scale(3.6) rotate(40deg)',opacity:0}],{duration:700,easing:'ease-out'});shake();
+r.timers.push(setTimeout(()=>FX('fl',0,0,[{opacity:0},{opacity:.95,offset:.35},{opacity:0}],{duration:520}),D*.6));}
+if(c.animate)c.animate([{transform:'translate3d(0,0,0) rotate(0)',opacity:1},{transform:`translate3d(${dx*.4}px,${dy*.4}px,260px) rotate(10deg)`,opacity:1,offset:.5},
+{transform:`translate3d(${dx}px,${dy}px,660px) rotate(-8deg)`,opacity:1,offset:.88},{transform:`translate3d(${dx}px,${dy}px,700px) rotate(-8deg)`,opacity:0}],
+{duration:D,easing:'cubic-bezier(.45,.05,.85,.5)',fill:'forwards'}).onfinish=()=>o.remove();else o.remove();
+r.timers.push(setTimeout(()=>{reward(r,b,rc,Math.max(1,3-w));milestone(r);},D*.3));
+r.timers.push(setTimeout(()=>{if(r.doneN>=r.total)finish();else r.lock=false;},r.doneN>=r.total?2200:D+80));}
+function loop(r,ts){if(S.round!==r||S.screen!=='game')return;r.raf=requestAnimationFrame(a=>loop(r,a));
+const dt=Math.min(.05,(ts-(r.pt||ts))/1000),tm=ts/1000,now=performance.now();r.pt=ts;
+if(V.busy())r.deaf=now+700;
+if(r.want&&!r.rec&&!r.deny&&now-r.t1>700)micGo(r);
+r.q.forEach((b,i)=>{const tz=-i*520,tx=i?Math.sin(i*1.9+.6)*(90+i*50):0,ty=i?Math.cos(i*1.3)*20-i*14:0,k=1-Math.exp(-dt*(RM?9:2.6));
+b.z+=(tz-b.z)*k;b.x+=(tx-b.x)*k;b.y+=(ty-b.y)*k;
+b.ov+=(-40*b.o-7*b.ov)*dt;b.o+=b.ov*dt;b.rz=(b.rz+b.rv*dt)*Math.exp(-dt*3);b.rv*=Math.exp(-dt*4);
+if(b.hit&&b.o>60){b.hit=0;impact(r,b);}
+const z=b.z+b.o,ry=RM?0:Math.sin(tm*1.1+b.s)*14,yy=b.y+(RM?0:Math.sin(tm*1.5+b.s)*7);
+b.el.style.transform=`translate3d(${b.x.toFixed(1)}px,${yy.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${b.rz.toFixed(1)}deg)`;
+b.el.style.opacity=Math.max(0,Math.min(1,1+z/4200)).toFixed(2);b.el.classList.toggle('f',i===0);});}
+function flyInit(r){const p=shuf(pool(r.lv)).slice(0,QLEN.fly);
+Object.assign(r,{total:p.length,max:p.length*3,list:p,sp:0,q:[],wr:{},skip:-1,deaf:0,t1:0,want:true});
+$('#pEye').textContent=t('eFly');$('#pMain').innerHTML='';$('#pSub').textContent=t('qFly');
+const o=$('#opts');o.className='opts plain';
+o.innerHTML=`<div class="fz"><div class="fzs" id="fzs"><div class="fzw" id="fzw"><i class="fzf"></i></div><span class="fzh" id="fzh"></span>
+<button class="fzm" id="fzm" data-action="fzmic" aria-pressed="false">${GAMES.fly.ic}<span id="fzml"></span></button>
+<input class="fzin" id="fzi" hidden autocomplete="off" autocapitalize="off" enterkeyhint="go" placeholder="${t('flyIn')}"></div></div>`;
+r.w=$('#fzw');const inp=$('#fzi');
+inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&inp.value.trim()){hear(r,[inp.value],true);inp.value='';}});
+for(let k=0;k<5;k++)spawn(r,k);
+r.stop=()=>{cancelAnimationFrame(r.raf);r.want=false;if(r.rec){try{r.rec.abort();}catch(e){}r.rec=null;}document.querySelectorAll('.fzo,.fzx').forEach(e=>e.remove());};
+road();streakUI();ui(r);
+if(SR)micGo(r);else{typed(r);toast(t('flyNoSR'),'info');}
+r.timers.push(setTimeout(()=>V.say(t('qFly')),500));
+r.raf=requestAnimationFrame(ts=>loop(r,ts));}
+function flyTxt(r){$('#pEye').textContent=t('eFly');$('#pSub').textContent=t('qFly');const i=$('#fzi');if(i)i.placeholder=t('flyIn');
+if(r.rec){try{r.rec.abort();}catch(e){}}ui(r);road();}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-action="fzmic"]'),r=S.round;if(!el||!r||r.mode!=='fly')return;
+if(r.rec){r.want=false;try{r.rec.stop();}catch(x){}}else{r.want=true;r.deny=false;micGo(r);}});
 /* ================================ Boot ================================ */
 load();texts();total();
 $('#homeRoad').querySelector('.car').innerHTML=carSVG('#FF4D4F');
