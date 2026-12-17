@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#EDF2FA">
-<meta name="description" content="AutoZnaczki — seven car-badge games and a catalog of 74 brands for preschoolers.">
+<meta name="description" content="AutoZnaczki — nine car-badge games and a catalog of 74 brands for preschoolers.">
 <title>AutoZnaczki</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%232456E6'/%3E%3Ccircle cx='50' cy='50' r='27' fill='none' stroke='%23fff' stroke-width='8'/%3E%3Cpath d='M50 50V25M50 50L28 66M50 50L72 66' stroke='%23fff' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23FFB020'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -470,6 +470,19 @@ main{padding:calc(var(--topbar) + 16px) 14px 44px}
 .listen,.say,[data-action="say"]{position:relative}.talk{isolation:isolate}.wv{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;z-index:-1}.carsvg{filter:drop-shadow(0 2px 2px rgba(16,24,40,.3))}.foamgrid,.foamgrid *{touch-action:none}.washb .wasset{animation:glow 2.4s ease-in-out infinite}@keyframes glow{0%,100%{filter:drop-shadow(0 0 8px rgba(34,211,238,.6))}50%{filter:drop-shadow(0 0 20px rgba(34,211,238,1))}}
 @keyframes waves{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.45)}}
 @media(max-width:640px){.wheel,.wheel svg{width:76px;height:76px}.cell{min-height:140px}}
+.carpic{display:block;width:100%;max-width:440px;aspect-ratio:4/3;object-fit:cover;margin:8px auto 4px;border-radius:20px;box-shadow:var(--sh-m)}
+.credit{display:block;font-size:10px;color:var(--muted)}
+.lk{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:12px 64px;max-width:500px;margin:0 auto}
+.lk>button{width:100%;height:clamp(96px,25vw,150px);overflow:hidden;background:#fff;border:4px solid #fff;border-radius:18px;box-shadow:var(--sh-m);touch-action:none}
+.lk>.lkb{padding:10px}
+.lk>.lkp img{width:100%;height:100%;object-fit:cover}
+.lk>button.sel{border-color:var(--g)}
+.lk>button.ok{border-color:var(--ok)}
+.lk>button.no{border-color:var(--danger);animation:lkno .4s}
+@keyframes lkno{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.lk>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.lk line{stroke:var(--ok);stroke-width:6;stroke-linecap:round}
+.lk #lkt{stroke:var(--g);stroke-dasharray:2 12}
 </style>
 </head>
 <body data-screen="boot">
@@ -633,7 +646,7 @@ country:'Kraj',fact:'CIEKAWOSTKA',knownBadge:'Poznane',unknownBadge:'Jeszcze do 
 hi:'Cześć!',totalT:'Razem gwiazdki',roundT:'Gwiazdki w tej rundzie',
 res:n=>'Meta! Zdobywasz '+numWord(n)+' '+plW(n)+'. Brawo!'},
 uk:{title:'АвтоЗначки',eye:'Гра для дошкільнят',
-lead:'Сім ігор зі значками автомобілів і каталог 74 марки. Усе озвучено — читати не потрібно.',
+lead:'Дев’ять ігор зі значками автомобілів і каталог 74 марки. Усе озвучено — читати не потрібно.',
 bootT:'Заправляємо машинки…',bootS:'Завантажуємо справжні значки марок',knownL:'/ {b} марок',starsL:'зірочок',
 lvl:'Рівень',lv1:'Малюк',lv2:'Водій',lv3:'Гонщик',
 lv1d:'4 варіанти · найвідоміші марки · найпростіші візерунки',lv2d:'4 варіанти · усі 74 марки · складніші візерунки',lv3d:'4 варіанти · більше елементів · для старших',
@@ -871,11 +884,14 @@ guess:{grad:'linear-gradient(150deg,#FF9A9B,#FF4D4F 55%,#E23B3D)',c:'#D6303A',gs
 ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 21 6v6c0 5-3.6 8.3-9 9.5C6.6 20.3 3 17 3 12V6Z"/><text x="12" y="16.6" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none" font-family="Rubik">?</text></svg>'},
 catalog:{grad:'linear-gradient(150deg,#7FF0E2,#2DD4BF 55%,#14B8A6)',c:'#0B7F74',gs:'rgba(45,212,191,.2)',t:'#101828',glow:'rgba(45,212,191,.95)',
 ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>'}};
-const ORDER=['wash','find','train','memory','sort','puzzle','guess','catalog'];
+Object.assign(GAMES,{
+photo:{grad:'linear-gradient(150deg,#FFB38A,#FF7A45 55%,#EA580C)',c:'#C2410C',gs:'rgba(255,122,69,.18)',t:'#101828',glow:'rgba(255,122,69,.95)',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13.5" r="3.5"/></svg>'},
+link:{grad:'linear-gradient(150deg,#A5B4FC,#818CF8 55%,#6366F1)',c:'#4F46E5',gs:'rgba(99,102,241,.16)',t:'#101828',glow:'rgba(99,102,241,.95)',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6C15 6 9 18 16.500 18"/></svg>'}});
+const ORDER=['wash','find','train','memory','sort','puzzle','guess','photo','link','catalog'];
 const MKEY={wash:['mWash','mWashD'],find:['mFind','mFindD'],train:['mTrain','mTrainD'],memory:['mMemo','mMemoD'],
-sort:['mSort','mSortD'],puzzle:['mPuzzle','mPuzzleD'],guess:['mGuess','mGuessD'],catalog:['mCat','mCatD']};
-const EKEY={wash:'eWash',find:'eFind',train:'eTrain',memory:'eMemo',sort:'eSort',puzzle:'ePuzzle',guess:'eGuess'};
-const QLEN={find:8,wash:5,train:6,guess:8};
+sort:['mSort','mSortD'],puzzle:['mPuzzle','mPuzzleD'],guess:['mGuess','mGuessD'],catalog:['mCat','mCatD'],photo:['mPhoto','mPhotoD'],link:['mLink','mLinkD']};
+const EKEY={wash:'eWash',find:'eFind',train:'eTrain',memory:'eMemo',sort:'eSort',puzzle:'ePuzzle',guess:'eGuess',photo:'ePhoto',link:'eLink'};
+const QLEN={find:8,wash:5,train:6,guess:8,photo:8};
 /* =================== Drawn fallback badges (offline) =================== */
 const s4=(x,y,s)=>{const k=s*.28;return `M${x} ${y-s}L${x+k} ${y-k}L${x+s} ${y}L${x+k} ${y+k}L${x} ${y+s}L${x-k} ${y+k}L${x-s} ${y}L${x-k} ${y-k}Z`;};
 const FB={
@@ -1207,7 +1223,7 @@ $('#sumKnown').textContent=n;$('#sumStars').textContent=S.stars;
 $('#homeRoad').style.setProperty('--p',(n/BRANDS.length).toFixed(3));
 const meta={wash:t('metaCars',{n:QLEN.wash}),find:t('metaOpt',{n:l.n}),train:t('metaCars',{n:QLEN.train}),
 memory:t('metaPairs',{n:memoEstimate()}),sort:t('metaCars',{n:8}),puzzle:t('metaPieces',{n:l.pz*l.pz}),
-guess:t('metaOpt',{n:l.n}),catalog:t('metaCat',{a:n,b:BRANDS.length})};
+guess:t('metaOpt',{n:l.n}),photo:t('metaCars',{n:8}),link:t('metaPairs',{n:9}),catalog:t('metaCat',{a:n,b:BRANDS.length})};
 $('#modeTable').innerHTML=ORDER.map(id=>{const g=GAMES[id];
 return `<button class="cell" data-action="${id==='catalog'?'catalog':'play'}" data-mode="${id}"
 style="--grad:${g.grad};--ct:${g.t};--glow:${g.glow};--icbg:${g.t==='#fff'?'rgba(255,255,255,.22)':'rgba(16,24,40,.12)'}">
@@ -1224,7 +1240,7 @@ $('#gameRoad').style.setProperty('--p',(r.total?r.doneN/r.total:0).toFixed(3));
 $('#gCount').textContent=(r.qs?Math.min(r.i+1,r.total):r.doneN)+'/'+r.total;}
 function streakUI(){const r=S.round,e=$('#streak');
 if(r&&r.streak>=2){e.hidden=false;$('#streakN').textContent=r.streak;bump(e);}else e.hidden=true;}
-const GAIN={guess:34,find:25,wash:25,memory:20,sort:20,train:15,puzzle:15};
+const GAIN={guess:34,find:25,wash:25,memory:20,sort:20,train:15,puzzle:15,photo:25,link:20};
 const pbar=sl=>`<span class="pbar"><i style="width:${S.prog[sl]||0}%"></i></span>`;
 function markKnown(r,b,w){const k=b.slug;S.prog[k]=Math.min(100,(S.prog[k]||0)+(w?Math.ceil(GAIN[r.mode]/2):GAIN[r.mode]));
 if(S.prog[k]>=100&&!S.known.has(k)){S.known.add(k);r.fresh.push(b);}save();}
@@ -1238,6 +1254,7 @@ function reveal(b){$('#pSub').innerHTML=`<span class="reveal">${FLAG[b.country]}
 function play(mode){if(!S.played){S.played=true;save();}
 const r={mode,lv:S.lvl,stars:0,streak:0,best:0,fresh:[],timers:[],lock:false,adv:false,wait:0,i:0,doneN:0,total:0,max:0};
 S.round=r;show('game');theme(mode);
+if((mode==='photo'||mode==='link')&&!r.ready){$('#roundN').textContent='0';$('#next').hidden=true;$('#hud').hidden=true;picStart(r);return;}
 $('#roundN').textContent='0';$('#next').hidden=true;$('#hud').hidden=true;
 if(mode==='memory')memo(r);else if(mode==='puzzle')pzInit(r);else if(mode==='sort')sortInit(r);else quizInit(r);}
 function finish(){const r=S.round;if(!r)return;save();S.last=r;show('result');result(r);
@@ -1268,7 +1285,7 @@ if(Math.random()<.5){seq=[Aa,Bb,Cc,Aa,Bb];next=Cc;}
 else{seq=[Aa,Aa,Bb,Bb,Cc];next=Cc;}
 }
 return{seq,next,alpha:a};}
-function quizInit(r){const n=LV[r.lv].n,p=pool(r.lv),len=QLEN[r.mode];r.qs=[];let prev=null;
+function quizInit(r){const n=LV[r.lv].n,p=r.mode==='photo'?picPool():pool(r.lv),len=QLEN[r.mode];r.qs=[];let prev=null;
 for(let i=0;i<len;i++){
 if(r.mode==='train'){
 let pt,g=0;do{pt=trainPattern(r.lv,p);}while(pt.next.slug===prev&&++g<10);prev=pt.next.slug;
@@ -1310,6 +1327,8 @@ ps.textContent=q.tg.latin;
 r.wiped=0;pm.innerHTML=washHTML(q.tg);ps.textContent=t('washHint');washHud(r);
 }else if(r.mode==='train'){
 pm.innerHTML=trainHTML(q);ps.textContent=t('trainHint');
+}else if(r.mode==='photo'){
+pm.innerHTML=`<img class="carpic" src="${PIC[q.tg.slug]}" alt=""><small class="credit">📷 Wikimedia Commons</small>`;ps.textContent=t('qPhoto');
 }else{
 pm.innerHTML=`<span class="hero-logo">${asset(q.tg,true)}</span>`;ps.textContent=t('qGuess');
 }
@@ -1324,7 +1343,7 @@ o.innerHTML=q.opts.map((b,i)=>`<button class="tile sq pop" style="--i:${i}" data
 }
 const lb=$('#listen');lb.classList.remove('attn');void lb.offsetWidth;lb.classList.add('attn');
 r.timers.push(setTimeout(()=>{
-V.say(r.mode==='find'?ph('where',sayName(q.tg)):r.mode==='wash'?ph('washQ'):r.mode==='train'?ph('trainQ'):ph('qGuess'));},420));}
+V.say(r.mode==='find'?ph('where',sayName(q.tg)):r.mode==='wash'?ph('washQ'):r.mode==='train'?ph('trainQ'):r.mode==='photo'?t('qPhoto'):ph('qGuess'));},420));}
 function nodeFor(slug){const el=document.querySelector(`#opts [data-action="answer"][data-slug="${slug}"]`);
 if(!el)return null;return el.classList.contains('pick')?el.closest('.opt-row'):el;}
 function disableNode(n){if(!n)return;if(n.tagName==='BUTTON')n.disabled=true;else n.querySelectorAll('button').forEach(b=>b.disabled=true);}
@@ -1522,6 +1541,51 @@ reward(r,p.b,board?board.getBoundingClientRect():$('#opts').getBoundingClientRec
 milestone(r);reveal(p.b);
 if(r.doneN>=r.total)r.timers.push(setTimeout(finish,2100));
 else r.timers.push(setTimeout(()=>pzNew(r),2100));}}
+/* ========================= Photo games ========================= */
+Object.assign(T.uk,{modesN:'9 ігор + каталог',mPhoto:'Чия машина?',mPhotoD:'Подивись на фото й обери значок.',mLink:'З’єднай пари',mLinkD:'Проведи лінію від машини до значка.',ePhoto:'ЯКА ЦЕ МАРКА?',eLink:'З’ЄДНАЙ',qPhoto:'Чия це машинка? Знайди її значок.',qLink:'З’єднай кожну машинку з її значком.',noPhoto:'Фото не завантажились. Перевір інтернет.'});
+Object.assign(T.pl,{modesN:'9 gier + katalog',mPhoto:'Czyje to auto?',mPhotoD:'Zobacz zdjęcie i wybierz znaczek.',mLink:'Połącz w pary',mLinkD:'Narysuj linię od auta do znaczka.',ePhoto:'JAKA TO MARKA?',eLink:'POŁĄCZ',qPhoto:'Czyje to auto? Znajdź jego znaczek.',qLink:'Połącz każde auto z jego znaczkiem.',noPhoto:'Zdjęcia się nie wczytały. Sprawdź internet.'});
+Object.assign(T.en,{modesN:'9 games + catalog',mPhoto:'Whose car?',mPhotoD:'Look at the photo and pick the badge.',mLink:'Match them up',mLinkD:'Draw a line from each car to its badge.',ePhoto:'WHICH BRAND?',eLink:'CONNECT',qPhoto:'Whose car is this? Find its badge.',qLink:'Connect each car with its badge.',noPhoto:'Photos did not load. Check the internet.'});
+/* Lead photo of each Wikipedia article. Add a line to add a brand. */
+const CARS={audi:'Audi A4',bmw:'BMW 3 Series','mercedes-benz':'Mercedes-Benz C-Class',volkswagen:'Volkswagen Golf',toyota:'Toyota Corolla',renault:'Renault Clio',peugeot:'Peugeot 208',skoda:'Škoda Octavia',ford:'Ford Mustang',hyundai:'Hyundai Tucson',kia:'Kia Sportage',nissan:'Nissan Qashqai',mazda:'Mazda3',mitsubishi:'Mitsubishi Outlander',honda:'Honda Civic',chevrolet:'Chevrolet Camaro',citroen:'Citroën C3',opel:'Opel Corsa',volvo:'Volvo XC60',tesla:'Tesla Model 3',porsche:'Porsche 911',ferrari:'Ferrari 488',lamborghini:'Lamborghini Huracán',jeep:'Jeep Wrangler',mini:'Mini Hatch',suzuki:'Suzuki Swift',subaru:'Subaru Outback',lexus:'Lexus RX',seat:'SEAT Ibiza',dacia:'Dacia Duster',fiat:'Fiat 500 (2007)','land-rover':'Land Rover Defender'};
+const PIC={};let picP=null;
+function loadPics(){return picP||(picP=fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&titles='+encodeURIComponent(Object.values(CARS).join('|')))
+.then(x=>x.json()).then(({query:q})=>{const via={},src={};[...(q.normalized||[]),...(q.redirects||[])].forEach(m=>via[m.from]=m.to);
+q.pages.forEach(p=>{if(p.thumbnail)src[p.title]=p.thumbnail.source;});
+for(const[k,n]of Object.entries(CARS)){let x=n;for(let i=0;i<3&&via[x];i++)x=via[x];if(src[x])PIC[k]=src[x];}})
+.catch(()=>{picP=null;}));}
+const picPool=()=>BRANDS.filter(b=>PIC[b.slug]&&S.assets[b.slug].ok);
+function picStart(r){$('#pEye').textContent=t(EKEY[r.mode]);$('#pMain').innerHTML='⏳';$('#pSub').textContent='';$('#opts').innerHTML='';
+loadPics().then(()=>{if(S.round!==r||S.screen!=='game')return;
+if(picPool().length<9){show('home');toast(t('noPhoto'),'info');return;}
+r.ready=true;if(r.mode==='link'){r.total=9;r.max=27;r.board=0;r.used=new Set();linkNew(r);}else quizInit(r);});}
+function linkNew(r){const p=shuf(picPool().filter(b=>!r.used.has(b.slug))).slice(0,3),q=shuf(p);p.forEach(b=>r.used.add(b.slug));
+r.left=3;r.sel=null;r.lock=false;r.miss={};road();streakUI();
+$('#pEye').textContent=t('eLink');$('#pMain').innerHTML='';$('#pSub').textContent=t('qLink');
+const o=$('#opts');o.className='opts plain';
+o.innerHTML='<div class="lk"><svg></svg>'+p.map((b,i)=>`<button class="lkp" data-action="lk" data-k="p" data-slug="${b.slug}"><img src="${PIC[b.slug]}" alt="" draggable="false"></button><button class="lkb" data-action="lk" data-k="b" data-slug="${q[i].slug}">${asset(q[i],true)}</button>`).join('')+'</div>';
+r.timers.push(setTimeout(()=>V.say(t('qLink')),400));}
+const lkOff=()=>document.querySelectorAll('.lk .sel,.lk .no').forEach(e=>e.classList.remove('sel','no'));
+function lkTap(el){const r=S.round;if(!r||el.disabled)return;
+if(r.sel&&r.sel.dataset.k!==el.dataset.k)return lkLink(r.sel,el);
+lkOff();r.sel=el;el.classList.add('sel');}
+function lkPt(el){const c=$('.lk').getBoundingClientRect(),z=el.getBoundingClientRect();return[(el.dataset.k==='p'?z.right:z.left)-c.left,z.top+z.height/2-c.top];}
+function lkLine(x1,y1,x2,y2,id){$('.lk>svg').insertAdjacentHTML('beforeend',`<line id="${id||''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);}
+function lkLink(a,b){const r=S.round;if(!r||r.mode!=='link'||r.lock||a.disabled||b.disabled||a.dataset.k===b.dataset.k)return;
+const car=a.dataset.k==='p'?a:b,bd=car===a?b:a,br=MAP[car.dataset.slug],w=r.miss[br.slug]||0;
+lkOff();r.sel=null;
+if(br.slug!==bd.dataset.slug){r.miss[br.slug]=w+1;r.streak=0;streakUI();A.bad();V.say(pick(L().miss));
+void car.offsetWidth;car.classList.add('no');bd.classList.add('no');return;}
+car.disabled=bd.disabled=true;car.classList.add('ok');bd.classList.add('ok');lkLine(...lkPt(car),...lkPt(bd));
+r.streak++;r.best=Math.max(r.best,r.streak);S.best=Math.max(S.best,r.streak);markKnown(r,br,w);streakUI();r.doneN++;road();
+reward(r,br,bd.getBoundingClientRect(),Math.max(1,3-w));milestone(r);
+if(!--r.left){r.lock=true;r.timers.push(setTimeout(()=>++r.board<3?linkNew(r):finish(),2200));}}
+/* drag to connect */
+let drag=null;
+const dragEnd=()=>{drag=null;const l=$('#lkt');if(l)l.remove();};
+document.addEventListener('pointerdown',e=>{drag=e.target.closest('.lk>button:not(:disabled)');});
+document.addEventListener('pointermove',e=>{if(!drag||!drag.isConnected)return;const l=$('#lkt'),c=$('.lk').getBoundingClientRect();if(l)l.remove();lkLine(...lkPt(drag),e.clientX-c.left,e.clientY-c.top,'lkt');});
+document.addEventListener('pointerup',e=>{const d=drag;dragEnd();if(!d)return;const h=document.elementFromPoint(e.clientX,e.clientY),el=h&&h.closest('.lk>button');if(el&&el!==d)lkLink(d,el);});
+document.addEventListener('pointercancel',dragEnd);
 /* ============================== Catalog ============================== */
 function catalog(){$('#catCount').textContent=t('catCount',{a:S.known.size,b:BRANDS.length});
 document.querySelectorAll('[data-action="filter"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
@@ -1569,6 +1633,7 @@ else if(r.mode==='sort'){$('#pEye').textContent=t('eSort');
 const b=r.items[r.i];if(b)$('#pMain').innerHTML=`<span class="hero-logo" id="sortBadge">${asset(b,true)}</span><span class="qname">${nm(b)}</span>`;
 $('#pSub').textContent=t('sortHint');
 document.querySelectorAll('#opts .bin').forEach(el=>{el.querySelector('.bn').textContent=cname(el.dataset.c);});road();}
+else if(r.mode==='link'){$('#pEye').textContent=t('eLink');$('#pSub').textContent=t('qLink');road();}
 else if(r.qs&&!r.lock)question(r);
 else{$('#pEye').textContent=t(EKEY[r.mode]);road();}
 }}
@@ -1600,6 +1665,7 @@ case'catalog':show('catalog');break;
 case'lvl':S.lvl=el.dataset.lvl;save();texts();home();V.say(t('lv'+(S.lvl==='easy'?1:S.lvl==='mid'?2:3)+'s'));break;
 case'answer':answer(el);break;
 case'wipe':wipe(el);break;
+case'lk':lkTap(el);break;
 case'bin':binTap(el);break;
 case'hear':{const b=MAP[el.dataset.slug];if(b){A.click();V.say(sayName(b));
 el.classList.remove('ring');void el.offsetWidth;el.classList.add('ring');}break;}
@@ -1609,7 +1675,8 @@ case'flip':flip(+el.dataset.i);break;
 case'pz':pzTap(+el.dataset.i);break;
 case'listen':{const r=S.round;if(!r)break;A.click();
 if(r.qs){const q=r.qs[r.i];
-V.say(r.mode==='find'?ph('where',sayName(q.tg)):r.mode==='wash'?ph('washQ'):r.mode==='train'?ph('trainQ'):ph('qGuess'));}
+V.say(r.mode==='find'?ph('where',sayName(q.tg)):r.mode==='wash'?ph('washQ'):r.mode==='train'?ph('trainQ'):r.mode==='photo'?t('qPhoto'):ph('qGuess'));}
+else if(r.mode==='link')V.say(t('qLink'));
 else if(r.mode==='memory')V.say(r.lock?t('memoPeek'):t('memoIntro'));
 else if(r.mode==='sort')V.say(sayName(r.items[r.i])+'. '+ph('sortQ'));
 else if(r.mode==='puzzle'&&r.pz)V.say(ph('puzzleSay',sayName(r.pz.b)));
